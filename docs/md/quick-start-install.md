@@ -35,7 +35,7 @@ Windows PowerShell（管理员）
 irm https://gitee.com/flocks/flocks/raw/main/install_zh.ps1 | iex
 ```
 
-windows `cmd` 窗口，请使用下面的写法调用 PowerShell 执行安装脚本：
+windows `cmd` （管理员）窗口，请使用下面的写法调用 PowerShell 执行安装脚本：
 
 ```cmd
 powershell -c "irm https://gitee.com/flocks/flocks/raw/main/install_zh.ps1 | iex"
