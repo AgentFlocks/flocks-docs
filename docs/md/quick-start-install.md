@@ -8,12 +8,14 @@ Flocks 支持多种安装方式。第一次使用建议优先选择命令行安�
 - RHEL/CentOS 系 ≥8，Rocky 9以上
 - 最低配置建议为 2 核 4G，推荐优先在本机安装使用。
 
-| 方式 | 适合场景 | 说明 |
-| --- | --- | --- |
-| 命令行安装 | 推荐给大多数用户 | 最快完成安装，适合 macOS / Linux / Windows |
-| 源码安装 | 需要查看或修改源码 | 更适合开发、完整交互和后续排障 |
-| Windows EXE 安装包 | Windows x64 用户 | 通过安装向导完成图形化安装 |
-| Docker 安装 | 容器化部署或环境隔离 | 开箱即用，但 `agent-browser` headed 模式暂不可用 |
+
+| 方式              | 适合场景           | 说明                                   |
+| --------------- | -------------- | ------------------------------------ |
+| 命令行安装           | 推荐给大多数用户       | 最快完成安装，适合 macOS / Linux / Windows    |
+| 源码安装            | 需要查看或修改源码      | 更适合开发、完整交互和后续排障                      |
+| Windows EXE 安装包 | Windows x64 用户 | 通过安装向导完成图形化安装                        |
+| Docker 安装       | 容器化部署或环境隔离     | 开箱即用，但 `agent-browser` headed 模式暂不可用 |
+
 
 ## 推荐路径 1：命令行安装
 
@@ -27,9 +29,15 @@ macOS / Linux
 curl -fsSL https://gitee.com/flocks/flocks/raw/main/install_zh.sh | bash
 ```
 
-Windows PowerShell（Administrator）
+Windows PowerShell（管理员）
 
 ```powershell
+irm https://gitee.com/flocks/flocks/raw/main/install_zh.ps1 | iex
+```
+
+windows `cmd` 窗口，请使用下面的写法调用 PowerShell 执行安装脚本：
+
+```cmd
 powershell -c "irm https://gitee.com/flocks/flocks/raw/main/install_zh.ps1 | iex"
 ```
 
@@ -74,7 +82,7 @@ flocks start
 
 如果你选择在终端启动，建议安装完成后新开 PowerShell 或命令行窗口，确保新的 `PATH` 等环境变量已经生效。
 
-<a id="quick-start-recommend-path-4-docker"></a>
+
 
 ## 推荐路径 4：Docker 安装
 
