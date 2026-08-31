@@ -6,11 +6,11 @@
 
 登录深信服 SIP 控制台后，进入 **系统设置 > 开放共享 > 第三方平台**。如果列表中已有 Flocks 平台配置，可以直接编辑；如果没有，点击 **新增** 创建一条平台配置。
 
-![进入深信服 SIP 第三方平台配置](../../../img/modules/devices/sangfor-sip/sip-third-party-platform.png)
+![进入深信服 SIP 第三方平台配置](../../img/modules/devices/sangfor-sip/sip-third-party-platform.png)
 
 编辑或新增平台时，填写平台名称、平台 IP、上报资产范围和认证账号密码。
 
-![填写深信服 SIP 第三方平台配置](../../../img/modules/devices/sangfor-sip/sip-platform-config.png)
+![填写深信服 SIP 第三方平台配置](../../img/modules/devices/sangfor-sip/sip-platform-config.png)
 
 关键字段：
 
@@ -26,7 +26,7 @@
 
 进入 **设备接入**，选择深信服 SIP 模板后填写实例配置。
 
-![在 Flocks 中填写深信服 SIP 配置](../../../img/modules/devices/sangfor-sip/sip-flocks-config.png)
+![在 Flocks 中填写深信服 SIP 配置](../../img/modules/devices/sangfor-sip/sip-flocks-config.png)
 
 关键字段：
 

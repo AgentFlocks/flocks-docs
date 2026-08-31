@@ -4,13 +4,13 @@
 
 例如，在会话中输入"调用 IP 威胁情报查询工作流，查询 192.168.1.1"，Rex 会识别对应工作流并执行。
 
-![在 Flocks 会话中调用工作流](../../img/modules/workflow/workflow-invoke-session-agent.png)
+![在 Flocks 会话中调用工作流](../img/modules/workflow/workflow-invoke-session-agent.png)
 
 工作流生成并验证通过后，还可以通过发布能力让外部系统、消息源或定时任务触发执行。发布调用入口集中在工作流详情页右侧的 **发布** 子页面。
 
 在 **发布** 子页面中，Flocks 提供 **Rex 辅助发布** 和触发能力配置。常用方式包括 **发布为 API**、**Webhook 接入**、**Syslog 接入**、**Kafka 接入** 和 **定时触发**。
 
-![工作流发布子页面中的调用和触发能力](../../img/modules/workflow/workflow-invoke-publish-page.png)
+![工作流发布子页面中的调用和触发能力](../img/modules/workflow/workflow-invoke-publish-page.png)
 
 ## 1. 发布配置方式
 
@@ -20,11 +20,11 @@
 
 在右侧 **工作台** 中，点击 **发布为 API**、**Syslog 接入**、**Kafka 接入**、**Webhook 接入** 或 **定时触发**，即可进入对应的辅助发布流程。以上五种调用方式都支持 Flocks 辅助配置。Flocks 会读取当前工作流的 `guide.md`、`workflow.md`、`workflow.json` 和已有发布配置，再通过对话询问的方式交互式确认调用方式、鉴权策略、字段映射、输入样例、运行方式和是否立即启用。
 
-![在工作台中选择 Flocks 辅助发布入口](../../img/modules/workflow/workflow-invoke-assisted-publish-actions.png)
+![在工作台中选择 Flocks 辅助发布入口](../img/modules/workflow/workflow-invoke-assisted-publish-actions.png)
 
 进入辅助配置后，Rex 会在工作台中展示处理过程。用户可以根据问题补充配置要求，例如"发布为本地 API 服务"、"Webhook payload 中的 alert 字段作为工作流输入"或"Kafka 消费 topic security-alerts"。确认后，Flocks 会生成或修改发布配置。
 
-![Flocks 辅助配置 API 发布过程](../../img/modules/workflow/workflow-invoke-assisted-api-running.png)
+![Flocks 辅助配置 API 发布过程](../img/modules/workflow/workflow-invoke-assisted-api-running.png)
 
 ### 1.2 手动发布配置
 
@@ -32,7 +32,7 @@
 
 手动方式适合已经明确服务名称、鉴权、监听地址、topic、字段映射或定时表达式的场景。配置完成后，再按页面按钮发布、启用或保存触发器。
 
-![点击发布页按钮进入手动配置区域](../../img/modules/workflow/workflow-invoke-manual-config-entry.png)
+![点击发布页按钮进入手动配置区域](../img/modules/workflow/workflow-invoke-manual-config-entry.png)
 
 ## 2. 发布为 API 调用
 
@@ -61,7 +61,7 @@
 
 如果没有特殊隔离需求，建议使用 **本地进程**；如果工作流依赖复杂、与本机环境冲突，或希望将服务运行环境与 Flocks 主进程隔离，可以选择 **Docker 容器**。API 发布后，页面会展示服务卡片，可继续 **配置**、**启动**、**停止** 或 **删除**。
 
-![发布配置中的本地进程与 Docker 容器运行方式](../../img/modules/workflow/workflow-invoke-runtime-mode.png)
+![发布配置中的本地进程与 Docker 容器运行方式](../img/modules/workflow/workflow-invoke-runtime-mode.png)
 
 ## 3. 发布为 Webhook 调用
 
@@ -92,7 +92,7 @@ Webhook 触发器的配置参数通常包括：
 - **鉴权方式**：可按实际需求选择无鉴权、API Key 或 Secret 引用等方式。
 - **Inputs JSON**：定义请求体字段如何映射到工作流 inputs。
 
-![Webhook 触发器配置参数](../../img/modules/workflow/workflow-invoke-webhook-config.png)
+![Webhook 触发器配置参数](../img/modules/workflow/workflow-invoke-webhook-config.png)
 
 ## 4. 获取 Syslog 数据自动调用工作流
 
@@ -118,18 +118,18 @@ Syslog 触发器的配置参数通常包括：
 
 - **名称**：用于在发布页中识别这个 Syslog 触发器。
 - **协议**：可选 `TCP` 或 `UDP`，需要与发送端设备或日志平台保持一致。
-- **格式**：可选 `rfc5424`、`rfc3614` 和 `auto`。不确定设备格式时，可以先选择 `auto` 自动识别。
+- **格式**：可选 `rfc5424`、`rfc3164` 和 `auto`。不确定设备格式时，可以先选择 `auto` 自动识别。
 - **Host**：监听地址。`0.0.0.0` 表示监听本机所有网卡。
 - **Port**：监听端口，需要与发送端配置的目标端口一致。
 - **Input Key**：指定把 Syslog 原文或解析后的内容写入哪个工作流输入字段。
 
-![Syslog 触发器配置参数](../../img/modules/workflow/workflow-invoke-syslog-config.png)
+![Syslog 触发器配置参数](../img/modules/workflow/workflow-invoke-syslog-config.png)
 
 ### 4.1 以 TDP 为例配置 Syslog 输出
 
 以 TDP 为例，需要在设备侧把 Syslog 输出目标配置为 Flocks 所在机器。配置入口通常在 **平台管理 → 设备配置 → 数据输出 → 对外输出Syslog**。
 
-![TDP 对外输出 Syslog 入口](../../img/modules/workflow/workflow-invoke-tdp-syslog-output-entry.png)
+![TDP 对外输出 Syslog 入口](../img/modules/workflow/workflow-invoke-tdp-syslog-output-entry.png)
 
 新建输出日志时，先配置输出目标：
 
@@ -138,7 +138,7 @@ Syslog 触发器的配置参数通常包括：
 - **端口**：填写 Flocks Syslog 触发器监听的端口，例如 `5140`。
 - **传输协议**：与 Flocks Syslog 触发器保持一致，例如 `UDP` 或 `TCP`。
 
-![TDP 配置 Syslog 输出目标地址和端口](../../img/modules/workflow/workflow-invoke-tdp-syslog-target.png)
+![TDP 配置 Syslog 输出目标地址和端口](../img/modules/workflow/workflow-invoke-tdp-syslog-target.png)
 
 随后选择发送数据的内容、类型和格式：
 
@@ -149,7 +149,7 @@ Syslog 触发器的配置参数通常包括：
 - **字段为空时**：选择输出默认值或空值，或不输出字段。
 - **输出日志字段**：选择实际要发送给 Flocks 的字段，建议保留时间、源 / 目的地址、域名、URL、HTTP 方法、状态码、规则名称、告警等级和原始日志内容等关键字段。
 
-![TDP 选择 Syslog 输出内容、类型和字段](../../img/modules/workflow/workflow-invoke-tdp-syslog-fields.png)
+![TDP 选择 Syslog 输出内容、类型和字段](../img/modules/workflow/workflow-invoke-tdp-syslog-fields.png)
 
 保存后，TDP 会把符合条件的日志发送到 Flocks 的 Syslog 监听地址。Flocks 接收到日志后，会按照 Syslog 触发器配置写入工作流 inputs，并触发对应工作流。
 
@@ -183,7 +183,7 @@ Kafka 触发器的配置参数通常包括：
 - **Offset Reset**：没有已提交位点时从哪里开始消费，常见为 `latest` 或 `earliest`。
 - **Inputs JSON**：定义固定输入或补充字段，触发时会和消息内容一起进入工作流。
 
-![Kafka 触发器配置参数](../../img/modules/workflow/workflow-invoke-kafka-config.png)
+![Kafka 触发器配置参数](../img/modules/workflow/workflow-invoke-kafka-config.png)
 
 ## 6. 定时任务主动触发工作流
 
@@ -213,7 +213,7 @@ Kafka 触发器的配置参数通常包括：
 - **轮询间隔（秒）**：在 `Interval` 模式下，每隔多少秒触发一次工作流。
 - **默认输入**：如果工作流需要固定参数，可以在配置中补充默认 inputs，触发时自动带入。
 
-![定时任务触发器配置参数](../../img/modules/workflow/workflow-invoke-schedule-config.png)
+![定时任务触发器配置参数](../img/modules/workflow/workflow-invoke-schedule-config.png)
 
 ## 7. 调用前检查
 

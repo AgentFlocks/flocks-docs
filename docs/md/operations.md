@@ -2,7 +2,7 @@
 
 本页面向已经把 Flocks 跑起来、或者正在安装和升级过程中遇到问题的用户。整体思路很简单：先找到日志和产物，再区分是安装问题、运行问题还是升级问题，最后用最短路径恢复服务。
 
-![任务中心页面](../img/operations-tasks-center.png)
+![任务中心页面](img/operations-tasks-center.png)
 
 ## 日志与结果查看
 

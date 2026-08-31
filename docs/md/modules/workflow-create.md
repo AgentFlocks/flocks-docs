@@ -6,7 +6,7 @@
 
 在侧栏进入 **Agent 工作室 → Workflow 工作流**，点击 **创建工作流**。
 
-![工作流列表中的创建工作流入口](../../img/modules/workflow/workflow-list-create.png)
+![工作流列表中的创建工作流入口](../img/modules/workflow/workflow-list-create.png)
 
 创建页采用"左侧文档 / 画布，右侧 Rex 工作台"的结构：
 
@@ -14,7 +14,7 @@
 - 右侧有 **详情 / 工作台 / 发布** 三个标签页。创建初期主要使用 **工作台**，由 Rex 辅助生成文件。
 - 如果还没有工作流，流程图区域会提示在右侧对话框中描述需求，AI 会自动生成工作流并可视化。
 
-![新建工作流页面中的流程说明与 Rex 工作台](../../img/modules/workflow/workflow-create-workbench.png)
+![新建工作流页面中的流程说明与 Rex 工作台](../img/modules/workflow/workflow-create-workbench.png)
 
 ## 2. 创建方式
 
@@ -80,23 +80,23 @@ Workflow 的结构化定义可以导入导出。团队成员可以把已经验�
 
 经 Flocks 辅助创建后，左侧会先展示 `workflow.md` 的 AI 修改差异。此时需要人工审阅新增内容是否覆盖真实业务目标、输入输出、节点流程、工具调用和验收标准；确认满足需求后，可以点击 **接受** 保留修改。
 
-![创建工作流后审阅 workflow.md 的 AI 修改差异](../../img/modules/workflow/workflow-create-diff-review.png)
+![创建工作流后审阅 workflow.md 的 AI 修改差异](../img/modules/workflow/workflow-create-diff-review.png)
 
 审阅完成并确认 `workflow.md` 无误后，点击顶部 **生成工作流** 按钮，进入生成 `workflow.json` 和节点定义的步骤。
 
-![确认 workflow.md 后点击生成工作流](../../img/modules/workflow/workflow-create-generate-click.png)
+![确认 workflow.md 后点击生成工作流](../img/modules/workflow/workflow-create-generate-click.png)
 
 生成过程中，Rex 会根据已确认的 `workflow.md` 规划生成任务，例如生成 `workflow.json`、验证 JSON 格式和 Python 语法、逐节点测试、集成测试以及性能评估。工作台会展示当前步骤和执行状态。
 
-![生成工作流时的步骤和执行状态](../../img/modules/workflow/workflow-create-generation-steps.png)
+![生成工作流时的步骤和执行状态](../img/modules/workflow/workflow-create-generation-steps.png)
 
 生成完成后，切到 **流程图** 查看结果。流程图会展示触发器、分支、节点和连线；如果右侧工作台继续给出测试建议，可以按建议补充样例输入并执行逐节点测试。
 
-![生成后的工作流流程图结果](../../img/modules/workflow/workflow-create-generated-flowchart.png)
+![生成后的工作流流程图结果](../img/modules/workflow/workflow-create-generated-flowchart.png)
 
 新生成的工作流会被归类为 **自定义工作流**，并在工作流页面首页以卡片形式展示。后续可以从这里进入详情页继续运行、修改、发布或查看执行指标。
 
-![生成的工作流归类为自定义工作流并在首页展示](../../img/modules/workflow/workflow-create-custom-home.png)
+![生成的工作流归类为自定义工作流并在首页展示](../img/modules/workflow/workflow-create-custom-home.png)
 
 ## 4. AI 引导
 
@@ -104,7 +104,7 @@ Workflow 的结构化定义可以导入导出。团队成员可以把已经验�
 
 点击 **如何创建工作流** 后，Flocks 会先通过询问用户意图的方式辅助创建。Rex 会围绕业务场景、触发方式、输入输出、需要调用的工具 / API、节点步骤、分支条件、样例数据和验收标准逐步确认；信息不足时会继续追问，确认清楚后再生成 `workflow.md` 和 `workflow.json`。
 
-![点击如何创建工作流后，Rex 通过询问用户意图辅助创建](../../img/modules/workflow/workflow-create-guide-question.png)
+![点击如何创建工作流后，Rex 通过询问用户意图辅助创建](../img/modules/workflow/workflow-create-guide-question.png)
 
 创建引导包括：
 

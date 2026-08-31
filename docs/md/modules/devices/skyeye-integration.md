@@ -10,7 +10,7 @@
 
 登录天眼控制台后，进入 **账号管理 > 本地账号配置**，在 **单点登录密钥配置** 中获取或设置免密登录密钥。
 
-![天眼本地账号配置页面](../../../img/modules/devices/skyeye/skyeye-local-account-key.png)
+![天眼本地账号配置页面](../../img/modules/devices/skyeye/skyeye-local-account-key.png)
 
 需要准备：
 
@@ -22,7 +22,7 @@
 
 进入 **设备接入**，选择奇安信天眼模板后填写实例配置。
 
-![在 Flocks 中填写天眼配置](../../../img/modules/devices/skyeye/skyeye-flocks-config.png)
+![在 Flocks 中填写天眼配置](../../img/modules/devices/skyeye/skyeye-flocks-config.png)
 
 关键字段：
 

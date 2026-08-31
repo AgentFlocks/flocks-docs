@@ -19,15 +19,15 @@ SOC 工作区场景套件用于一次性安装告警运营所需的页面、工�
 
 这种方式适合从业务入口第一次启用 SOC 告警运营能力。用户不需要先了解插件广场，只要在新会话首页点击 **告警运营**。
 
-![新会话首页的告警运营入口](../../img/scenarios/soc-workspace-suite/session-alert-ops-entry.png)
+![新会话首页的告警运营入口](../img/scenarios/soc-workspace-suite/session-alert-ops-entry.png)
 
 如果 SOC 工作区组件尚未安装，页面会弹出安装确认提示。点击 **确定** 后，Flocks 会开始安装 SOC 工作区场景套件；点击 **取消** 则不会安装。
 
-![SOC 工作区组件安装确认提示](../../img/scenarios/soc-workspace-suite/session-install-confirm.png)
+![SOC 工作区组件安装确认提示](../img/scenarios/soc-workspace-suite/session-install-confirm.png)
 
 确认安装后，Rex 会进入 Flocks 辅助引导流程，按顺序检查并配置告警运营能力。这个流程会先确认 `soc-workspace` 组件状态，再继续配置降噪工作流 `stream_alert_denoise` 和研判工作流 `stream_alert_triage`。
 
-![会话中的 SOC 工作区辅助配置流程](../../img/scenarios/soc-workspace-suite/session-assisted-config.png)
+![会话中的 SOC 工作区辅助配置流程](../img/scenarios/soc-workspace-suite/session-assisted-config.png)
 
 安装进度会展示套件内各组件的处理状态。已经安装的组件会被标记为已跳过或已安装，缺失组件会被安装到本机插件目录并刷新 Flocks 运行时。
 
@@ -35,15 +35,15 @@ SOC 工作区场景套件用于一次性安装告警运营所需的页面、工�
 
 这种方式适合管理员或平台维护人员主动安装套件。进入 **Agent 工作室 → 插件广场**，在类型筛选中选择 **场景套件**，找到 **SOC 工作区场景套件**。
 
-![插件广场中的 SOC 工作区场景套件](../../img/scenarios/soc-workspace-suite/hub-suite-list.png)
+![插件广场中的 SOC 工作区场景套件](../img/scenarios/soc-workspace-suite/hub-suite-list.png)
 
 点击插件行可以打开详情页。安装前建议先查看概览和套件内容，确认套件包含 `soc_ui`、`soc_workspace_query`、`stream_alert_denoise` 和 `stream_alert_triage`。
 
-![SOC 工作区场景套件详情](../../img/scenarios/soc-workspace-suite/hub-suite-detail.png)
+![SOC 工作区场景套件详情](../img/scenarios/soc-workspace-suite/hub-suite-detail.png)
 
 确认无误后点击 **安装**。安装进度会按套件内组件逐项展示；如果某个组件已经存在，会显示为已跳过或已安装。安装完成后，插件广场列表中的状态会变为 **已安装**。
 
-![SOC 工作区场景套件安装完成](../../img/scenarios/soc-workspace-suite/hub-suite-installed.png)
+![SOC 工作区场景套件安装完成](../img/scenarios/soc-workspace-suite/hub-suite-installed.png)
 
 ## 子组件能力与配置
 
@@ -53,7 +53,7 @@ SOC 工作区场景套件安装后，核心能力会落在四类组件中：工�
 
 `soc_ui` 安装后，会在左侧导航的 **场景工作区** 下提供 **SOC 工作区**。SOC 工作区以侧边栏展开的形式组织页面，默认包含 **态势**、**SOC 总览**、**告警调查** 和 **自定义页面**。
 
-![SOC 工作区侧边栏](../../img/scenarios/soc-workspace-suite/soc-workspace-sidebar.png)
+![SOC 工作区侧边栏](../img/scenarios/soc-workspace-suite/soc-workspace-sidebar.png)
 
 | 页面 | 能力 |
 | --- | --- |
@@ -64,17 +64,17 @@ SOC 工作区场景套件安装后，核心能力会落在四类组件中：工�
 
 态势大屏适合放在 SOC 大屏或值班视图中，用于观察告警降噪、AI 研判和处置闭环整体效果。
 
-![SOC 工作区态势大屏](../../img/scenarios/soc-workspace-suite/soc-situation-dashboard.png)
+![SOC 工作区态势大屏](../img/scenarios/soc-workspace-suite/soc-situation-dashboard.png)
 
 SOC 总览适合回答“最近一段时间告警整体怎么样”。它展示原始告警与有效告警数量、去重率、关键字段覆盖情况、TOP 威胁名称和威胁类型分布，便于快速判断当前告警面。
 
-![SOC 网络告警概览](../../img/scenarios/soc-workspace-suite/soc-overview.png)
+![SOC 网络告警概览](../img/scenarios/soc-workspace-suite/soc-overview.png)
 
 告警调查适合回答“我要查某类告警、某个源地址或某个威胁名称”。上方是筛选条件和趋势图，下方是告警列表。
 
-![告警调查查询条件和趋势图](../../img/scenarios/soc-workspace-suite/alert-investigation-query.png)
+![告警调查查询条件和趋势图](../img/scenarios/soc-workspace-suite/alert-investigation-query.png)
 
-![告警调查列表](../../img/scenarios/soc-workspace-suite/alert-investigation-list.png)
+![告警调查列表](../img/scenarios/soc-workspace-suite/alert-investigation-list.png)
 
 自定义页面适合把团队的固定运营视角沉淀为工作区页面。可以点击 **自定义页面** 进入 Flocks 辅助引导，描述页面需求，例如“做一个按攻击阶段统计成功攻击的页面”或“做一个只看重点资产被攻击情况的页面”。页面生成后，也可以在会话中继续让 Rex 修改 SOC 工作区里的页面，例如调整字段、增加筛选项、改统计口径或补充图表。
 
@@ -98,7 +98,7 @@ SOC 工作区里最近 7 天有哪些告警？
 
 Rex 会调用工作区查询工具，读取 SOC 工作区中的告警、统计和研判结果，再以表格或摘要返回。
 
-![会话中查询 SOC 工作区告警状态](../../img/scenarios/soc-workspace-suite/session-query-alert-status.png)
+![会话中查询 SOC 工作区告警状态](../img/scenarios/soc-workspace-suite/session-query-alert-status.png)
 
 使用这个工具前，需要先确保 SOC 工作区已有数据来源：通常是 `stream_alert_denoise` 持续写入降噪结果，再由 `stream_alert_triage` 补充研判字段。若字段或统计口径需要调整，可以在会话中说明期望口径，让 Rex 基于工作区数据和页面需求继续修改。
 
@@ -138,7 +138,7 @@ Rex 会调用工作区查询工具，读取 SOC 工作区中的告警、统计�
 
 SOC 工作区场景套件也可以从插件广场卸载。进入 **插件广场**，筛选 **场景套件** 或 **已安装**，找到 **SOC 工作区场景套件**，点击 **卸载**。
 
-![SOC 工作区场景套件卸载入口](../../img/scenarios/soc-workspace-suite/hub-suite-uninstall.png)
+![SOC 工作区场景套件卸载入口](../img/scenarios/soc-workspace-suite/hub-suite-uninstall.png)
 
 卸载后，Flocks 会移除该套件对应的组件，包括 SOC 工作区 UI、SOC 工作区操作工具、告警降噪工作流和告警研判工作流。卸载前建议确认任务中心、Workflow 发布入口或团队日常流程中没有继续依赖这些组件。
 

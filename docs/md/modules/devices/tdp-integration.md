@@ -6,7 +6,7 @@ TDP 接入用于把微步 TDP 的告警、事件、资产或情报查询能力�
 
 进入 TDP 管理后台的 **平台管理 > API 配置** 页面，确认 **API 开关** 已启用。页面会展示当前可用的 `Secret`，下方请求方列表中可以查看或新增请求方，并获取对应的 `API Key`。
 
-![TDP API 配置页面](../../../img/modules/devices/tdp/tdp-console-api.png)
+![TDP API 配置页面](../../img/modules/devices/tdp/tdp-console-api.png)
 
 需要准备：
 
@@ -20,7 +20,7 @@ TDP 接入用于把微步 TDP 的告警、事件、资产或情报查询能力�
 
 进入 **设备接入**，选择微步 TDP 模板后填写实例信息。设备名称建议使用可识别的业务名称，例如 `总部 TDP`、`北京 TDP`。
 
-![在 Flocks 中填写 TDP 配置](../../../img/modules/devices/tdp/tdp-flocks-config.png)
+![在 Flocks 中填写 TDP 配置](../../img/modules/devices/tdp/tdp-flocks-config.png)
 
 关键字段：
 

@@ -4,7 +4,7 @@
 
 `stream_alert_triage` 会在工作流页面中展示为自定义或内置工作流卡片。
 
-![工作流列表中的 stream_alert_triage](../../img/scenarios/alert-triage/batch-ndr-workflow-card.png)
+![工作流列表中的 stream_alert_triage](../img/scenarios/alert-triage/batch-ndr-workflow-card.png)
 
 ## 1. 能力定位
 
@@ -43,7 +43,7 @@
 
 工作流会汇总研判结果，并生成 `pipeline_summary.md` 等报告文件，供会话总结、通道通知或人工复核使用。
 
-![stream_alert_triage 工作流详情](../../img/scenarios/alert-triage/batch-ndr-workflow-detail.png)
+![stream_alert_triage 工作流详情](../img/scenarios/alert-triage/batch-ndr-workflow-detail.png)
 
 ## 4. 部署方式
 
@@ -73,11 +73,11 @@
 
 推荐频率：**每 2 到 6 小时研判一次**。如果日志量较大，可以缩短到每 2 小时；如果日志量较小，或只需要值班摘要，可以设置为每 4 到 6 小时。
 
-![创建 stream_alert_triage 定时任务](../../img/scenarios/alert-triage/batch-ndr-schedule-created.png)
+![创建 stream_alert_triage 定时任务](../img/scenarios/alert-triage/batch-ndr-schedule-created.png)
 
 创建完成后，可以在 **任务中心 → 定时任务** 中查看任务状态、执行频率、下次执行时间和启停状态。
 
-![任务中心中的 stream_alert_triage 定时任务](../../img/scenarios/alert-triage/batch-ndr-task-center.png)
+![任务中心中的 stream_alert_triage 定时任务](../img/scenarios/alert-triage/batch-ndr-task-center.png)
 
 ## 6. 运行结果
 
@@ -112,7 +112,7 @@ workspace/workflows/stream_alert_triage/
 
 其中按日期存放 `triage_result_NNN.jsonl` 等可选产物。实时 NDR 降噪工作流的降噪结果会写入 `workspace/workflows/stream_alert_denoise/`，`stream_alert_triage` 会读取这些结果继续研判，再按配置写入 SOC 数据库、JSONL 文件或两者同时写入。
 
-![stream_alert_triage 的工作空间产物目录](../../img/scenarios/alert-triage/batch-ndr-workspace-results.png)
+![stream_alert_triage 的工作空间产物目录](../img/scenarios/alert-triage/batch-ndr-workspace-results.png)
 
 ## 7. 写入方式与数据库字段
 

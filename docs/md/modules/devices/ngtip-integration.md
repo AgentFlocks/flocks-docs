@@ -6,17 +6,17 @@ NGTIP 接入用于把微步 HVV 情报平台的情报查询和平台功能 API �
 
 登录 NGTIP 控制台后，进入 **配置管理 > 业务场景配置**。
 
-![进入 NGTIP 业务场景配置](../../../img/modules/devices/ngtip/ngtip-menu-business-scene.png)
+![进入 NGTIP 业务场景配置](../../img/modules/devices/ngtip/ngtip-menu-business-scene.png)
 
 在业务场景配置页面中，切换到 **平台 APIKEY 管理**，然后点击 **新增**。
 
-![进入平台 APIKEY 管理并新增](../../../img/modules/devices/ngtip/ngtip-platform-apikey-list.png)
+![进入平台 APIKEY 管理并新增](../../img/modules/devices/ngtip/ngtip-platform-apikey-list.png)
 
 ## 新增 API Key
 
 在 **新增ApiKey** 页面填写基础信息和功能选择。Flocks 通常需要至少准备情报查询类 API Key；如果还要调用平台功能接口，再准备平台功能类 API Key。
 
-![新增 NGTIP API Key](../../../img/modules/devices/ngtip/ngtip-add-apikey.png)
+![新增 NGTIP API Key](../../img/modules/devices/ngtip/ngtip-add-apikey.png)
 
 建议填写：
 
@@ -33,7 +33,7 @@ NGTIP 接入用于把微步 HVV 情报平台的情报查询和平台功能 API �
 
 进入 **设备接入**，选择微步 NGTIP 模板后填写实例配置。
 
-![在 Flocks 中填写 NGTIP 配置](../../../img/modules/devices/ngtip/ngtip-flocks-config.png)
+![在 Flocks 中填写 NGTIP 配置](../../img/modules/devices/ngtip/ngtip-flocks-config.png)
 
 关键字段：
 

@@ -4,11 +4,11 @@
 
 该工作流在工作流页面中以 `stream_alert_denoise` 展示。
 
-![工作流列表中的 stream_alert_denoise](../../img/scenarios/alert-noise-reduction/stream-ndr-workflow-card.png)
+![工作流列表中的 stream_alert_denoise](../img/scenarios/alert-noise-reduction/stream-ndr-workflow-card.png)
 
 点击 `stream_alert_denoise` 后，可以进入工作流详情页。左侧展示实时 NDR 降噪的流程图，右侧 **概览** 展示节点数量、工作流文件路径、运行统计和调用历史入口。
 
-![stream_alert_denoise 工作流详情](../../img/scenarios/alert-noise-reduction/stream-ndr-workflow-detail.png)
+![stream_alert_denoise 工作流详情](../img/scenarios/alert-noise-reduction/stream-ndr-workflow-detail.png)
 
 ## 1. 能力定位
 
@@ -85,7 +85,7 @@
 
 Syslog 配置成功并开始接收设备数据后，每次由 Syslog 数据触发的工作流运行都会自动计入调用次数。可以在工作流详情页的 **概览** 中查看总调用次数、成功率、平均耗时、失败次数，以及每一次执行历史；点击某条历史记录可以进一步排查单次运行结果。
 
-![工作流调用次数和执行历史](../../img/scenarios/alert-noise-reduction/stream-ndr-run-history.png)
+![工作流调用次数和执行历史](../img/scenarios/alert-noise-reduction/stream-ndr-run-history.png)
 
 实时 NDR 降噪工作流会把降噪结果写入工作空间的工作流目录：
 
@@ -95,7 +95,7 @@ workspace/workflows/stream_alert_denoise/
 
 该目录会按日期保存降噪结果和中间状态文件。后续 [批量NDR研判工作流](/md/scenarios/batch-scheduled-ndr-triage) 会读取这里的降噪结果，并继续生成研判报告。
 
-![stream_alert_denoise 的工作空间产物目录](../../img/scenarios/alert-noise-reduction/stream-ndr-workspace-results.png)
+![stream_alert_denoise 的工作空间产物目录](../img/scenarios/alert-noise-reduction/stream-ndr-workspace-results.png)
 
 ## 6. 产出示例 JSON
 

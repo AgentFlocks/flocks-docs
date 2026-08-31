@@ -133,7 +133,7 @@ flocks task rerun <taskID>
 - **定时任务**：查看周期任务、一次性定时任务、下次执行时间、启停状态和最近运行记录。
 - **API 服务**：查看由 Workflow 发布出来的 API 服务、服务状态、API Key 和快速调用示例。
 
-![任务中心页面](../../img/operations-tasks-center.png)
+![任务中心页面](../img/operations-tasks-center.png)
 
 ### 4.3 查看任务队列
 

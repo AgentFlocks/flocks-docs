@@ -6,14 +6,14 @@
 
 在工作流列表中点击具体工作流卡片，可以进入该工作流的详情页。详情页同时承载流程查看、运行发布和修改入口。
 
-![点击具体工作流进入详情和修改页面](../../img/modules/workflow/workflow-card-open-detail.png)
+![点击具体工作流进入详情和修改页面](../img/modules/workflow/workflow-card-open-detail.png)
 
 进入某个工作流详情页后，左侧是 **流程图 / 流程说明 / 工作流文件**，右侧是 **概览 / 工作台 / 发布**。修改工作流时有两条常用入口：
 
 1. **从流程图点击 Rex 引导**：在流程图左上角点击 **让Rex帮你配置、编辑工作流**。页面会切到 `workflow.md` 编辑视图，并打开右侧 **工作台**。
 2. **直接进入工作台**：在右侧切到 **工作台**，用自然语言描述修改需求，例如"把情报补充节点增加信誉评分字段"或"新增一个低危告警忽略分支"。
 
-![修改工作流的两个入口：流程图 Rex 引导和右侧工作台](../../img/modules/workflow/workflow-edit-entrypoints.png)
+![修改工作流的两个入口：流程图 Rex 引导和右侧工作台](../img/modules/workflow/workflow-edit-entrypoints.png)
 
 如果你已经知道要改哪个节点，也可以先点击流程图里的节点查看节点信息，再在右侧工作台里提出修改要求。
 
@@ -42,15 +42,15 @@
 
 点击引导按钮后，Rex 会自动带上对应意图；直接在工作台输入自然语言需求时，也可以明确说明修改目标、影响范围和验收标准。
 
-![Flocks 辅助修改中的引导按钮](../../img/modules/workflow/workflow-edit-guide-actions.png)
+![Flocks 辅助修改中的引导按钮](../img/modules/workflow/workflow-edit-guide-actions.png)
 
 点击 **修改功能需求**、**修改节点功能**、**编辑节点实现**、**调整流程结构** 等辅助修改入口后，Flocks 不会直接改写文件，而是通过询问用户意图的方式辅助修改工作流。Rex 会结合当前 `workflow.md`、`workflow.json` 和工作流上下文，先确认要修改的方面，例如功能逻辑、输入输出字段、流程结构、触发器配置或描述信息。
 
-![Flocks 辅助修改时询问用户修改意图](../../img/modules/workflow/workflow-edit-guide-question.png)
+![Flocks 辅助修改时询问用户修改意图](../img/modules/workflow/workflow-edit-guide-question.png)
 
 用户回答问题后，Rex 会把回答作为后续修改依据，继续分析当前工作流，并在工作台中展示处理过程。这样可以先把修改范围和验收方向确认清楚，再进入文件更新。
 
-![回答修改引导问题并进入 Flocks 辅助修改过程](../../img/modules/workflow/workflow-edit-question-answer.png)
+![回答修改引导问题并进入 Flocks 辅助修改过程](../img/modules/workflow/workflow-edit-question-answer.png)
 
 ## 4. 推荐修改流程
 
@@ -64,15 +64,15 @@
 
 Flocks 辅助修改 `workflow.md` 后，左侧会显示 AI 修改差异。建议先审阅每一处新增、删除和改写内容，确认需求说明已经可读、完整且符合预期；确认后再点击 **生成工作流**，把说明文件同步为可执行的工作流定义和节点代码。
 
-![审阅 AI 修改差异并生成工作流代码文件](../../img/modules/workflow/workflow-edit-diff-generate.png)
+![审阅 AI 修改差异并生成工作流代码文件](../img/modules/workflow/workflow-edit-diff-generate.png)
 
 点击 **生成工作流** 后，Rex 会读取当前 `workflow.md`，调用 workflow-builder 能力，并结合现有 `workflow.json` 判断需要重建或更新的内容。右侧工作台会展示生成过程，包括思考、读取文件和工具调用状态。
 
-![生成工作流时 Rex 的处理过程](../../img/modules/workflow/workflow-edit-generate-running.png)
+![生成工作流时 Rex 的处理过程](../img/modules/workflow/workflow-edit-generate-running.png)
 
 生成完成后，可以切回 **流程图** 查看结果。流程图会展示最新的触发器、节点和连线；工作流引擎也会加载最新生成的代码文件，后续运行会基于这次生成后的版本执行。
 
-![生成后的工作流流程图结果](../../img/modules/workflow/workflow-edit-generated-flowchart.png)
+![生成后的工作流流程图结果](../img/modules/workflow/workflow-edit-generated-flowchart.png)
 
 ## 5. 用 workflow.md 复核需求
 
