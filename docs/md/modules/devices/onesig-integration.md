@@ -8,7 +8,7 @@ OneSIG 接入用于把 OneSIG 第三方策略 API 接入 Flocks 设备管理。�
 
 登录 OneSIG 控制台后，进入顶部 **防护策略**，在左侧菜单选择 **API联动**，然后点击右侧 **新增**。
 
-![OneSIG API 联动配置入口](../../../img/modules/devices/onesig/onesig-api-linkage-config.png)
+![OneSIG API 联动配置入口](../../img/modules/devices/onesig/onesig-api-linkage-config.png)
 
 新增 API 校验配置后，复制页面生成的 `ApiKey` 和 `Secret`，并保存到安全位置。
 
@@ -24,7 +24,7 @@ OneSIG 接入用于把 OneSIG 第三方策略 API 接入 Flocks 设备管理。�
 
 进入 **设备接入**，选择 OneSIG 策略 API 模板后填写实例配置。
 
-![在 Flocks 中填写 OneSIG 配置](../../../img/modules/devices/onesig/onesig-flocks-config.png)
+![在 Flocks 中填写 OneSIG 配置](../../img/modules/devices/onesig/onesig-flocks-config.png)
 
 关键字段：
 

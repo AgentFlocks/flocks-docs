@@ -13,14 +13,14 @@
 2. 登录你的飞书账号。
 3. 点击 **创建企业自建应用**。
 
-   ![创建企业自建应用入口](../../img/channels/feishu/01-create-app.jpg)
+   ![创建企业自建应用入口](../img/channels/feishu/01-create-app.jpg)
 
 4. 填写 **应用名称** 以及 **应用描述**，点击 **创建**。
 5. 在 **添加应用能力** 侧边栏中，找到「机器人」一栏点击 **+ 添加**。
 
    添加成功后，应用能力列表中会新增「机器人」条目。
 
-   ![添加机器人能力](../../img/channels/feishu/02-add-bot.jpg)
+   ![添加机器人能力](../img/channels/feishu/02-add-bot.jpg)
 
 ## 二、配置权限、事件与凭证
 
@@ -32,21 +32,21 @@
 
    > 实际权限名以飞书开放平台的最新名称为准，搜索关键词包括「消息」「机器人」等。
 
-   ![权限管理：已开通的关键权限](../../img/channels/feishu/03-permissions.jpg)
+   ![权限管理：已开通的关键权限](../img/channels/feishu/03-permissions.jpg)
 
 7. 在左侧菜单找到 **事件与回调**，按需订阅机器人收到消息等事件（用于机器人接收群聊或单聊消息）。
 8. 在左侧菜单选择 **凭证与基础信息**，从中获取应用的 `App ID` 和 `App Secret`。
 
    这两个凭证是 Flocks 连接飞书机器人应用的「钥匙」，请妥善保存。
 
-   ![凭证与基础信息：App ID / App Secret](../../img/channels/feishu/04-credentials.jpg)
+   ![凭证与基础信息：App ID / App Secret](../img/channels/feishu/04-credentials.jpg)
 
 ## 三、启用并发布机器人
 
 9. 进入机器人配置，启动 Bot，并设置机器人名称（建议与应用名称保持一致）。
 10. 进入 **版本管理与发布**，点击 **保存** 弹出确认对话框后，点击 **确认发布**，即结束飞书机器人的配置。
 
-   ![版本管理与发布](../../img/channels/feishu/05-publish.jpg)
+   ![版本管理与发布](../img/channels/feishu/05-publish.jpg)
 
 ## 四、在 Flocks 中连接飞书通道
 
@@ -55,7 +55,7 @@
 3. 点击 **启用**，然后点击 **保存**。
 4. 当飞书通道状态正常后，即表示 Flocks 已支持与该飞书机器人交互。
 
-![Flocks 通道配置：填入飞书 App ID / App Secret](../../img/channels/feishu/06-flocks-config.jpg)
+![Flocks 通道配置：填入飞书 App ID / App Secret](../img/channels/feishu/06-flocks-config.jpg)
 
 完成后，只需在飞书 APP 或桌面端点击 **打开应用** 按钮，就可以和机器人开启对话。
 

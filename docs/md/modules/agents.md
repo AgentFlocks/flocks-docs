@@ -12,7 +12,7 @@ Agent 是 Flocks 解决"谁来做这件事"的答案。工具回答"能做什么
 - **专家 Agent（子 Agent）**：面向某一类明确任务，通常包含一组工具、一段结构化 System Prompt 和一种执行模式，例如 ReAct。
 - **能力关系**：Rex 不是一个"万能 Agent"。遇到专业问题域时，Rex 会主动把任务委派给合适的子 Agent；子 Agent 执行完成后，再把结果交还 Rex 做最终整理。
 
-![Flocks 主 Agent 调度子 Agent 架构示意图](../../img/modules-agents-delegation.svg)
+![Flocks 主 Agent 调度子 Agent 架构示意图](../img/modules-agents-delegation.svg)
 
 ### 1.2 Agent 与其他模块的关系
 
@@ -79,7 +79,7 @@ Prompt 越结构化，Agent 生成效果越稳定。也可以先给出简单描�
 
 在侧栏进入 **Agent 工作室 → Agent 智能体**。页面会显示当前账号或工作区下的 Agent 列表，以及系统内置的 `Rex` 主 Agent。
 
-![Agent 页面](../../img/modules-agents.png)
+![Agent 页面](../img/modules-agents.png)
 
 ### 4.2 触发 Rex 生成 Agent
 

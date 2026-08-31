@@ -9,7 +9,7 @@
 进入 **设备接入** 后，选择 **添加设备**，在厂商选择中进入 **自定义设备**。自定义设备当前主要支持 API 接入、WebCLI 接入和 Workflow 接入三条路径。
 
 <figure class="device-doc-shot device-doc-shot--medium">
-  <img src="../../../img/modules/devices/custom-access-mode.png" alt="选择自定义设备接入方式">
+  <img src="../../img/modules/devices/custom-access-mode.png" alt="选择自定义设备接入方式">
   <figcaption>从设备接入页面选择自定义设备，并按设备条件选择 API、WebCLI 或 Workflow。</figcaption>
 </figure>
 
@@ -28,7 +28,7 @@ API 接入适合长期运行、定时任务、批量查询和需要稳定审计�
 ### 2.1 提供接口资料
 
 <figure class="device-doc-shot device-doc-shot--wide">
-  <img src="../../../img/modules/devices/custom-api-rex-prompt.png" alt="API 接入时向 Rex 提供资料">
+  <img src="../../img/modules/devices/custom-api-rex-prompt.png" alt="API 接入时向 Rex 提供资料">
   <figcaption>把产品信息、接口文档、认证方式和期望能力范围交给 Rex。</figcaption>
 </figure>
 
@@ -45,7 +45,7 @@ API 接入适合长期运行、定时任务、批量查询和需要稳定审计�
 生成插件后，返回设备接入页刷新模板，选择新生成的设备模板并填写实例配置。配置表单来自插件 `_provider.yaml` 的 `credential_fields`，所以不同设备会展示不同字段。
 
 <figure class="device-doc-shot device-doc-shot--narrow">
-  <img src="../../../img/modules/devices/custom-api-config.png" alt="API device 插件配置表单">
+  <img src="../../img/modules/devices/custom-api-config.png" alt="API device 插件配置表单">
   <figcaption>API 设备实例配置表单，密钥类字段由设备实例配置保存。</figcaption>
 </figure>
 
@@ -66,7 +66,7 @@ WebCLI 接入适合没有稳定 API、API 覆盖不足，或必须通过 Web 控
 ### 3.1 提供页面资料
 
 <figure class="device-doc-shot device-doc-shot--wide">
-  <img src="../../../img/modules/devices/custom-webcli-rex-prompt.png" alt="WebCLI 接入时向 Rex 提供资料">
+  <img src="../../img/modules/devices/custom-webcli-rex-prompt.png" alt="WebCLI 接入时向 Rex 提供资料">
   <figcaption>提供登录入口、目标页面、操作目标和认证限制，便于 Rex 沉淀稳定动作。</figcaption>
 </figure>
 
@@ -83,7 +83,7 @@ WebCLI 接入适合没有稳定 API、API 覆盖不足，或必须通过 Web 控
 WebCLI 设备插件默认使用 `cookie/auth-state` 思路：优先复用浏览器保存的登录态文件，并在需要时通过用户名、密码辅助刷新登录态。不要把 Cookie、Token 或 auth state JSON 直接写进插件文件。
 
 <figure class="device-doc-shot device-doc-shot--narrow">
-  <img src="../../../img/modules/devices/custom-webcli-config.png" alt="WebCLI device 插件配置表单">
+  <img src="../../img/modules/devices/custom-webcli-config.png" alt="WebCLI device 插件配置表单">
   <figcaption>WebCLI 设备实例通常配置 Base URL 和浏览器登录态文件路径。</figcaption>
 </figure>
 
@@ -143,7 +143,7 @@ credential_fields:
 配置保存后，设备会回到主列表。列表会显示机房、设备数量、连接状态、模板标识、厂商和最近测试结果。
 
 <figure class="device-doc-shot device-doc-shot--wide">
-  <img src="../../../img/modules/devices/device-list-custom.png" alt="自定义设备出现在设备接入列表">
+  <img src="../../img/modules/devices/device-list-custom.png" alt="自定义设备出现在设备接入列表">
   <figcaption>自定义设备保存后会回到设备列表，并展示连接状态和模板标识。</figcaption>
 </figure>
 

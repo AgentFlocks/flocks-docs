@@ -6,11 +6,11 @@ OneSEC 接入用于把 OneSEC 平台的开放 API 能力接入 Flocks 设备管�
 
 登录 OneSEC 控制台后，进入左侧 **平台管理**，在二级菜单中选择 **开放 API**。
 
-![进入 OneSEC 开放 API 页面](../../../img/modules/devices/onesec/onesec-menu-open-api.png)
+![进入 OneSEC 开放 API 页面](../../img/modules/devices/onesec/onesec-menu-open-api.png)
 
 在 **开放 API** 页面确认 **API 状态** 已开启。页面下方的 **API 校验** 区域会展示 `api_key` 和 `secret`，点击复制后保存到安全位置。
 
-![复制 OneSEC API 凭据](../../../img/modules/devices/onesec/onesec-open-api-credentials.png)
+![复制 OneSEC API 凭据](../../img/modules/devices/onesec/onesec-open-api-credentials.png)
 
 需要准备：
 
@@ -22,7 +22,7 @@ OneSEC 接入用于把 OneSEC 平台的开放 API 能力接入 Flocks 设备管�
 
 进入 **设备接入**，选择 OneSEC 模板后填写实例配置。
 
-![在 Flocks 中填写 OneSEC 配置](../../../img/modules/devices/onesec/onesec-flocks-config.png)
+![在 Flocks 中填写 OneSEC 配置](../../img/modules/devices/onesec/onesec-flocks-config.png)
 
 关键字段：
 

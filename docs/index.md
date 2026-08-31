@@ -16,6 +16,9 @@ hero:
       text: 场景实践
       link: /md/scenarios
     - theme: alt
+      text: English
+      link: /en/
+    - theme: alt
       text: GitHub 开源项目
       link: https://github.com/AgentFlocks/flocks
 

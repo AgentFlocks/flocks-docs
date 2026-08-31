@@ -48,7 +48,7 @@
 3. 配置机器人信息。
 4. 单击发布（保存）机器人。
 
-![钉钉机器人配置页面](../../img/channels/dingtalk-robot-config.png)
+![钉钉机器人配置页面](../img/channels/dingtalk-robot-config.png)
 
 ## 三、发布应用
 
@@ -83,7 +83,7 @@
 
 ## 五、配置 Flocks 钉钉通道与验证
 
-![Flocks 钉钉通道配置](../../img/channels/dingtalk-flocks-config.png)
+![Flocks 钉钉通道配置](../img/channels/dingtalk-flocks-config.png)
 
 - 将第一步创建企业内部应用时获取的 `Client ID`（即 `AppKey`）和 `Client Secret`（即 `AppSecret`）填入 Flocks 的钉钉通道配置项，保存即可。
 - 在群聊内部 `@` 机器人，或单聊机器人一条消息，收到消息回复即表示连接建立成功。

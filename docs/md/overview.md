@@ -23,7 +23,7 @@ Flocks 的设计目标，就是解决这类“链路长、系统多、要持续�
 - 需要接入多个安全设备、API、网页控制台或内网系统的场景
 - 希望把“分析一次问题”逐步变成“持续运行的能力”的团队
 
-![Flocks WebUI 首页全景](../img/flocks.webp)
+![Flocks WebUI 首页全景](img/flocks.webp)
 
 上图是 Flocks WebUI 首页的全景示意：左侧一览全部核心模块（Sessions、Workflows、Agents、Skills、Tools、Models、Channels 等），主区集中展示会话 / 工作流 / 智能体三大入口与关键指标卡片。可以把它理解为整个数字员工平台的统一工作台。
 

@@ -19,7 +19,7 @@ Flocks 的做法是用 [设备管理](/md/modules/devices) 维护设备清单、
 
 接入设备时优先参考 [设备管理](/md/modules/devices)。设备管理对应 WebUI 中的 **数据源与设备** 页面，负责维护设备基础信息、连接状态、API 能力、web2cli 动作和设备 Skill。
 
-![查看已接入设备](../../img/scenarios/device-inspection/connected-devices-query.png)
+![查看已接入设备](../img/scenarios/device-inspection/connected-devices-query.png)
 
 典型接入路径：
 
@@ -58,7 +58,7 @@ Flocks 的做法是用 [设备管理](/md/modules/devices) 维护设备清单、
 
 设备巡检由专门的 subagent 执行。Rex 负责理解目标、选择设备巡检 subagent 并把设备清单、巡检项和输出要求交给它；subagent 在自己的执行循环里调用设备 API、web2cli、文件读写和通道工具，完成取数、判断、汇总和通知。
 
-![设备巡检智能体配置](../../img/scenarios/device-inspection/device-inspector-agent-config.png)
+![设备巡检智能体配置](../img/scenarios/device-inspection/device-inspector-agent-config.png)
 
 这个拆分的好处是：Rex 保持统一入口，设备巡检 subagent 专注于设备健康检查，长期复用时只需要维护该 subagent 的工具权限、Prompt、巡检阈值和输出格式。
 
@@ -146,7 +146,7 @@ Rex 会在 [任务中心](/md/modules/tasks) 创建一条任务：
 - **TDP Inspection**：输出机器数量、关键指标、功能状态、系统运行情况、组件状态、CPU 占用等，标出是否存在服务不可用或资源占用异常。
 - **OneSec Inspection**：输出接入设备数量、在线 / 离线状态、威胁行为、威胁事件清单、健康评估和数据采集说明，便于判断设备是否仍在持续产生日志和检测结果。
 
-![设备巡检案例结果](../../img/scenarios/device-inspection/device-inspection-result.png)
+![设备巡检案例结果](../img/scenarios/device-inspection/device-inspection-result.png)
 
 ## 产出示例
 

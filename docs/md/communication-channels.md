@@ -2,7 +2,7 @@
 
 通道配置负责把 Flocks 的能力延伸到 IM、邮件或外部触点。当前 WebUI 的通道页已经支持飞书、企业微信、Slack、微信、WhatsApp、Telegram、钉钉和邮件网关等通道，并且允许分别查看启用状态和配置字段。
 
-![通道配置页面](../img/communication-channels-overview.png)
+![通道配置页面](img/communication-channels-overview.png)
 
 配置通道后，Flocks 可以覆盖下面这些典型使用场景：
 

@@ -16,10 +16,271 @@ export default defineConfig({
   ignoreDeadLinks: true,
   srcExclude: ['flocks_docs.md'],
 
+  locales: {
+    root: {
+      label: 'Simplified Chinese',
+      link: '/',
+      lang: 'zh-CN',
+    },
+    en: {
+      label: 'English',
+      link: '/en/',
+      lang: 'en-US',
+      title: 'Flocks Docs',
+      titleTemplate: ':title | Flocks Docs',
+      description: 'English documentation for Flocks, an agent-powered security operations platform',
+      themeConfig: {
+        siteTitle: 'Flocks Docs',
+        socialLinks: [
+          {
+            icon: 'github',
+            link: 'https://github.com/AgentFlocks/flocks',
+            ariaLabel: 'Flocks GitHub repository',
+          },
+        ],
+
+        nav: [
+          { text: 'Overview', link: '/en/md/overview', activeMatch: '/en/md/overview' },
+          { text: 'Quick Start', link: '/en/md/quick-start-install', activeMatch: '/en/md/quick-start' },
+          { text: 'Deploy & Configure', link: '/en/md/communication', activeMatch: '/en/md/communication' },
+          { text: 'Modules', link: '/en/md/modules', activeMatch: '/en/md/modules' },
+          { text: 'Scenarios', link: '/en/md/scenarios', activeMatch: '/en/md/scenarios' },
+          { text: 'Operations', link: '/en/md/operations', activeMatch: '/en/md/operations' },
+          { text: 'Security', link: '/en/md/security', activeMatch: '/en/md/security' },
+        ],
+
+        sidebar: {
+          '/en/md/': [
+            { text: '1. Overview', link: '/en/md/overview' },
+            {
+              text: '2. Quick Start',
+              collapsed: true,
+              items: [
+                { text: '2.1 Installation and Quick Start', link: '/en/md/quick-start-install' },
+                { text: '2.2 Service Startup and Access', link: '/en/md/quick-start-service' },
+                { text: '2.3 First-Time Setup', link: '/en/md/quick-start-first-config' },
+              ],
+            },
+            {
+              text: '3. Deploy and Configure',
+              collapsed: true,
+              items: [
+                { text: '3.1 Remote Deployment', link: '/en/md/communication-remote-deploy' },
+                { text: '3.2 Offline Installation', link: '/en/md/communication-network-install' },
+                {
+                  text: '3.3 Messaging & Alerting Integrations',
+                  link: '/en/md/communication-channels',
+                  collapsed: true,
+                  items: [
+                    { text: '3.3.1 DingTalk Integration', link: '/en/md/channels/dingtalk' },
+                    { text: '3.3.2 Feishu Integration', link: '/en/md/channels/feishu' },
+                    { text: '3.3.3 WeCom Integration', link: '/en/md/channels/wecom' },
+                    { text: '3.3.4 Slack Integration', link: '/en/md/channels/slack' },
+                    { text: '3.3.5 Telegram Integration', link: '/en/md/channels/telegram' },
+                    { text: '3.3.6 WeChat Integration', link: '/en/md/channels/weixin' },
+                    { text: '3.3.7 WhatsApp Integration', link: '/en/md/channels/whatsapp' },
+                    { text: '3.3.8 Email Integration', link: '/en/md/channels/email' },
+                  ],
+                },
+                { text: '3.4 Model Configuration', link: '/en/md/communication-models' },
+                { text: '3.5 Configuration & File Storage', link: '/en/md/communication-files-config' },
+                { text: '3.6 Network & Firewall Requirements', link: '/en/md/communication-network-access' },
+                { text: '3.7 Security Policies & Access Control', link: '/en/md/communication-security-controls' },
+                { text: '3.8 Docker Browser Configuration', link: '/en/md/communication-docker-browser' },
+              ],
+            },
+            {
+              text: '4. Modules',
+              collapsed: true,
+              items: [
+                { text: '4.1 Module Overview', link: '/en/md/modules' },
+                { text: '4.2 Sessions', link: '/en/md/modules/sessions' },
+                { text: '4.3 Tasks', link: '/en/md/modules/tasks' },
+                { text: '4.4 Workspace', link: '/en/md/modules/workspace' },
+                { text: '4.5 Agents', link: '/en/md/modules/agents' },
+                { text: '4.6 Skills', link: '/en/md/modules/skills' },
+                {
+                  text: '4.7 Workflow',
+                  link: '/en/md/modules/workflow',
+                  collapsed: true,
+                  items: [
+                    { text: '4.7.1 Create Workflows', link: '/en/md/modules/workflow-create' },
+                    { text: '4.7.2 Edit Workflows', link: '/en/md/modules/workflow-edit' },
+                    { text: '4.7.3 Invoke Workflows', link: '/en/md/modules/workflow-invoke' },
+                  ],
+                },
+                {
+                  text: '4.8 Devices',
+                  link: '/en/md/modules/devices',
+                  collapsed: true,
+                  items: [
+                    { text: '4.8.1 Custom Device Integration', link: '/en/md/modules/devices/custom-device-integration' },
+                    { text: '4.8.2 TDP Integration', link: '/en/md/modules/devices/tdp-integration' },
+                    { text: '4.8.3 OneSEC Integration', link: '/en/md/modules/devices/onesec-integration' },
+                    { text: '4.8.4 OneSIG Integration', link: '/en/md/modules/devices/onesig-integration' },
+                    { text: '4.8.5 NGTIP Integration', link: '/en/md/modules/devices/ngtip-integration' },
+                    { text: '4.8.6 SkyEye Integration', link: '/en/md/modules/devices/skyeye-integration' },
+                    { text: '4.8.7 Sangfor SIP Integration', link: '/en/md/modules/devices/sangfor-sip-integration' },
+                  ],
+                },
+                { text: '4.9 Tools', link: '/en/md/modules/tools' },
+                { text: '4.10 Flocks Hub', link: '/en/md/modules/flocks-hub' },
+                { text: '4.11 Models', link: '/en/md/llm_models' },
+                { text: '4.12 Channels', link: '/en/md/modules/channels' },
+                { text: '4.13 Accounts', link: '/en/md/modules/accounts' },
+                { text: '4.14 Audit Logs', link: '/en/md/modules/audit-logs' },
+                { text: '4.15 Flocks Pro', link: '/en/md/modules/flocks-pro' },
+                { text: '4.16 Flocks CLI', link: '/en/md/modules/cli' },
+                { text: '4.17 Flocks Slash Commands', link: '/en/md/modules/slash-commands' },
+              ],
+            },
+            {
+              text: '5. Scenarios',
+              collapsed: true,
+              items: [
+                { text: '5.1 Scenario Overview', link: '/en/md/scenarios' },
+                { text: '5.2 SOC Workspace Suite', link: '/en/md/scenarios/soc-workspace-suite' },
+                {
+                  text: '5.3 Alert Noise Reduction',
+                  link: '/en/md/scenarios/alert-noise-reduction',
+                  collapsed: true,
+                  items: [
+                    { text: '5.3.1 Real-time NDR Denoising Workflow', link: '/en/md/scenarios/stream-ndr-alert-denoise' },
+                  ],
+                },
+                {
+                  text: '5.4 Alert Triage',
+                  link: '/en/md/scenarios/alert-triage',
+                  collapsed: true,
+                  items: [
+                    { text: '5.4.1 Batch NDR Triage Workflow', link: '/en/md/scenarios/batch-scheduled-ndr-triage' },
+                  ],
+                },
+                { text: '5.5 Host Inspection and Forensics', link: '/en/md/scenarios/host-forensics' },
+                { text: '5.6 Device Integration and Inspection', link: '/en/md/scenarios/device-inspection' },
+                { text: '5.7 Threat Intelligence and IOC Analysis', link: '/en/md/scenarios/threat-intel' },
+                { text: '5.8 Internet Asset Discovery', link: '/en/md/scenarios/asset-discovery' },
+                { text: '5.9 Cross-device Investigation', link: '/en/md/scenarios/cross-device-investigation' },
+                { text: '5.10 Internal IP Profiling', link: '/en/md/scenarios/ip-profiling' },
+                { text: '5.11 Vulnerability-to-asset Matching', link: '/en/md/scenarios/vuln-asset-matching' },
+                { text: '5.12 Vulnerability Validation', link: '/en/md/scenarios/vuln-verification' },
+                { text: '5.13 Browser Automation', link: '/en/md/scenarios/browser-automation' },
+                { text: '5.14 Network Security Product Integration', link: '/en/md/scenarios/network-integration' },
+              ],
+            },
+            {
+              text: '6. Operations',
+              collapsed: true,
+              items: [
+                { text: '6.1 Logs and Results', link: '/en/md/operations' },
+                { text: '6.2 Installation Troubleshooting', link: '/en/md/operations' },
+                { text: '6.3 Upgrade Methods', link: '/en/md/operations' },
+                { text: '6.4 Upgrade Troubleshooting', link: '/en/md/operations' },
+              ],
+            },
+            {
+              text: '7. Security',
+              collapsed: true,
+              items: [
+                { text: '7.1 Public Exposure Notes', link: '/en/md/security' },
+                { text: '7.2 Data and Redaction', link: '/en/md/security' },
+                { text: '7.3 Feedback Channels', link: '/en/md/security' },
+              ],
+            },
+            {
+              text: '8. Appendix',
+              collapsed: true,
+              items: [
+                { text: '8.1 Full Manual', link: '/en/md/user-manual' },
+                { text: '8.2 Videos', link: '/en/md/appendix' },
+                { text: '8.3 Flocks Whitepaper', link: '/en/md/appendix' },
+                { text: '8.4 Flocks Install Guide', link: '/en/md/appendix' },
+                { text: '8.5 CLI Reference', link: '/en/md/appendix' },
+                { text: '8.6 Configuration Index', link: '/en/md/appendix' },
+                { text: '8.7 API Reference', link: '/en/md/appendix' },
+                { text: '8.8 Glossary', link: '/en/md/appendix' },
+              ],
+            },
+          ],
+        },
+
+        outline: {
+          level: [2, 3],
+          label: 'On this page',
+        },
+
+        search: {
+          provider: 'local',
+        },
+
+        docFooter: {
+          prev: 'Previous',
+          next: 'Next',
+        },
+
+        darkModeSwitchLabel: 'Appearance',
+        lightModeSwitchTitle: 'Switch to light mode',
+        darkModeSwitchTitle: 'Switch to dark mode',
+        returnToTopLabel: 'Return to top',
+        sidebarMenuLabel: 'Menu',
+        lastUpdatedText: 'Last updated',
+
+        footer: {
+          message: 'Built with VitePress',
+          copyright: 'Copyright © Flocks',
+        },
+      },
+    },
+  },
+
 
   head: [
     ['meta', { name: 'theme-color', content: '#3c8772' }],
-    ['meta', { name: 'keywords', content: 'Flocks, AI Native, 安全运营, Agent, 工作流, MCP' }],
+    ['meta', { name: 'keywords', content: 'Flocks, security operations, Agents, workflows, MCP' }],
+    [
+      'style',
+      {},
+      `
+@media (min-width: 960px) {
+  .VPNavBarMenu.menu {
+    gap: 4px;
+    overflow: visible;
+  }
+
+  .VPNavBarMenuLink {
+    flex-shrink: 0;
+    max-width: none !important;
+    overflow: visible;
+    padding: 0 4px;
+    white-space: nowrap;
+  }
+
+  .VPNavBarMenuLink span {
+    max-width: none !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 960px) and (max-width: 1240px) {
+  .VPNavBarMenuLink {
+    font-size: 13px;
+    padding: 0 3px;
+  }
+
+  .VPNavBarSocialLinks.social-links {
+    display: none;
+  }
+}
+
+@media (min-width: 960px) and (max-width: 1080px) {
+  .VPNavBarMenuLink {
+    font-size: 12px;
+  }
+}
+`,
+    ],
   ],
 
   themeConfig: {
@@ -259,6 +520,9 @@ export default defineConfig({
   },
 
   markdown: {
+    anchor: {
+      permalink: false,
+    },
     lineNumbers: false,
     image: {
       lazyLoading: true,
@@ -278,5 +542,21 @@ export default defineConfig({
         },
       ],
     },
+    plugins: [
+      {
+        name: 'flocks-docs-html-lang',
+        transformIndexHtml(html, ctx) {
+          const path = (ctx as { path?: string; originalUrl?: string }).originalUrl || ctx.path || ''
+          const lang = path.includes('/en/') ? 'en-US' : 'zh-CN'
+          let htmlWithLang = html.replace('<html>', `<html lang="${lang}">`)
+          const runtimeLangScript = [
+            '<script>',
+            "document.documentElement.lang = location.pathname.includes('/flocks-docs/en/') ? 'en-US' : 'zh-CN'",
+            '</script>',
+          ].join('')
+          return htmlWithLang.replace('<head>', `<head>${runtimeLangScript}`)
+        },
+      },
+    ],
   },
 })

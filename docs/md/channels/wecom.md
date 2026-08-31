@@ -16,20 +16,20 @@
 
 在企业微信工作台中，进入 **智能办公** → **智能机器人**。
 
-![智能办公 → 智能机器人入口](../../img/channels/wecom/01-entry.jpg)
+![智能办公 → 智能机器人入口](../img/channels/wecom/01-entry.jpg)
 
 ### 2. 创建机器人
 
 点击 **创建机器人**，在弹出页面中选择 **手动创建**。
 
-![选择手动创建](../../img/channels/wecom/02-manual-create.jpg)
+![选择手动创建](../img/channels/wecom/02-manual-create.jpg)
 
 ### 3. 选择接入模式
 
 - 进入后可先修改机器人名称（建议使用业务可识别命名，如「安全助手」）。
 - 页面下滑到底部，找到 **API 模式创建**。
 
-![页面底部的 API 模式创建入口](../../img/channels/wecom/03-api-mode.jpg)
+![页面底部的 API 模式创建入口](../img/channels/wecom/03-api-mode.jpg)
 
 ### 4. 生成并保存凭据
 
@@ -40,7 +40,7 @@
 
 请妥善保存这两项凭据，它们是 Flocks 连接企业微信机器人的「钥匙」。
 
-![API 配置：使用长连接 + Bot ID / Secret](../../img/channels/wecom/04-credentials.jpg)
+![API 配置：使用长连接 + Bot ID / Secret](../img/channels/wecom/04-credentials.jpg)
 
 ### 5. 在 Flocks 中配置
 
