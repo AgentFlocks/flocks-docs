@@ -24,7 +24,7 @@ Both uses share the same host inspection Agent. The latter enters a "deep invest
 ### Typical Outputs
 
 - **Baseline report**: short report answering "is this machine healthy now?"
-- **Deep report after anomaly confirmation**: includes a complete timeline, IoC, mining pool addresses if cryptocurrency mining is involved, brute-force sources, persistence methods, and similar evidence
+- **Deep report after anomaly confirmation**: includes a complete timeline, IOC, mining pool addresses if cryptocurrency mining is involved, brute-force sources, persistence methods, and similar evidence
 - **Command execution audit trail**: every allow / deny decision for each command is auditable
 
 ## Prerequisites
@@ -32,7 +32,7 @@ Both uses share the same host inspection Agent. The latter enters a "deep invest
 | Dependency | Requirement |
 | --- | --- |
 | Model | The default model is sufficient; reasoning models perform better for timeline reconstruction |
-| Host inspection Agent | The project includes a host inspection Agent as an expert Agent example; Rex delegates automatically |
+| Host inspection Agent | Flocks includes a built-in Host Inspection sub-agent; Rex automatically delegates tasks to it as needed. |
 | Connectivity | The node running Flocks can reach target hosts through SSH / jump host |
 | Command safety policy | Allowlist / blocklist plus human confirmation is preset in the Agent and usually requires no extra configuration |
 | Channels | Optional. Used to push inspection conclusions to WeCom / DingTalk / Feishu |
@@ -45,7 +45,7 @@ This is the key mechanism that differentiates host inspection from alert triage:
 | --- | --- |
 | **Allowlist** | Pure read-only commands (`ps`, `netstat`, `cat` on read-only paths, `last`, `who`, and similar commands) are **executed automatically** without human intervention |
 | **Blocklist** | Any write / modify / delete action (`rm`, `sed -i`, `kill`, `iptables -A`, and similar commands) is **rejected directly** |
-| **Gray area, not configured** | **Popup confirmation**: allow once, always allow, or treat as blocklisted. If the user does nothing, the default is blocklist |
+| **Uncategorized / Gray Area** | **Popup confirmation**: allow once, always allow, or treat as blocklisted. If the user does nothing, the default is blocklist |
 
 This mechanism reduces the risk of letting an Agent directly operate on hosts:
 
@@ -99,7 +99,7 @@ After deep investigation completes, the Agent generates a Markdown / JSON report
 - Host profile, including system, boot time, and recent logins
 - Anomalies found, including processes, files, and network activity
 - **Complete timeline**, the key output: every step from system initialization to compromise and persistence
-- IoC / mining pool addresses / brute-force sources / newly added SSH keys
+- IOC / mining pool addresses / brute-force sources / newly added SSH keys
 - Recommended actions
 
 ### Step 6: Optional: Convert to a Scheduled Task or Chain into Alert Triage
@@ -120,7 +120,7 @@ Key points from a mining host timeline reconstruction demo:
 | 0:33 | Rex delegates the host inspection Agent onto the machine | Expert Agent takes over |
 | 0:42 | Run the baseline script first and collect simple metrics such as CPU / memory | Allowlist, no popup |
 | 1:06 | A sensitive command appears during execution -> popup asks "may I allow this once?" | Critical safety mechanism is triggered |
-| 1:20 | Explain the mechanism: read-only allowlist, any write action blocklisted, gray area prompts, no response means blocklist | Makes boundaries clear to the user |
+| 1:20 | Explain the mechanism: read-only allowlist, any write action blocklisted, uncategorized / gray area prompts, no response means blocklist | Makes boundaries clear to the user |
 | 1:52 | Agent finds **cryptocurrency mining** traces on the machine | Enters deep investigation |
 | 2:21 | Agent writes a report and saves it to Workspace | Structured Markdown |
 | 2:47 | Report confirms the machine was attacked for mining, includes mining pool address and a clear timeline | Ready to deliver to the response team |
@@ -139,7 +139,7 @@ Timeline:
   2026-03-27 08:04  Mining program downloaded to /tmp/xmrig
   2026-03-27 08:05  Scheduled task created at /etc/cron.d/update
   2026-03-27 08:07  Mining pool connection established to pool.xxx.com:3333
-IoC:
+IOC:
   - Mining pool: pool.xxx.com:3333
   - File: /tmp/xmrig (sha256: ...)
   - Scheduled task: /etc/cron.d/update
@@ -168,8 +168,8 @@ Recommendations:
 | Too many gray-area command confirmations | Extend the allowlist in an enterprise Skill and explicitly approve commands the organization considers safe |
 | Many hosts and insufficient SSH capacity | Use Workflow for batch scheduling; do not submit 100 hosts at once |
 | Windows hosts | The current host inspection Agent targets Linux; Windows scenarios can use a separate expert Agent |
-| Report is not deep enough | In the Agent system prompt, explicitly require the three sections "timeline, IoC, persistence methods" |
+| Report is not deep enough | In the Agent system prompt, explicitly require the three sections "timeline, IOC, persistence methods" |
 
 ---
 
-Related: [Scenario Overview](/en/md/scenarios) · [Alert Triage](/en/md/scenarios/alert-triage) · [Internal Security Product Integration](/en/md/scenarios/network-integration) · [Task Center](/en/md/modules/tasks) · [Agent](/en/md/modules/agents)
+**Related Resources:** [Scenario Overview](/en/md/scenarios) · [Alert Triage](/en/md/scenarios/alert-triage) · [Internal Security Product Integration](/en/md/scenarios/network-integration) · [Task Center](/en/md/modules/tasks) · [Agent](/en/md/modules/agents)

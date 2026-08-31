@@ -21,7 +21,7 @@ Flocks compresses this flow into one conversation: input one IOC and output one 
 ### Typical Inputs
 
 - Single IOC: IP / domain / URL / sample hash
-- A batch of IOC, as an IOC list
+- A batch of IOCs / an IOC list
 - Relevant context: which alert the IOC appeared in and which asset it corresponds to
 
 ### Typical Outputs
@@ -71,7 +71,7 @@ Rex's value is not only summarizing multiple query results. It also:
 A single IOC can be extended into:
 
 - **Batch**: submit an IOC list, and Rex triages them in order and summarizes them into a table
-- **Continuous tracking**: "Check these 10 IOC every day and notify me when there are new tags or newly related samples" -> convert to Task Center
+- **Continuous tracking**: "Check these 10 IOCs every day and notify me when there are new tags or newly related samples" -> convert to Task Center
 - **Organization / event tracking**: track TTP updates for an APT group and continuously enrich leads
 
 ## Real Case Walkthrough: `8.8.8.8` IOC Triage
@@ -89,7 +89,7 @@ This case corresponds to a real environment session: determine whether `8.8.8.8`
 | Conclusion | **Benign / no action required**; if it appears heavily as an alert match field, optimize detection rules | Conclusion based on multi-source evidence |
 | Optional action | Write this triage as an example into a Skill: "decision template for public infrastructure IPs" | Similar IPs can reuse it next time |
 
-> The value of intelligence triage is not only calling APIs. It is using one consistent method to compare multiple sources horizontally and combine enterprise context into a deliverable conclusion.
+> Threat intelligence triage extends beyond API fetching. It systematically cross-references multiple intelligence feeds while integrating enterprise context to deliver actionable conclusions.
 
 ## Output Example
 
@@ -109,7 +109,7 @@ This case corresponds to a real environment session: determine whether `8.8.8.8`
     "recent_alerts": 42,
     "note": "Alert volume is high, but all events are DNS outbound traffic. Tune rule allowlists."
   },
-  "suggested_action": "whitelist_in_detection_rules"
+  "suggested_action": "allowlist_in_detection_rules"
 }
 ```
 
@@ -117,9 +117,9 @@ This case corresponds to a real environment session: determine whether `8.8.8.8`
 
 ### Batch Triage
 
-Input 10 / 50 / 100 IOC:
+Input 10 / 50 / 100 IOCs:
 
-- Rex automatically slices the work, such as 10 IOC at a time
+- Rex automatically slices the work, such as 10 IOCs at a time
 - Conclusions for each batch are persisted independently
 - A final summary table is produced, showing malicious / suspicious / benign / unknown distribution
 
@@ -127,7 +127,7 @@ Input 10 / 50 / 100 IOC:
 
 Create long-term tasks around "key IOC / key organizations / hot events":
 
-- **Daily task**: check tag changes for a batch of IOC
+- **Daily task**: check tag changes for a batch of IOCs
 - **IOC family tracking**: notify when the same attacker has new samples
 - **Event tracking**: track the latest TTP for a vulnerability or APT
 
@@ -156,4 +156,4 @@ Intelligence triage is rarely the endpoint. It is an upstream capability:
 
 ---
 
-Related: [Scenario Overview](/en/md/scenarios) · [Alert Triage](/en/md/scenarios/alert-triage) · [Internal Security Product Integration](/en/md/scenarios/network-integration) · [Internet Asset Discovery](/en/md/scenarios/asset-discovery) · [Skills](/en/md/modules/skills)
+**Related Resources:** [Scenario Overview](/en/md/scenarios) · [Alert Triage](/en/md/scenarios/alert-triage) · [Internal Security Product Integration](/en/md/scenarios/network-integration) · [Internet Asset Discovery](/en/md/scenarios/asset-discovery) · [Skills](/en/md/modules/skills)

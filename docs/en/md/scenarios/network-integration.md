@@ -2,7 +2,7 @@
 
 Connecting security devices and external systems to Flocks is usually the first step in enterprise deployment. Systems such as TDP / NDR / XDR / HIDS / EDR / honeypots / SIP / intelligence sources are deployed differently across enterprises, and integration methods vary.
 
-This page answers two questions:
+This guide covers:
 
 1. When facing a device, how to choose an integration path such as API, log push, or browser.
 2. Under the API integration path, how to generate and validate reusable tools from API documentation.
@@ -26,7 +26,7 @@ When encountering a new device, choose an integration method in this order:
 | --- | --- | --- | --- |
 | ★★★ | Official / private **API** | Long-term stable operation, scheduled tasks, batch calls | No API is exposed |
 | ★★☆ | Log push / message queue / relay script | Device itself is an event source and standardization is desired | Real-time query response is required |
-| ★☆☆ | Read pages after browser login | No API, data only available from Web console | Long-term operation as the main path |
+| ★☆☆ | Web Scraping / Browser Automation post-login | No API, data only available from Web console | Long-term operation as the main path |
 
 Core conclusion: the browser approach is a fallback path and should not be the long-term main path. API is more stable, has lower maintenance cost, and is more suitable for scheduled tasks. For browser usage, see [Browser Automation and Web Login](/en/md/scenarios/browser-automation).
 
@@ -145,4 +145,4 @@ One point is worth emphasizing: **backend interfaces discovered through the brow
 
 ---
 
-Related: [Scenario Overview](/en/md/scenarios) · [Browser Automation and Web Login](/en/md/scenarios/browser-automation) · [Alert Triage](/en/md/scenarios/alert-triage) · [Threat Intelligence and IOC Triage](/en/md/scenarios/threat-intel) · [Tool List](/en/md/modules/tools) · [MCP Integration](/en/md/scenarios/network-integration#mcp-integration)
+**Related Resources:** [Scenario Overview](/en/md/scenarios) · [Browser Automation and Web Login](/en/md/scenarios/browser-automation) · [Alert Triage](/en/md/scenarios/alert-triage) · [Threat Intelligence and IOC Triage](/en/md/scenarios/threat-intel) · [Tool List](/en/md/modules/tools) · [MCP Integration](/en/md/scenarios/network-integration#mcp-integration)

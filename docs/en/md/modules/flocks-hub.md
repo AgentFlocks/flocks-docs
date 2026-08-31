@@ -8,7 +8,7 @@ Flocks Hub manages Skills, Agents, Tools, Workflows, WebUI, and scenario suites 
 
 ### 1.1 What Flocks Hub Solves
 
-Flocks Hub answers "**what local capabilities are installable, and how can they be installed safely on this machine?**" It mainly solves four problems:
+Flocks Hub provides a secure way to discover and install local capabilities on the current host. It mainly solves four problems:
 
 - **Capability discovery**: centrally display Skills, Agents, Tools, Workflows, WebUI, and scenario suites released locally with the Flocks version.
 - **Capability filtering**: filter by plugin type, use case, Tag, status, trust level, and risk level.
@@ -43,7 +43,7 @@ Typical uses:
 
 ### 2.2 Agent Plugins
 
-Agent plugins install expert roles. After installation, they usually appear on the Agent page, where they can be delegated to by Rex as sub-Agents or selected directly by users for conversation.
+Agent plugins install expert roles. After installation, they usually appear on the Agent page, where they can be delegated to by Rex as sub-agents or selected directly by users for conversation.
 
 Typical uses:
 
@@ -210,7 +210,7 @@ Flocks Hub reads the local bundled directory by default. The system searches in 
 1. Directory specified by the `FLOCKS_HUB_ROOT` environment variable.
 2. `.flocks/flockshub/` under the current project directory.
 3. `.flocks/flockshub/` under the current working directory or its parent directories.
-4. `.flocks/flockshub/` inside or adjacent to the Flocks package.
+4. `.flocks/flockshub/` within or alongside the Flocks installation package.
 
 The current catalog is filesystem backed. Clicking refresh rereads the directory and returns the current plugin count.
 

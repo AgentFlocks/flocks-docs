@@ -89,10 +89,10 @@ Some IM channels involve external media download. For WeChat-related capabilitie
 Flocks Agents do not naturally have all system capabilities. They obtain external capabilities through tools. Agent configuration supports explicit `tools` allowlists:
 
 - Main Agent Rex handles overall orchestration and task decomposition.
-- Sub-Agents can be designed to have only a specific tool set.
+- Sub-agents can be designed to have only a specific tool set.
 - Agents without explicitly declared tools do not inherit all tools by default.
-- When `delegate_task` creates a sub-Agent session, session permission rules are applied on top.
-- Sub-Agents are forbidden from nested delegation by default, preventing permission spread and uncontrollable task chains.
+- When `delegate_task` creates a sub-agent session, session permission rules are applied on top.
+- Sub-agents are forbidden from nested delegation by default, preventing permission spread and uncontrollable task chains.
 
 Therefore, different Agents can be designed for different business scenarios, such as read-only analysis Agents, Agents that can only query device APIs, or Agents that can execute host emergency commands but require approval.
 
@@ -216,7 +216,7 @@ Sandbox can control the impact of Agent or Workflow execution on the host. Defau
 - Workspace access levels of `none`, `ro`, and `rw`;
 - Container isolation by session, agent, or shared dimensions.
 
-These controls apply to scenarios such as executing untrusted scripts, running Workflow nodes, or letting sub-Agents perform exploratory tasks.
+These controls apply to scenarios such as executing untrusted scripts, running Workflow nodes, or letting sub-agents perform exploratory tasks.
 
 ### Network Egress Control Recommendations
 

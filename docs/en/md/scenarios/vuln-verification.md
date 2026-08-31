@@ -9,7 +9,7 @@ Flocks has the vulnerability verification Agent choose an appropriate verificati
 Vulnerability asset matching can answer whether a version matches, but it cannot directly answer whether the issue is actually exploitable. The latter is often critical for reducing response scope:
 
 - Version match does not equal exploitability; a WAF may block it, or the component feature may not be enabled
-- Non-exploitable assets can have their remediation priority downgraded
+- Non-exploitable assets can be downgraded in remediation priority.
 - Exploitable assets should enter "emergency patch / temporary offline" processes
 
 Therefore, the core output of this scenario is a three-state conclusion and corresponding evidence for each asset.
@@ -35,7 +35,7 @@ The vulnerability verification Agent selects the matching verification mode by v
 
 | Dependency | Requirement |
 | --- | --- |
-| Model | Reasoning model preferred, because the verification mode must be selected by vulnerability type |
+| Model | Reasoning models are preferred as the verification mode is selected based on vulnerability type. |
 | Authorization boundary | A clear authorized asset list / IP range is required. The Agent verifies only targets inside the list |
 | Toolchain | HTTP tools, DNS / HTTP callback point for SSRF scenarios, POC library which can be introduced from the community |
 | Skill safety policy | Reject unauthorized targets and actions that cause business impact, such as SQL injection `DROP` |
@@ -44,8 +44,6 @@ The vulnerability verification Agent selects the matching verification mode by v
 ## Steps (WebUI)
 
 ### Step 1: Continue from the Asset List
-
-In the vulnerability asset matching session, tell Rex directly:
 
 > "Hand the four assets marked 'externally exposed + core business' in the list to the vulnerability verification Agent. Run verification for CVE-2026-xxxx and write the results back here."
 
@@ -90,7 +88,7 @@ Each asset gets one conclusion. The overall result is summarized into Markdown, 
   "mode": "poc",
   "status": "exists",
   "evidence": {
-    "request": "POST /api/xxx ... (see request.txt)",
+    "request": "POST /api/xxx ... [Refer to request.txt]",
     "response_marker": "unique_echo_abc123",
     "observed_at": "2026-03-28T15:22:18+08:00"
   },
@@ -110,4 +108,4 @@ Each asset gets one conclusion. The overall result is summarized into Markdown, 
 
 ---
 
-Related: [Scenario Overview](/en/md/scenarios) · [Vulnerability Asset Matching](/en/md/scenarios/vuln-asset-matching) · [Threat Intelligence and IOC Triage](/en/md/scenarios/threat-intel) · [Skills](/en/md/modules/skills) · [Public Exposure Notes](/en/md/security#public-exposure-notes)
+**Related Resources:** [Scenario Overview](/en/md/scenarios) · [Vulnerability Asset Matching](/en/md/scenarios/vuln-asset-matching) · [Threat Intelligence and IOC Triage](/en/md/scenarios/threat-intel) · [Skills](/en/md/modules/skills) · [Public Exposure Notes](/en/md/security#public-exposure-notes)

@@ -22,7 +22,7 @@ In the right-side **Workbench**, click **Publish as API**, **Syslog integration*
 
 ![Select Flocks-assisted publishing entry in the workbench](../../../md/img/modules/workflow/workflow-invoke-assisted-publish-actions.png)
 
-After entering assisted configuration, Rex shows the process in the workbench. Users can add configuration requirements based on the questions, such as "publish as a local API service," "use the alert field in the Webhook payload as workflow input," or "consume Kafka topic security-alerts." After confirmation, Flocks generates or modifies publishing configuration.
+After entering assisted configuration, Rex shows the process in the workbench. Users can add configuration requirements based on the prompts, such as "publish it as a local API service," "use the alert field in the Webhook payload as workflow input," or "consume Kafka topic security-alerts." After confirmation, Flocks generates or modifies publishing configuration.
 
 ![Flocks-assisted API publishing process](../../../md/img/modules/workflow/workflow-invoke-assisted-api-running.png)
 
@@ -118,7 +118,7 @@ Syslog trigger configuration parameters usually include:
 
 - **Name**: identifies this Syslog trigger on the publish page.
 - **Protocol**: `TCP` or `UDP`; keep it consistent with the sending device or log platform.
-- **Format**: `rfc5424`, `rfc3614`, or `auto`. If the device format is uncertain, choose `auto` for automatic recognition.
+- **Format**: `rfc5424`, `rfc3164`, or `auto`. If the device format is uncertain, choose `auto` for automatic recognition.
 - **Host**: listener address. `0.0.0.0` means listening on all local network interfaces.
 - **Port**: listener port, which must match the target port configured by the sender.
 - **Input Key**: specifies which workflow input field receives the raw or parsed Syslog content.
@@ -226,4 +226,4 @@ Before publishing, confirm:
 - An appropriate runtime mode has been selected: generally prefer local process, and choose Docker container only when dependency isolation or a fixed environment is needed.
 - For continuous Syslog, Kafka, and scheduled triggers, log, alert, and runtime metric viewing methods have been planned.
 
-Related: [Workflow](/en/md/modules/workflow) · [Create Workflow](/en/md/modules/workflow-create) · [Modify Workflow](/en/md/modules/workflow-edit)
+**Related Resources:** [Workflow](/en/md/modules/workflow) · [Create Workflow](/en/md/modules/workflow-create) · [Modify Workflow](/en/md/modules/workflow-edit)

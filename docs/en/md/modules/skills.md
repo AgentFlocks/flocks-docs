@@ -8,7 +8,7 @@ A Skill is not a script, tool, or Agent. It is a methodology asset loaded into t
 
 ### 1.1 What Skill Solves
 
-Skill answers "**what method should this class of tasks follow for judgment and execution?**" It is suitable for preserving experience, standards, and methods, rather than fixing every action step.
+A Skill defines the method a class of tasks should follow for judgment and execution. It is suitable for preserving experience, standards, and methods, rather than fixing every action step.
 
 A typical Skill can include:
 
@@ -487,7 +487,7 @@ Skills from community or external sources may contain Prompt injection, hidden s
 
 ### 9.5 Can a Skill Include Executable Scripts?
 
-Yes, but scripts are also one of the main risk sources. Publicly shared Skills should avoid bundled scripts when possible. Internal Skills should limit script scope and clearly define read-only or whitelist constraints.
+Yes, but scripts are also one of the main risk sources. Publicly shared Skills should avoid bundled scripts when possible. Internal Skills should limit script scope and clearly define read-only or allowlist constraints.
 
 ### 9.6 How Do I Distinguish Skill from Agent Prompt?
 

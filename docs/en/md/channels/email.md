@@ -92,7 +92,7 @@ If Flocks replies in the same email thread, IMAP receiving, Agent processing, an
 
 ## Receiving and Reply Mechanism
 
-The email integration usually reads new emails in the inbox by polling and does not require a public callback URL. The process is:
+The email integration periodically polls the inbox for new messages and does not require a public callback URL. The process is:
 
 1. Flocks periodically connects to the IMAP inbox and looks for unread or unprocessed new emails.
 2. For emails that match the allowed sender list, it extracts the sender, subject, body, and required context.
@@ -106,7 +106,7 @@ The email subject participates in processing as context. Reply emails preserve t
 If the email integration supports attachment handling, use it with the following strategy:
 
 - Attachments such as images, PDFs, archives, and logs are downloaded to the Flocks workspace or channel cache directory for Agent reading or analysis.
-- For untrusted sources, disable attachment handling or allow only attachments from whitelisted senders into Flocks.
+- For untrusted sources, disable attachment handling or allow only attachments from allowlisted senders into Flocks.
 - Do not let the email integration automatically process executable files, macro documents, or unknown attachment formats.
 - Large attachments may trigger mailbox provider size limits and also increase Agent processing cost. Use Workspace or object storage to transfer large files.
 
@@ -121,7 +121,7 @@ Email addresses are naturally easy to forward or guess, so the email integration
 - Rotate mailbox app passwords regularly. Revoke old passwords immediately when an employee leaves, a project ends, or leakage is suspected.
 - Enable login protection, abnormal login alerts, and least-privilege policies for the email integration account.
 - Do not commit mailbox passwords, authorization codes, or `.env` / configuration export files to Git.
-- If Flocks can execute commands, operate devices, or change tickets, the email trigger entrypoint should be used together with Agent tool whitelists and permission approvals.
+- If Flocks can execute commands, operate devices, or change tickets, the email trigger entrypoint should be used together with Agent tool allowlists and permission approvals.
 
 If you truly need to allow all senders, bind only a read-only analysis Agent and disable high-risk tools.
 
@@ -153,7 +153,7 @@ If the email thread changes, a user starts a new subject, or the conversation is
 
 ### IMAP Connection Fails
 
-Check first:
+Verify the following:
 
 - Whether the IMAP host and port are correct.
 - Whether IMAP is enabled for the mailbox account.
@@ -163,7 +163,7 @@ Check first:
 
 ### SMTP Sending Fails
 
-Check first:
+Verify the following:
 
 - Whether the SMTP host, port, and encryption method are correct.
 - Whether an app-specific password or authorization code is used instead of a normal login password.
@@ -172,7 +172,7 @@ Check first:
 
 ### No Email Is Received or No Reply Is Sent
 
-Check first:
+Verify the following:
 
 - Whether the sender is in the allowed list.
 - Whether the test email entered spam, quarantine, or another folder.
@@ -185,8 +185,8 @@ Different email clients apply threading rules differently. First confirm that th
 
 ### Response Is Slow
 
-The email integration usually works by polling the inbox. You can shorten the polling interval, but an interval that is too low increases IMAP connection frequency and may trigger enterprise mailbox rate limits. In production, balance response speed against mailbox provider limits.
+Because the email integration polls the inbox, you can shorten the polling interval to improve response time. Very short intervals increase IMAP connection frequency and may trigger enterprise mailbox rate limits. In production, balance response speed against mailbox provider limits.
 
 ---
 
-Related: [Messaging and alerting integrations overview](/en/md/communication-channels) | [DingTalk integration](/en/md/channels/dingtalk) | [Feishu integration](/en/md/channels/feishu) | [WeCom integration](/en/md/channels/wecom) | [Slack integration](/en/md/channels/slack) | [Telegram integration](/en/md/channels/telegram) | [WeChat integration](/en/md/channels/weixin) | [WhatsApp integration](/en/md/channels/whatsapp)
+**Related Resources:** [Messaging and alerting integrations overview](/en/md/communication-channels) | [DingTalk integration](/en/md/channels/dingtalk) | [Feishu integration](/en/md/channels/feishu) | [WeCom integration](/en/md/channels/wecom) | [Slack integration](/en/md/channels/slack) | [Telegram integration](/en/md/channels/telegram) | [WeChat integration](/en/md/channels/weixin) | [WhatsApp integration](/en/md/channels/whatsapp)

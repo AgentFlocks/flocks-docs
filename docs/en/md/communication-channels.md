@@ -48,13 +48,13 @@ Common usage:
 - Add the bot to different group chats so each team can use Flocks in its own group
 - In a 1:1 chat, users can send messages directly to the bot to trigger a Flocks response
 - In group chats, you must `@` the bot before sending a message to trigger a Flocks conversation; group messages without an `@` mention are not sent to Flocks
-- For email, use a dedicated subject for a new question and restrict who can trigger Flocks through the sender whitelist
+- For email, use a dedicated subject for a new question and restrict who can trigger Flocks through the sender allowlist
 
 ### Push Results to External Channels
 
 If you want to send results from a Flocks page conversation or scheduled task to an external chat, channel, or email thread, first obtain the `Session ID` for the target conversation.
 
-How to get it:
+To obtain the Session ID:
 
 1. Send `What is your session_id?` to the bot in the target chat, channel, or email thread.
 2. The bot returns a string similar to:

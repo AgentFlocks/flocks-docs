@@ -1,11 +1,3 @@
-<!--
- * @Author: John Yin 10972267+john-yin2333@user.noreply.gitee.com
- * @Date: 2026-06-09 00:13:22
- * @LastEditors: John Yin 10972267+john-yin2333@user.noreply.gitee.com
- * @LastEditTime: 2026-06-09 00:25:47
- * @FilePath: /flocks-test/Users/yinzhongchao/Documents/flocks_docs/docs/md/channels/weixin.md
- * @Description: This is the default setting. Set `customMade` and open koroFileHeader to view the configuration: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
--->
 # WeChat Integration
 
 This document explains how to complete WeChat channel connection and verification in the Flocks WebUI through iLink Bot QR-code login.
@@ -45,14 +37,14 @@ Adjust the following configuration items as needed:
 - **Default Agent**: which Agent is used when not explicitly specified
 - **Direct message policy**:
   - `Open`: all direct messages can trigger the bot
-  - `Whitelist`: only specified `user_id` values are allowed
+  - `Allowlist`: only specified `user_id` values are allowed
   - `Disabled`: direct messages are not processed
 - **Group chat policy**:
   - `All`: process all group messages
-  - `Whitelist`: process only specified group / room IDs
+  - `Allowlist`: process only specified group / room IDs
   - `Disabled`: group messages are not processed
 
-When a policy is set to whitelist mode, add:
+When a policy is set to allowlist mode, add:
 
 - `Allowed user IDs`
 - `Allowed group IDs`
@@ -73,4 +65,4 @@ After saving, verify it in one of these ways:
 
 ---
 
-Related: [Messaging and alerting integrations overview](/en/md/communication-channels) | [WeCom integration](/en/md/channels/wecom) | [Feishu integration](/en/md/channels/feishu) | [DingTalk integration](/en/md/channels/dingtalk) | [Slack integration](/en/md/channels/slack) | [Telegram integration](/en/md/channels/telegram) | [WhatsApp integration](/en/md/channels/whatsapp) | [Email integration configuration](/en/md/channels/email)
+**Related Resources:** [Messaging and alerting integrations overview](/en/md/communication-channels) | [WeCom integration](/en/md/channels/wecom) | [Feishu integration](/en/md/channels/feishu) | [DingTalk integration](/en/md/channels/dingtalk) | [Slack integration](/en/md/channels/slack) | [Telegram integration](/en/md/channels/telegram) | [WhatsApp integration](/en/md/channels/whatsapp) | [Email integration configuration](/en/md/channels/email)

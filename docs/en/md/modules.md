@@ -1,11 +1,11 @@
 # Feature Modules
 
-The modules together provide platform-level security operations capabilities: session management is the main interaction entry point; Task Center handles scheduling and continuous execution; Workspace manages project boundaries and artifacts; Agent defines execution roles; Skills capture reusable experience; Workflow defines stable processes; device management connects security devices and data sources; the tool inventory defines executable actions; the plugin hub discovers and installs local plugins and scenario suites; the model inventory manages underlying model resources; channel management handles external message delivery; and accounts, audit logs, and Flocks Pro provide enterprise governance.
+The modules together provide platform-level security operations capabilities: session management is the main interaction entry point; Task Center handles scheduling and continuous execution; Workspace manages project boundaries and artifacts; Agent defines execution roles; Skills capture reusable experience; Workflow defines stable processes; device management connects security devices and data sources; the tool inventory defines executable actions; the plugin hub discovers and installs local plugins and scenario suites; Model List manages underlying model resources; channel management handles external message delivery; and accounts, audit logs, and Flocks Pro provide enterprise governance.
 
 In the WebUI main navigation, these modules are grouped as follows:
 
 - **AI Workbench**: [Session Management](/en/md/modules/sessions) · [Task Center](/en/md/modules/tasks) · [Workspace](/en/md/modules/workspace)
-- **Agent Studio**: [Agent](/en/md/modules/agents) · [Skills](/en/md/modules/skills) · [Workflow](/en/md/modules/workflow) · [Device Management](/en/md/modules/devices) · [Tool Inventory](/en/md/modules/tools) · [Flocks Hub](/en/md/modules/flocks-hub) · [Model Inventory](/en/md/llm_models) · [Channel Management](/en/md/modules/channels)
+- **Agent Studio**: [Agent](/en/md/modules/agents) · [Skills](/en/md/modules/skills) · [Workflow](/en/md/modules/workflow) · [Device Management](/en/md/modules/devices) · [Tool Inventory](/en/md/modules/tools) · [Flocks Hub](/en/md/modules/flocks-hub) · [Model List](/en/md/llm_models) · [Channel Management](/en/md/modules/channels)
 - **System Center**: [Account Management](/en/md/modules/accounts) · [Audit Logs](/en/md/modules/audit-logs) · [Flocks Pro](/en/md/modules/flocks-pro) · [Flocks CLI](/en/md/modules/cli) · [Flocks Slash Commands](/en/md/modules/slash-commands)
 
 ## 1. Capability Selection Principles
@@ -33,7 +33,7 @@ Keep composition restrained. In general, avoid mixing Workflow, Agent / Subagent
 
 ### 2.1 [Session Management](/en/md/modules/sessions)
 
-Session management is the main interaction entry point in Flocks and the starting point for most tasks. Users describe goals to the main Agent `Rex` in natural language. Rex combines the current session context, Workspace project context, available tools, Workflow, Skills, and expert Agents to decide whether to answer directly, call a tool, delegate to a sub-Agent, or generate a new reusable capability.
+Session management is the main interaction entry point in Flocks and the starting point for most tasks. Users describe goals to the main Agent `Rex` in natural language. Rex combines the current session context, Workspace project context, available tools, Workflow, Skills, and expert Agents to decide whether to answer directly, call a tool, delegate to a sub-agent, or generate a new reusable capability.
 
 > Typical uses: create a session for Rex to assess an alert · continue asking follow-up questions and adding clues in the same session · turn a successful response into an Agent / Workflow / Skill
 
@@ -57,9 +57,9 @@ A project-level organizational boundary. It stores plugins, workflows, skills, c
 
 ### 2.4 [Agent](/en/md/modules/agents)
 
-The main Agent `Rex` is the unified entry point. It interprets intent, breaks down tasks, and schedules capabilities. Expert Agents focus on specific problem domains such as intelligence analysis, host inspection, vulnerability analysis, and web data extraction. Flocks supports creating a sub-Agent from a concise natural-language description; Rex selects an appropriate tool set, writes the Prompt, and runs the ReAct loop.
+The main Agent `Rex` is the unified entry point. It interprets intent, breaks down tasks, and schedules capabilities. Expert Agents focus on specific problem domains such as intelligence analysis, host inspection, vulnerability analysis, and web data extraction. Flocks supports creating a sub-agent from a concise natural-language description; Rex selects an appropriate tool set, writes the Prompt, and runs the ReAct loop.
 
-> Typical uses: create a `Security Inspection` sub-Agent to inspect TDP / OneSEC · package a mature investigation routine as a scheduled Agent task
+> Typical uses: create a `Security Inspection` sub-agent to inspect TDP / OneSEC · package a mature investigation routine as a scheduled Agent task
 
 ---
 
@@ -103,7 +103,7 @@ Flocks Hub is Flocks' local plugin hub. It is used to discover, filter, preview,
 
 ---
 
-### 2.10 [Model Inventory](/en/md/llm_models)
+### 2.10 [Model List](/en/md/llm_models)
 
 The model resource governance entry point: manage Providers, model instances, default models, and model test results. Initial Flocks setup must go through this module first. For the configuration order, see [Model Configuration](/en/md/communication-models); for local or third-party model access, see [Local and Third-Party Model Integration](/en/md/llm_models#local-and-third-party-model-integration); for model error troubleshooting, see [Model Error Troubleshooting](/en/md/llm_models#model-error-troubleshooting).
 
@@ -161,7 +161,7 @@ A consolidated reference for `/` commands available in WebUI, TUI, CLI sessions,
 
 If you are learning Flocks for the first time, use this main path to understand how the modules relate to each other:
 
-1. Complete default model configuration in [Model Inventory](/en/md/llm_models)
+1. Complete default model configuration in [Model List](/en/md/llm_models)
 2. Give `Rex` a goal in WebUI [Session Management](/en/md/modules/sessions)
 3. Let `Rex` call [Tools](/en/md/modules/tools), load [Skills](/en/md/modules/skills), delegate to [Agent](/en/md/modules/agents), connect [Devices](/en/md/modules/devices), or generate [Workflow](/en/md/modules/workflow) as needed
 4. Turn one-off work into scheduled operations in [Task Center](/en/md/modules/tasks)
@@ -174,4 +174,4 @@ After you understand this chain, it is easier to distinguish the responsibilitie
 
 ---
 
-Related: [Project Overview](/en/md/overview) · [Quick Start](/en/md/quick-start-install) · [Model Configuration](/en/md/communication-models) · [Deployment and Configuration](/en/md/communication) · [Scenario Practices](/en/md/scenarios) · [Operations and Troubleshooting](/en/md/operations)
+**Related Resources:** [Project Overview](/en/md/overview) · [Quick Start](/en/md/quick-start-install) · [Model Configuration](/en/md/communication-models) · [Deployment and Configuration](/en/md/communication) · [Scenario Practices](/en/md/scenarios) · [Operations and Troubleshooting](/en/md/operations)

@@ -2,7 +2,7 @@
 
 The core question in device integration and inspection is: first connect TDP, NDR, HIDS, EDR, firewalls, and other security devices in the enterprise to Flocks, then periodically confirm that they are online, their rule libraries are effective, logs have not stopped, and performance is normal.
 
-Flocks uses [Device Management](/en/md/modules/devices) to maintain the device inventory, API / web2cli capabilities, and device Skills. A device inspection subagent then performs read-only inspections; when anomalies are found, they are immediately sent through channels and recorded.
+Flocks uses [Device Management](/en/md/modules/devices) to maintain the device inventory, API / web2cli capabilities, and device Skills. A device inspection sub-agent then performs read-only inspections; when anomalies are found, they are immediately sent through channels and recorded.
 
 ## Scenario Overview
 
@@ -10,8 +10,8 @@ This scenario is easy to confuse with host inspection. The boundary is:
 
 | Scenario | Object | Concern |
 | --- | --- | --- |
-| [Host Inspection / Incident Forensics](/en/md/scenarios/host-forensics) | Business hosts, Linux / a small number of Windows machines | Has it been compromised? Is there mining / webshell activity? |
-| Device integration and inspection, this page | Security devices themselves, such as NDR / HIDS management consoles / firewalls / intelligence sources | Is the device connected? Is it alive? Can it still defend? |
+| [Host Inspection / Incident Forensics](/en/md/scenarios/host-forensics) | Business hosts, Linux / a small number of Windows machines | Has it been compromised? Is there mining / WebShell activity? |
+| Device integration and inspection, this page | Security devices themselves, such as NDR / HIDS management consoles / firewalls / intelligence sources | Is the device connected? Is it operational? Is active defense functioning? |
 
 In delivery projects, device inspection is one of the easier automation scenarios to deploy. Because all queries are read-only and do not involve host commands or human popups, it is suitable as a routine scheduled task.
 
@@ -56,11 +56,11 @@ Typical integration path:
 
 ## Inspection Principle
 
-Device inspection is executed by a dedicated subagent. Rex understands the goal, selects the device inspection subagent, and passes the device list, inspection items, and output requirements to it. The subagent calls device APIs, web2cli, file read/write, and channel tools in its own execution loop to fetch data, judge status, summarize, and notify.
+Device inspection is executed by a dedicated sub-agent. Rex understands the goal, selects the device inspection sub-agent, and passes the device list, inspection items, and output requirements to it. The sub-agent calls device APIs, web2cli, file read/write, and channel tools in its own execution loop to fetch data, judge status, summarize, and notify.
 
 ![Device inspection Agent configuration](../../../md/img/scenarios/device-inspection/device-inspector-agent-config.png)
 
-The benefit of this split is that Rex remains the unified entry point, while the device inspection subagent focuses on device health checks. For long-term reuse, only the subagent's tool permissions, Prompt, inspection thresholds, and output format need to be maintained.
+The benefit of this split is that Rex remains the unified entry point, while the device inspection sub-agent focuses on device health checks. For long-term reuse, only the sub-agent's tool permissions, prompt, inspection thresholds, and output format need to be maintained.
 
 ## Steps (WebUI)
 
@@ -213,4 +213,4 @@ The other 10 devices are healthy. See Workspace inspection/2026-03-28/14.json fo
 
 ---
 
-Related: [Scenario Overview](/en/md/scenarios) · [Device Management](/en/md/modules/devices) · [Host Inspection / Incident Forensics](/en/md/scenarios/host-forensics) · [Task Center](/en/md/modules/tasks) · [Skills](/en/md/modules/skills) · [Messaging & Alerting Integrations](/en/md/communication-channels)
+**Related Resources:** [Scenario Overview](/en/md/scenarios) · [Device Management](/en/md/modules/devices) · [Host Inspection / Incident Forensics](/en/md/scenarios/host-forensics) · [Task Center](/en/md/modules/tasks) · [Skills](/en/md/modules/skills) · [Messaging & Alerting Integrations](/en/md/communication-channels)

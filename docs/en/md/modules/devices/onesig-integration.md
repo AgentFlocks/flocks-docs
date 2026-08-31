@@ -2,7 +2,7 @@
 
 OneSIG integration connects the OneSIG third-party policy API to Flocks device management. Before integration, add an API verification configuration in the OneSIG console, obtain `ApiKey` and `Secret`, then return to Flocks and enter the device instance configuration.
 
-This page corresponds to the OneSIG policy API template. It applies to interfaces for device status, assets, policies, allowlists, blocklists, block allowlists, HTTP protection, and similar capabilities. This template uses the `ApiKey + Secret` HMAC-SHA1 signature mechanism.
+This section covers the configuration for the OneSIG policy API template. It applies to interfaces for device status, assets, policies, allowlists, blocklists, block allowlists, HTTP protection, and similar capabilities. This template uses the `ApiKey + Secret` HMAC-SHA1 signature mechanism.
 
 ## Add API Verification in OneSIG
 
@@ -40,7 +40,7 @@ After saving, run the connectivity test. After the test succeeds, the OneSIG ins
 
 ## FAQ
 
-| Question | Handling |
+| Question | Solution |
 | --- | --- |
 | Cannot find the API Linkage entry point | Confirm that the current account has protection policy or policy configuration management permissions. |
 | Connectivity test authentication failed | Check again that `ApiKey` and `Secret` come from the same API verification configuration. Avoid copying spaces or using an old key. |

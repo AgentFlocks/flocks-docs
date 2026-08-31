@@ -16,7 +16,7 @@ Prepare:
 
 - **API Key**: The `api_key` on the OneSEC page.
 - **Secret**: The `secret` on the OneSEC page.
-- **Base URL**: The OneSEC console address, commonly `https://console.onesec.net`; for private deployments, enter the actual access address.
+- **Base URL**: The OneSEC console address, typically `https://console.onesec.net`. For on-premises or private deployments, enter the actual server address.
 
 ## Enter Configuration in Flocks
 
@@ -38,7 +38,7 @@ After saving, run the connectivity test. After the test succeeds, the OneSEC ins
 
 ## FAQ
 
-| Question | Handling |
+| Question | Solution |
 | --- | --- |
 | Cannot find the Open API entry point | Confirm that the current account has platform management permissions. |
 | Connectivity test authentication failed | Copy `api_key` and `secret` again. Avoid copying spaces or using an old key. |

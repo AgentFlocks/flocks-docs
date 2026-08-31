@@ -8,7 +8,7 @@ The biggest difference from traditional playbooks or drag-and-drop workflow prod
 
 ### 1.1 What Workflow Solves
 
-Workflow answers "**what process should this work follow to run stably?**" When task steps are clear, inputs and outputs are explicit, and the capability needs reuse or scheduled execution, it should be promoted to a Workflow first.
+Workflow defines the stable process a task should follow. When task steps are clear, inputs and outputs are explicit, and the capability needs reuse or scheduled execution, it should be promoted to a Workflow first.
 
 In Flocks, a Workflow is not just a static flowchart. It is a runnable, testable, publishable security operations playbook. Rex converts natural-language requirements into nodes, data flow, and runtime configuration, then validates usability through single-node tests and full integration tests.
 
@@ -55,7 +55,7 @@ Simple rules:
 
 ### 3.1 Open the Workflow Page
 
-Go to **Agent Studio -> Workflow** from the sidebar. The page title is "Workflow" and is used to manage and execute workflows.
+Go to **Agent Studio -> Workflow** from the sidebar. Titled "Workflow", this page lets users manage and execute workflows.
 
 The list page displays workflows by source and provides **All / Built-in / Custom** filters:
 
@@ -98,7 +98,7 @@ After entering production operation, Workflows usually have five invocation or t
 4. **Kafka integration**: consume messages from topics and trigger workflows automatically, suitable for event streams, asynchronous processing, and high-frequency data ingestion.
 5. **Scheduled trigger**: run proactively on a fixed schedule, suitable for daily reports, weekly reports, periodic inspections, scheduled alert pulls, and similar scenarios.
 
-The publish page provides **Rex-assisted publishing**, guiding confirmation of runtime mode, authentication, field mapping, samples, and start/stop actions for **Publish as API, Syslog integration, Kafka integration, Webhook integration, scheduled trigger**, and other modes.
+The publish page provides **Rex-assisted publishing** for API services, event triggers such as Webhook, Syslog, and Kafka, and scheduled triggers. Rex guides users through runtime mode, authentication, field mapping, samples, and start/stop actions.
 
 When publishing as an API, the page generates a dedicated invocation address and API Key, plus call examples. When publishing as an event trigger, you can configure Webhook, Syslog, or Kafka input. Syslog scenarios usually require listener protocol, address, port, parsing format, and the field name written into Workflow inputs. For details, see [Invoke Workflow](/en/md/modules/workflow-invoke). Regardless of the method, run once on the page with sample data before enabling continuous operation.
 
@@ -224,7 +224,7 @@ Conversations inside the Workflow page and conversations in [Session Management]
 
 Workflows are suitable for stable, repeatable, testable processes. They are not suitable for hard-coding every situational judgment. In practice:
 
-- Keep node responsibilities clear. Avoid making one node handle too much logic.
+- Maintain single responsibility for each node. Avoid overloading a single node with excessive logic.
 - Keep schemas stable. Reduce implicit fields and free-text passing.
 - Encapsulate external API and tool calls centrally to make failures easier to locate.
 - Complex judgment can be delegated to Agent nodes, but avoid overly deep workflow nesting.

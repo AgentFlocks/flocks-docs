@@ -2,11 +2,11 @@
 
 The core question in cross-device deep investigation is: when facing an alert lead, how can an Agent collect data across multiple devices and connect fragmented data into a complete attack chain?
 
-Flocks encapsulates "cross-device data collection -> time-window alignment -> attack chain reconstruction -> traceability report" as an independent sub-Agent, which the main Agent `Rex` invokes as needed during triage. The sub-Agent has both direct API access and browser operation capabilities. It prioritizes API access; when API data is unavailable, it falls back to the browser approach. This switch remains transparent to the upper-level flow.
+Flocks encapsulates "cross-device data collection -> time-window alignment -> attack chain reconstruction -> traceability report" as an independent sub-agent, which the main Agent `Rex` invokes as needed during triage. The sub-agent has both direct API access and browser operation capabilities. It prioritizes API access; when API data is unavailable, it falls back to the browser approach. This transition is seamless to upper-level workflows.
 
 ## Scenario Overview
 
-Alert triage can answer "is this alert real?", but it cannot answer the following questions:
+Alert triage can determine whether an alert is real, but it does not resolve the following questions:
 
 - Does the outbound connection seen by NDR in the same time window correspond to the process seen by HIDS?
 - Did the firewall allow it? What files were left on the host?
@@ -51,17 +51,17 @@ Enter **Session Management -> + New Session** and provide Rex with the available
 
 The more structured the lead is, such as IP, time window, and suspicious behavior type, the more accurately Rex can split and dispatch concurrent subtasks.
 
-### Step 2: Rex Switches to the Cross-device Investigation Sub-Agent
+### Step 2: Rex Switches to the Cross-device Investigation Sub-agent
 
-After Rex identifies this as a cross-device linkage request, it delegates to the cross-device investigation sub-Agent. This is essentially a **multi-Agent architecture**:
+After Rex identifies this as a cross-device linkage request, it delegates to the cross-device investigation sub-agent. This is essentially a **multi-Agent architecture**:
 
 - Rex handles task splitting and timeline summarization
-- The cross-device investigation sub-Agent has an independent system prompt and focuses on data collection, alignment, and cross-checking
+- The cross-device investigation sub-agent has an independent system prompt and focuses on data collection, alignment, and cross-checking
 - Results flow back into Rex's context for follow-up actions
 
 ### Step 3: Concurrent Data Collection Across Devices
 
-The sub-Agent launches queries against connected devices **in parallel**:
+The sub-agent launches queries against connected devices **in parallel**:
 
 - Alert devices: NDR, TDP, XDR filtered by time window
 - Host devices: HIDS / EDR pulls processes, network connections, and login records
@@ -72,7 +72,7 @@ All raw data is written to the Workspace date directory, such as `3-28/cross/ndr
 
 ### Step 4: Time-window Alignment and Cross-checking
 
-The sub-Agent normalizes records from each device by timestamp and performs:
+The sub-agent normalizes records from each device by timestamp and performs:
 
 1. **Time-window alignment**: unify to the same time zone and narrow to relevant segments around the alert
 2. **Entity alignment**: connect records for the same IP / hostname / process across devices
@@ -95,24 +95,24 @@ After Rex reads the report, it can:
 - Pass key IOC to [Threat Intelligence and IOC Triage](/en/md/scenarios/threat-intel)
 - Solidify the full chain as a scheduled task, periodically rescan the time window, and notify when new related alerts appear
 
-## Real Case Walkthrough: Cross-device Puzzle for a Suspected Webshell Attack
+## Real Case Walkthrough: Correlating Cross-Device Events for a Suspected WebShell Attack
 
 Using a typical "alert triage -> cross-device investigation -> host forensics" linkage as an example:
 
-| Stage | Rex / sub-Agent action | Output / notes |
+| Stage | Rex / sub-agent action | Output / notes |
 | --- | --- | --- |
-| Trigger | Alert triage identifies a suspected webshell upload attack on `10.10.x.x` | Enters a state requiring cross-device corroboration |
-| Dispatch | Rex delegates to the cross-device investigation sub-Agent | Sub-Agent takes over; Rex only summarizes |
+| Trigger | Alert triage identifies a suspected WebShell upload attack on `10.10.x.x` | Enters a state requiring cross-device corroboration |
+| Dispatch | Rex delegates to the cross-device investigation sub-agent | Sub-agent takes over; Rex only summarizes |
 | Data collection | Concurrently queries NDR (outbound IP / URL), HIDS (process tree / file changes), and firewall (allow records) | Three raw data files persisted to `3-28/cross/` |
 | Alignment | Filters by the 08:15+/-10 min time window and finds matching NDR outbound activity + HIDS new process + firewall allow time | Timeline begins to form |
 | Expansion | Finds that the same source IP also hit two other hosts | Lateral movement suspected |
-| Report | Produces a three-stage timeline: "initial compromise -> webshell upload -> internal lateral movement" | Structured Markdown |
-| Linkage | Rex continues delegating the host forensics Agent to the suspected compromised host to verify whether the webshell file actually exists | Evidence loop closes |
+| Report | Produces a three-stage timeline: "initial compromise -> WebShell upload -> internal lateral movement" | Structured Markdown |
+| Linkage | Rex continues delegating the host forensics Agent to the suspected compromised host to verify whether the WebShell file actually exists | Evidence loop closes |
 
 ## Output Example (Report Fragment)
 
 ```text
-Investigation subject: suspected webshell attack on 10.10.x.x from 2026-03-28 08:00 to 10:00
+Investigation subject: suspected WebShell attack on 10.10.x.x from 2026-03-28 08:00 to 10:00
 Timeline:
   08:12  NDR  Outbound connection to 109.x.x.x:443, abnormal HTTP 400 Bad Request response
   08:14  Firewall  Allowed 109.x.x.x -> 10.10.x.x:80 (inside allowlist)
@@ -121,7 +121,7 @@ Timeline:
   08:22  NDR   Same source IP hit 10.10.x.y and 10.10.x.z (suspected lateral movement)
 
 Evidence matrix:
-  - Webshell upload: NDR(08:12) + HIDS(08:15) corroborate each other
+  - WebShell upload: NDR(08:12) + HIDS(08:15) corroborate each other
   - C2 outbound connection: HIDS(08:17) wget command line + NDR outbound traffic
 
 Recommendations:
@@ -152,4 +152,4 @@ Cross-device investigation itself is event-driven and not suitable for hourly in
 
 ---
 
-Related: [Scenario Overview](/en/md/scenarios) · [Alert Triage](/en/md/scenarios/alert-triage) · [Host Inspection / Incident Forensics](/en/md/scenarios/host-forensics) · [Threat Intelligence and IOC Triage](/en/md/scenarios/threat-intel) · [Agent](/en/md/modules/agents) · [Tool List](/en/md/modules/tools) · [Task Center](/en/md/modules/tasks)
+**Related Resources:** [Scenario Overview](/en/md/scenarios) · [Alert Triage](/en/md/scenarios/alert-triage) · [Host Inspection / Incident Forensics](/en/md/scenarios/host-forensics) · [Threat Intelligence and IOC Triage](/en/md/scenarios/threat-intel) · [Agent](/en/md/modules/agents) · [Tool List](/en/md/modules/tools) · [Task Center](/en/md/modules/tasks)

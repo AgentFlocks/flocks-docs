@@ -85,7 +85,7 @@ The main interaction surface in Flocks. Describe your goal directly to `Rex`; th
 
 ### 3.2 Agent
 
-Manage the main Agent (`Rex`) and sub-Agents for intelligence analysis, host investigation, vulnerability analysis, web data extraction, and more.
+Manage the main Agent (`Rex`) and sub-agents for intelligence analysis, host investigation, vulnerability analysis, web data extraction, and more.
 **Best for**: specialized execution roles for recurring task types; capturing mature investigation playbooks; separating command and execution.
 
 ### 3.3 Workflow
@@ -406,14 +406,14 @@ Six reusable scenarios are available. Each scenario follows **overview / inputs 
 | Alert source | Either API or web console |
 | Tools | Intelligence tools such as ThreatBook / VT / GreyNoise for IOC context enrichment |
 | Channel | At least one of WeCom / DingTalk / Feishu connected |
-| Expert Agent | Optional; an alert-analysis sub-Agent is built in, otherwise Rex analyzes directly |
+| Expert Agent | Optional; an alert-analysis sub-agent is built in, otherwise Rex analyzes directly |
 
 #### Steps in WebUI
 
 1. **Create a session**: create a new session and describe the goal in natural language, for example:
    > "Fetch the five latest alerts from the TDP page, triage them one by one, write the results as JSON, and send the summary to WeCom"
 2. **Rex fetches raw data**: call the API directly if available; otherwise use browser login and extraction. Raw alerts are **written to the Workspace date directory**, such as `3-28/alerts.json`; this is what allows scheduled tasks to reuse them
-3. **Delegate per-alert analysis to an Agent**: Rex handles slicing, dispatch, and aggregation. Each sub-Agent analyzes one alert independently, keeping contexts separate
+3. **Delegate per-alert analysis to an Agent**: Rex handles slicing, dispatch, and aggregation. Each sub-agent analyzes one alert independently, keeping contexts separate
 4. **Write JSON + send channel notification**: results are written back to Workspace, and a summary is sent through the channel
    > In multi-group environments, explicitly specify the `Session ID`
 5. **Turn it into a scheduled task**:
@@ -428,10 +428,10 @@ Six reusable scenarios are available. Each scenario follows **overview / inputs 
 | 0:00 | Confirms the WeCom bot and target Session ID are configured |
 | 0:36 | Fetches five alerts from the TDP page |
 | 1:03 | Writes complete raw data to the Workspace `3-28` directory |
-| 1:33 | Delegates analysis to the dedicated alert-analysis sub-Agent |
+| 1:33 | Delegates analysis to the dedicated alert-analysis sub-agent |
 | 2:04 | Analysis results take shape with structured fields and conclusions |
 | 2:22 | Pushes a notification to WeCom |
-| 2:42 | Identifies "file upload attack x4", "IP 109.x recurring", and "webshell + internal lateral movement" |
+| 2:42 | Identifies "file upload attack x4", "IP 109.x recurring", and "WebShell + internal lateral movement" |
 | 3:42 | Converts the whole process into an hourly scheduled task with WeCom notification |
 
 #### Output Example
@@ -445,7 +445,7 @@ Six reusable scenarios are available. Each scenario follows **overview / inputs 
     "src_ip": "109.x.x.x",
     "dst_asset": "10.10.x.x",
     "confidence": 0.85,
-    "conclusion": "Confirmed file upload attack; webshell implantation is possible",
+    "conclusion": "Confirmed file upload attack; WebShell implantation is possible",
     "related_alerts": ["20260328-003"],
     "recommended_action": "Isolate the asset + preserve evidence"
   }
@@ -472,7 +472,7 @@ Six reusable scenarios are available. Each scenario follows **overview / inputs 
 #### Inputs / Outputs
 
 - **Input**: target host list, established SSH / bastion channel
-- **Output**: baseline report, deep intrusion report with timeline + IoC + mining pool + brute-force source + persistence method, command execution audit trail
+- **Output**: baseline report, deep intrusion report with timeline + IOC + mining pool + brute-force source + persistence method, command execution audit trail
 
 #### Core Safety Mechanism
 
@@ -480,7 +480,7 @@ Six reusable scenarios are available. Each scenario follows **overview / inputs 
 | --- | --- |
 | **Allowlist** | Pure read-only commands such as `ps` / `netstat` / read-only `cat` paths / `last` / `who` are **executed automatically** |
 | **Blocklist** | Any write / modify / delete command such as `rm` / `sed -i` / `kill` / `iptables -A` is **rejected directly** |
-| **Gray area** | **Prompts for confirmation**: allow once, always allow, or treat as blocklisted? No action = default blocklist |
+| **Uncategorized / Gray Area** | **Prompts for confirmation**: allow once, always allow, or treat as blocklisted? No action = default blocklist |
 
 Meaning: analysts do not need to worry about the Agent damaging machines; high-risk actions require human approval; the full process is auditable.
 
@@ -491,7 +491,7 @@ Meaning: analysts do not need to worry about the Agent damaging machines; high-r
 2. **Rex delegates to the host-inspection Agent**: the expert Agent takes over with its own system prompt and tool stack
 3. **First baseline collection**: system information / CPU / memory / processes / network / login records / startup items / cron, all allowlisted
 4. **Find anomaly → deep investigation**: the Agent stops, explains what it found, lists sensitive commands it wants to run, and asks for human confirmation one by one
-5. **Produce a structured report**: host profile / anomaly findings / **complete timeline** / IoC / recommended actions
+5. **Produce a structured report**: host profile / anomaly findings / **complete timeline** / IOC / recommended actions
 6. **Optional**: convert to a scheduled task or link it into alert triage as an evidence chain
 
 #### Real Case Walkthrough: Mining Host Timeline Reconstruction, About Four Minutes
@@ -519,7 +519,7 @@ Timeline:
   2026-03-27 08:04  Downloaded mining program /tmp/xmrig
   2026-03-27 08:05  Created scheduled task /etc/cron.d/update
   2026-03-27 08:07  Established mining pool connection pool.xxx.com:3333
-IoC:
+IOC:
   - Mining pool: pool.xxx.com:3333
   - File: /tmp/xmrig (sha256: ...)
   - Scheduled task: /etc/cron.d/update
@@ -718,7 +718,7 @@ When a browser task becomes scheduled, runs stably, and has clear backend interf
     "recent_alerts": 42,
     "note": "High alert volume, but all are DNS egress; recommend optimizing the rule allowlist"
   },
-  "suggested_action": "whitelist_in_detection_rules"
+  "suggested_action": "allowlist_in_detection_rules"
 }
 ```
 
@@ -878,7 +878,7 @@ flocks stop && flocks restart
 | Term | Meaning |
 | --- | --- |
 | **Rex** | Flocks' default main Agent, responsible for command, analysis, and scheduling |
-| **Agent** | An intelligent entity that can independently receive goals and execute tasks, and can delegate to sub-Agents |
+| **Agent** | An intelligent entity that can independently receive goals and execute tasks, and can delegate to sub-agents |
 | **Workflow** | A runtime unit that organizes analysis steps, node relationships, and I/O constraints into a reusable process |
 | **Skill** | A capability package that provides domain knowledge, fixed processes, or integration standards to Agents |
 | **MCP** | Model Context Protocol, a protocol for unified access to external context / tool capabilities |

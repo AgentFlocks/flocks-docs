@@ -38,7 +38,7 @@ After saving, run the connectivity test. If the test fails, first check whether 
 
 ## FAQ
 
-| Question | Handling |
+| Question | Solution |
 | --- | --- |
 | Connectivity test returns 404 or path does not exist | First check whether `Base URL` includes the `/skyeye` suffix. |
 | Authentication failed | Confirm that `API Key` is the password-free login key from SSO key configuration, and check `Username`. |

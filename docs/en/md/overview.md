@@ -104,7 +104,7 @@ Flocks provides a unified tool system with built-in tools, API tools, Python too
 
 ### 3. Workflows and Task Center
 
-Tools answer "what can be done"; Workflows answer "how these actions are organized into a stable process". Flocks Workflows are not static flowcharts. They are automation playbooks that can be created, validated, tested, and run. Task Center further extends these capabilities into scheduled execution, batch processing, and continuous operations.
+Tools define what can be done, while Workflows organize those actions into stable processes. Flocks Workflows are not static flowcharts. They are automation playbooks that can be created, validated, tested, and run. Task Center further extends these capabilities into scheduled execution, batch processing, and continuous operations.
 
 ### 4. Skills and Organizational Knowledge Capture
 

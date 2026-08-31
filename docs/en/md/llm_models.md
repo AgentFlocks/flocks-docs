@@ -14,7 +14,7 @@ After model configuration is complete, test the connection immediately and set a
 
 ## 1. Recommended Models on the ThreatBook Model Platform
 
-The ThreatBook model platform provides a recommended model Provider for Flocks: `ThreatBook-cn-llm`. Models in this Provider are organized in the model list according to Flocks runtime scenarios and are suitable as default models, task models, or sub-Agent models.
+The ThreatBook model platform provides a recommended model Provider for Flocks: `ThreatBook-cn-llm`. Models in this Provider are organized in the model list according to Flocks runtime scenarios and are suitable as default models, task models, or sub-agent models.
 
 Recommended models include:
 
@@ -27,13 +27,13 @@ Recommended models include:
 | `qwen3-max` | 252K | High-complexity reasoning, critical tasks, main Agent or important Workflow. |
 | `kimi-k2.6` | 256K | Long-text understanding, report organization, material summarization. |
 | `deepseek-v4-flash` | 128K | Response-speed priority and cost-sensitive routine tasks. |
-| `minimax-m3` | 128K | Sub-Agents, lightweight tasks, daily Q&A, and tool assistance. |
+| `minimax-m3` | 128K | Sub-agents, lightweight tasks, daily Q&A, and tool assistance. |
 
 Usage recommendations:
 
 - On first deployment of Flocks, select a stable model from `ThreatBook-cn-llm` as the system default model.
 - The main Agent `Rex` should use a model with stronger reasoning and longer context, such as `minimax-m2.7`, `GLM-5`, `qwen3-max`, or `qwen3.6-plus`.
-- Sub-Agents can usually use lower-cost, faster-response models such as `deepseek-v4-flash` or `minimax-m3`.
+- Sub-agents can usually use lower-cost, faster-response models such as `deepseek-v4-flash` or `minimax-m3`.
 - For long-input scenarios such as batch alerts, logs, and asset data, prefer models with larger context length.
 - Even for recommended models, click **Test Connection** before setting them as default, and verify once with a real task.
 
@@ -90,7 +90,7 @@ Adjust the system default model in these situations:
 - The team wants to switch uniformly to a new model Provider.
 - Rex main sessions need stronger context, reasoning, or more stable tool calling.
 
-The default model should be stable, have sufficient context, and perform reliably with tool calling. Cost-sensitive sub-Agents can be configured separately with lighter models instead of downgrading the entire system default model.
+The default model should be stable, have sufficient context, and perform reliably with tool calling. Cost-sensitive sub-agents can be configured separately with lighter models instead of downgrading the entire system default model.
 
 ## 4. Configure a Model for Each Agent
 
@@ -128,12 +128,12 @@ Specify a model for an Agent in these scenarios:
 - An Agent performs complex reasoning and needs a stronger model.
 - An Agent has high task volume and should use a lower-cost or faster-response model.
 - An Agent depends on a specific model's tool-calling stability.
-- A sub-Agent handles only a narrow-domain task and can use a medium or small model around 30B to reduce cost.
+- A sub-agent handles only a narrow-domain task and can use a medium or small model around 30B to reduce cost.
 
 Model selection recommendations:
 
 - The main Agent `Rex` must use the strongest available model. Prefer recommended models from the ThreatBook model platform. For locally self-hosted models, use a model larger than 200B parameters.
-- Sub-Agents can generally switch to smaller models. Depending on task complexity, choose 7B, 30B, or 70B-class models and balance quality, cost, and response speed.
+- Sub-agents can generally switch to smaller models. Depending on task complexity, choose 7B, 30B, or 70B-class models and balance quality, cost, and response speed.
 
 ### 4.4 Relationship Between Default Model and Agent-specific Model
 

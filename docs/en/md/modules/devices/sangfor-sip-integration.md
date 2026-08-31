@@ -16,7 +16,7 @@ Key fields:
 
 - **Platform Name**: Use `flocks` so it is easy to identify in the SIP console.
 - **Platform IP**: Enter the **IP of the machine running the Flocks service**, not the SIP IP.
-- **Reported Assets**: Select according to actual needs. Usually you can select all at first.
+- **Reported Assets**: Select based on operational requirements; selecting all by default is recommended during initial setup.
 - **Transport Protocol**: Select `Restful API`.
 - **Authentication Account / Authentication Password**: Used when Flocks connects to SIP.
 
@@ -42,7 +42,7 @@ After saving, run the connectivity test. Confirm that the machine running Flocks
 
 ## FAQ
 
-| Question | Handling |
+| Question | Solution |
 | --- | --- |
 | SIP-side platform configuration cannot call back | Check whether **Platform IP** in SIP is set to the IP of the machine running the Flocks service. |
 | Flocks connectivity test fails | Check whether **SIP Host / IP** is set to the IP address of Sangfor SIP, not the Flocks IP. |

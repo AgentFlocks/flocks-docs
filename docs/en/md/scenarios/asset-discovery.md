@@ -2,7 +2,7 @@
 
 This scenario addresses a basic ASM (attack surface management) question: given a domain or company name, how can you build the most complete possible view of that organization's internet-exposed assets?
 
-Flocks does not try to provide yet another scanner in this scenario. Its value is to place multiple external discovery sources, the enterprise CMDB, and threat intelligence into the same Agent context, so asset volume and asset risk appear in the same result.
+Rather than acting as another standalone scanner, Flocks correlates external discovery sources, enterprise CMDB data, and threat intelligence into a unified Agent context, so asset volume and asset risk appear in the same result.
 
 ## Scenario Overview
 
@@ -12,7 +12,7 @@ Typical pain points in external asset discovery include:
 - Using a single discovery platform, such as FOFA / Shodan / ThreatBook assets, always leaves coverage gaps
 - After discovery, results still need manual correlation with internal information: who uses it, and does it have vulnerabilities?
 
-Flocks has Rex connect the whole chain: external discovery, classification and aggregation, internal correlation, risk tagging, and report output.
+Rex connects the full workflow: external discovery, classification and aggregation, internal correlation, risk tagging, and report output.
 
 ## Inputs and Outputs
 
@@ -57,7 +57,7 @@ Rex:
 
 ### Step 3: Classify and Aggregate
 
-This step shows the improvement Flocks provides beyond simply summarizing multiple source results:
+Unlike basic multi-source summarization, Flocks enhances asset context through structured categorization:
 
 - Classify by **business system**, such as main site / mail / OA / API / CDN / third-party hosting
 - Classify by **environment**, such as production / test / staging
@@ -98,7 +98,7 @@ Typical report structure:
 | Input | Seed domain `threatbook.cn` | Expand from one point |
 | Discovery | Calls ThreatBook assets + FOFA + certificate transparency logs in parallel | Gets a batch of subdomains + IPs |
 | Deduplicate and merge | Same IP returned with different tags by multiple sources -> merge | Use field union and strict verdict |
-| Classification | Main site / official blog / docs site / admin backend / CDN / third-party | Based on naming conventions and Banner |
+| Classification | Official website / blog / docs site / admin backend / CDN / third-party | Based on naming conventions and Banner |
 | Internal correlation | Match CMDB, none in this example -> all treated as "known assets" | Real projects can usually match 80-90% |
 | Risk tagging | Certificate status normal; no IP hits in threat intelligence; if an exposed admin backend exists, mark it as key attention | Transparent evidence chain |
 | Output | Markdown report + JSON | Ready to deliver |
@@ -117,11 +117,11 @@ Typical report structure:
 - Key attention: 1 (admin backend directly exposed to the internet)
 
 ## Classification View
-- Main site / official site: www.threatbook.cn, ...
+- Official Website: www.threatbook.cn, ...
 - Product console: console.threatbook.cn
 - Documentation: docs.threatbook.cn
-- API：api.threatbook.cn
-- CDN：xxx.cdn.*
+- API: api.threatbook.cn
+- CDN: xxx.cdn.*
 - Third-party hosting: <identified SaaS>
 
 ## Risk List
@@ -163,4 +163,4 @@ These tasks are attached to Task Center. New / changed assets are automatically 
 
 ---
 
-Related: [Scenario Overview](/en/md/scenarios) · [Threat Intelligence and IOC Triage](/en/md/scenarios/threat-intel) · [Internal Security Product Integration](/en/md/scenarios/network-integration) · [Browser Automation](/en/md/scenarios/browser-automation) · [Task Center](/en/md/modules/tasks)
+**Related Resources:** [Scenario Overview](/en/md/scenarios) · [Threat Intelligence and IOC Triage](/en/md/scenarios/threat-intel) · [Internal Security Product Integration](/en/md/scenarios/network-integration) · [Browser Automation](/en/md/scenarios/browser-automation) · [Task Center](/en/md/modules/tasks)

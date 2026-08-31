@@ -6,14 +6,14 @@ Channel Management configures IM and email channels so Rex, Agents, Workflows, a
 
 ### 1.1 What Channel Management Solves
 
-Channel Management answers the question: "**How does Flocks enter the team's daily collaboration entrypoints?**" After channels are configured, users can trigger Rex in IM groups, direct chats, or email threads. Task Center can also push periodic task results to specified groups, users, or mailboxes.
+Channel Management connects Flocks to the team's daily collaboration entrypoints. After channels are configured, users can trigger Rex in IM groups, direct chats, or email threads. Task Center can also push periodic task results to specified groups, users, or mailboxes.
 
 Channel capabilities include:
 
 - Enable or disable channels.
 - Configure app credentials or bot credentials.
 - View connection status, uptime, recent messages, reconnect count, and error count.
-- Configure the default Agent, trigger mode, user whitelist, and advanced parameters.
+- Configure the default Agent, trigger mode, user allowlist, and advanced parameters.
 - Restart connections, refresh status, save changes, and apply them.
 
 ## 2. Supported Channels
@@ -123,11 +123,11 @@ Use WebSocket first when available because it does not require a public callback
 
 ### 5.2 Why Does the Group Chat Not Respond?
 
-Check first:
+Verify the following:
 
 - Whether the channel is enabled and running.
 - Whether the group chat requires @ mentioning the bot.
-- Whether the user or group is in the whitelist.
+- Whether the user or group is in the allowlist.
 - Whether the default Agent is configured correctly.
 - Whether logs show connection errors or message deduplication.
 

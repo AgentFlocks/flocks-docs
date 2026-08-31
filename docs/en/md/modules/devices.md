@@ -1,12 +1,12 @@
 # Device Management
 
-Device management corresponds to the **Data Sources and Devices** page in the WebUI. It manages access to security devices and data sources in one place. It maintains a device or data source along three dimensions: API access, web2cli actions, and device Skill.
+Device management corresponds to the **Data Sources and Devices** page in the WebUI. It manages access to security devices and data sources in one place. It maintains a device or data source along three dimensions: API access, web2cli (Web-to-CLI page automation) actions, and device Skill.
 
 ## 1. Purpose
 
 ### 1.1 What Device Management Solves
 
-Device management answers the question "**How does Flocks connect to security devices and data sources in an enterprise?**" It does more than record a device inventory; it focuses on how each device can be used by the platform.
+Device management connects Flocks to enterprise security devices and data sources. It does more than record a device inventory; it focuses on how each device can be used by the platform.
 
 A device or data source usually needs to maintain:
 
@@ -14,7 +14,7 @@ A device or data source usually needs to maintain:
 - Health status: online, abnormal, or not configured.
 - Last synchronization time and connectivity test result.
 - API access capabilities.
-- web2cli page-action capabilities.
+- web2cli (Web-to-CLI page automation) capabilities.
 - Device Skill and default Workflow bindings.
 
 ### 1.2 Three Capability Dimensions
@@ -22,7 +22,7 @@ A device or data source usually needs to maintain:
 | Dimension | Description | Best for |
 | --- | --- | --- |
 | **Device API Access** | Access alerts, assets, health status, rules, evidence, and other data through interfaces. | Devices with stable APIs or APIs that can be captured and formalized. |
-| **Device web2cli** | Record or convert operations in a Web console into executable actions. | Devices that only have a Web management console or incomplete APIs. |
+| **Device web2cli** | Record or convert Web console operations into executable page-automation actions. | Devices that only have a Web management console or incomplete APIs. |
 | **Device Skill** | Capture device inspection methods, field explanations, alert triage logic, and operating rules. | Device scenarios that require team experience and judgment criteria. |
 
 ## 2. Page Structure

@@ -1,6 +1,6 @@
 # Task Center
 
-Task Center answers "**how do these capabilities keep running on schedule?**" If Workflow answers how to do something, Agent answers who does it, and Workspace answers where outputs go, Task Center answers "**when it runs, how it runs, how failures are handled, and where results are delivered**."
+Task Center keeps proven capabilities running on a defined schedule. Workflow defines the process, Agent defines the execution role, Workspace stores the outputs, and Task Center manages **when a task runs, how it runs, how failures are handled, and where results are delivered**.
 
 Task Center is designed to turn a proven session, Agent, or Workflow into an ongoing security operations routine. The platform no longer acts only after receiving instructions; it can keep working around inspection, triage, reporting, monitoring, and notification goals.
 
@@ -11,7 +11,7 @@ Task Center is designed to turn a proven session, Agent, or Workflow into an ong
 Task Center carries Flocks' **scheduled and continuous operations capabilities**. It currently covers:
 
 - **Task queue**: queue one-off tasks, with priority, status tracking, cancellation, retry, and rerun support.
-- **Scheduled tasks**: trigger Agents / Workflows at a one-time scheduled time or on a Cron schedule.
+- **Scheduled tasks**: trigger Agents / Workflows at a single scheduled run time or on a recurring Cron schedule.
 - **API services**: centrally view API services published from Workflows.
 - **Execution records**: keep the input snapshot, status, duration, result summary, and error information for each run.
 - **Recovery and troubleshooting**: restore queue state after service restarts, making it easier to determine whether a task ran, where it stopped, and why it failed.
@@ -28,7 +28,7 @@ You can think of Task Center as Flocks' built-in "**lightweight SOAR scheduler**
 | [Workspace](/en/md/modules/workspace) | Task input snapshots, intermediate data, reports, and final outputs usually land in the current Workspace `outputs/`. |
 | [Channel Management](/en/md/modules/channels) | Task results, failure notifications, and summaries can be pushed to WeCom, Feishu, DingTalk, IM, and other channels. |
 | [Flocks CLI](/en/md/modules/cli) | `flocks task ...` can be used from the command line to create, view, cancel, and rerun tasks. |
-| [Flocks / Slash Commands](/en/md/modules/slash-commands) | `/tasks` and `/queue` can be used in sessions to view Task Center and queue status. |
+| [Flocks / Slash Commands](/en/md/modules/slash-commands) | Supports task management in sessions through `/tasks` and `/queue`. |
 
 ## 2. Use Cases
 

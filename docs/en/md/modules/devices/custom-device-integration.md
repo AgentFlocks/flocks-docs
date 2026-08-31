@@ -6,7 +6,7 @@ Suitable targets include NDR, WAF, firewalls, HIDS, EDR, situational awareness p
 
 ## 1. Integration Entry Point
 
-After entering **Device Integration**, select **Add Device**, then choose **Custom Device** in the vendor selection. Custom devices currently mainly support three paths: API integration, WebCLI integration, and Workflow integration.
+After entering **Device Integration**, select **Add Device**, then choose **Custom Device** in the vendor selection. Custom devices primarily support three integration paths: API, WebCLI, and Workflow integration.
 
 <figure class="device-doc-shot device-doc-shot--medium">
   <img src="../../../../md/img/modules/devices/custom-access-mode.png" alt="Select a custom device integration method">
@@ -15,11 +15,11 @@ After entering **Device Integration**, select **Add Device**, then choose **Cust
 
 | Integration Method | Applicable Scenario | Generated Result |
 | --- | --- | --- |
-| API Integration | The device provides an official API, private API, OpenAPI document, or HTTP interfaces that can be organized. | Rex uses `tool-builder` to generate a reusable device plugin. |
+| API Integration | The device provides an official API, private API, OpenAPI document, or HTTP interfaces that can be organized. | Rex leverages `tool-builder` to generate a reusable device plugin. |
 | WebCLI Integration | The device has no open API, or key capabilities can only be completed from the Web console. | Rex uses `web2cli` to capture page behavior and hidden interfaces, then generates a WebCLI device plugin as needed. |
 | Workflow Integration | Device data is continuously pushed through Syslog, Kafka, Webhook, or similar inputs. | Go to the Workflow publishing / integration page to configure the input source and connect the device event stream to the specified Workflow. |
 
-If the device supports Syslog, Kafka, or Webhook push, prefer **Workflow Integration**. Connect this type of event stream to the publishing / integration entry point of [Workflow](/en/md/modules/workflow) instead of creating a device plugin here. You can open any Workflow on the Workflow page and enter **Publish / Integrate** to view and configure the corresponding entry point.
+If the device supports Syslog, Kafka, or Webhook push, use **Workflow Integration** instead. Connect this type of event stream to the publishing / integration entry point of [Workflow](/en/md/modules/workflow) instead of creating a device plugin here. You can open any Workflow on the Workflow page and enter **Publish / Integrate** to view and configure the corresponding entry point.
 
 ## 2. API Integration Process
 
@@ -34,7 +34,7 @@ API integration is suitable for scheduled execution, recurring tasks, batch quer
 
 Prepare at least:
 
-- Product, vendor, and version information.
+- Product details, including vendor name and version.
 - API documentation links, OpenAPI files, PDF/Word documents, or interface examples.
 - Base URL or typical deployment address.
 - Authentication method and credential types, such as API Key, Token, AK/SK, username and password, or signature rules.
@@ -72,7 +72,7 @@ WebCLI integration is suitable for devices without stable APIs, with insufficien
 
 Prepare at least:
 
-- Product, vendor, and version information.
+- Product details, including vendor name and version.
 - Login URL or target page URL.
 - Page behaviors or interfaces to capture, such as alert lists, asset details, blocking an IP, or exporting reports.
 - Authentication constraints, permission requirements, and available login state.
@@ -80,7 +80,7 @@ Prepare at least:
 
 ### 3.2 Configure Login State
 
-WebCLI device plugins use the `cookie/auth-state` approach by default: they first reuse login-state files saved by the browser, and when needed, use a username and password to help refresh the login state. Do not write Cookie, Token, or auth state JSON directly into plugin files.
+WebCLI device plugins rely on saved cookie or authentication state (auth-state) by default: they first reuse login-state files saved by the browser, and when needed, use a username and password to help refresh the login state. Do not write Cookie, Token, or auth state JSON directly into plugin files.
 
 <figure class="device-doc-shot device-doc-shot--narrow">
   <img src="../../../../md/img/modules/devices/custom-webcli-config.png" alt="WebCLI device plugin configuration form">
@@ -136,7 +136,7 @@ Key rules:
 - `version` participates in generating the device template `storage_key`; the page shows an identifier similar to `testdevice_api_v0_1_0`.
 - `credential_fields` determines which fields the instance configuration form displays and which fields are saved as secrets.
 - The tool YAML `provider` must match `_provider.yaml.service_id`.
-- High-risk write operations should enable confirmation in the tool YAML. Do not make deletion, blocking, or isolation actions default actions without confirmation.
+- High-risk write operations must require user confirmation in the tool YAML. Do not make deletion, blocking, or isolation actions default actions without confirmation.
 
 ## 6. Device List After Integration
 
@@ -158,7 +158,7 @@ In device details, you can also view the **Tools** tab. Device tools can be enab
 
 ## 7. FAQ
 
-| Question | Handling |
+| Question | Solution |
 | --- | --- |
 | A normal API tool was generated, but it is not visible on the device page | Confirm that the plugin is located under `tools/device/<plugin_id>/` and `_provider.yaml` contains `integration_type: device`. |
 | API documentation is incomplete | First have Rex clarify authentication, Base URL, interface inputs and outputs, and error codes. Integrate only confirmed interfaces. |

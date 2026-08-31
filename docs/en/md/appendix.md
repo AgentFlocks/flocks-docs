@@ -101,7 +101,7 @@ Flocks' default main Agent. It usually handles overall control, analysis, and sc
 
 ### Agent
 
-An intelligent agent that can independently receive goals and execute tasks. It can complete work directly or delegate to sub-Agents.
+An intelligent agent that can independently receive goals and execute tasks. It can complete work directly or delegate to sub-agents.
 
 ### Workflow
 

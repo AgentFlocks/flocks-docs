@@ -36,7 +36,7 @@ After saving, run the connectivity test and confirm that the credentials, networ
 
 ## FAQ
 
-| Question | Handling |
+| Question | Solution |
 | --- | --- |
 | Connectivity test returns authentication failure | Check again that `API Key` and `Secret` come from the same requester or the same TDP environment. |
 | The page is accessible but the API is not | Check whether `Base URL` is the API service entry point, not only a redirect address for browser access. |

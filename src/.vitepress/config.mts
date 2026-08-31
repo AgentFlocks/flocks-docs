@@ -141,11 +141,11 @@ export default defineConfig({
                 { text: '5.1 Scenario Overview', link: '/en/md/scenarios' },
                 { text: '5.2 SOC Workspace Suite', link: '/en/md/scenarios/soc-workspace-suite' },
                 {
-                  text: '5.3 Alert Noise Reduction',
+                  text: '5.3 Alert Denoising',
                   link: '/en/md/scenarios/alert-noise-reduction',
                   collapsed: true,
                   items: [
-                    { text: '5.3.1 Real-time NDR Denoising Workflow', link: '/en/md/scenarios/stream-ndr-alert-denoise' },
+                    { text: '5.3.1 Real-time NDR Alert Denoising Workflow', link: '/en/md/scenarios/stream-ndr-alert-denoise' },
                   ],
                 },
                 {

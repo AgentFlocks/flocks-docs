@@ -38,7 +38,7 @@ Guides in the detail page workbench mainly fall into three categories.
 | --- | --- | --- |
 | Assisted modification | Modify functional requirements, modify node function, edit node implementation, adjust flow structure, generate workflow | Change business goals, node responsibilities, code, field mappings, edge relationships, or the overall process. |
 | Assisted configuration | Smart configuration, check current configuration, configure input method, confirm source data, set output destination, adjust filtering rules, validate sample data, apply configuration plan | Clarify inputs and outputs, filtering rules, sample validation, and configuration templates. |
-| Assisted publishing | Publish as API, Syslog integration, Kafka integration, Webhook integration, scheduled trigger | Configure how the workflow is called by external systems or triggered continuously. |
+| Assisted publishing | API services, event triggers, and scheduled triggers | Configure how the workflow is called by external systems or triggered continuously. |
 
 After clicking a guide button, Rex automatically carries the corresponding intent. When entering natural-language requirements directly in the workbench, also state the modification target, impact scope, and acceptance criteria clearly.
 
@@ -98,4 +98,4 @@ After modification, do at least three things:
 
 If the modification affects publishing mode, return to the **Publish** tab and check whether API, Syslog, Kafka, Webhook, or scheduled trigger configuration is still valid.
 
-Related: [Workflow](/en/md/modules/workflow) · [Create Workflow](/en/md/modules/workflow-create) · [Invoke Workflow](/en/md/modules/workflow-invoke)
+**Related Resources:** [Workflow](/en/md/modules/workflow) · [Create Workflow](/en/md/modules/workflow-create) · [Invoke Workflow](/en/md/modules/workflow-invoke)

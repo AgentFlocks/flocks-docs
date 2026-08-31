@@ -155,4 +155,4 @@ After generation, continue validation:
 
 It is best to provide Rex with one sample data item. This lets Rex immediately use the sample data for single-node tests and full integration tests after generating the Workflow.
 
-Related: [Workflow](/en/md/modules/workflow) · [Modify Workflow](/en/md/modules/workflow-edit) · [Invoke Workflow](/en/md/modules/workflow-invoke)
+**Related Resources:** [Workflow](/en/md/modules/workflow) · [Modify Workflow](/en/md/modules/workflow-edit) · [Invoke Workflow](/en/md/modules/workflow-invoke)

@@ -1,8 +1,8 @@
 # Tools
 
-Tools is the execution capability management page in Flocks. It centrally manages built-in tools, API tools, local tools, and external services connected through MCP (Model Context Protocol). In the latest WebUI, MCP has been integrated into the Tools page and is no longer a separate top-level menu.
+The **Tools** page is the central execution capability management interface in Flocks. It centrally manages built-in tools, API tools, local tools, and external services connected through MCP (Model Context Protocol). In the latest WebUI, MCP has been integrated into the Tools page and is no longer a separate top-level menu.
 
-Tools answer "what actions can Agents and Workflows perform?" Agents can use tools as callable capabilities, and Workflows can use tools as nodes. Rex can also use natural language to help integrate, verify, and debug tools based on API documentation, interface descriptions, or MCP service information.
+Tools define the actions available to Agents and Workflows. Agents can use tools as callable capabilities, and Workflows can use tools as nodes. Rex can also leverage natural language to assist in integrating, validating, and debugging tools based on API documentation, interface descriptions, or MCP service information.
 
 ## 1. Purpose
 
@@ -19,7 +19,7 @@ Tools unifies scattered execution capabilities for registration, display, config
 
 | Module | Relationship |
 | --- | --- |
-| [Agent](/en/md/modules/agents) | Agents can configure tool whitelists, deciding which tools they can call. |
+| [Agent](/en/md/modules/agents) | Agents can configure tool allowlists, deciding which tools they can call. |
 | [Workflow](/en/md/modules/workflow) | Workflow tool nodes can call APIs, MCP, local tools, or built-in tools. |
 | [Skills](/en/md/modules/skills) | Skills can describe correct usage, input requirements, and judgment logic for certain tools. |
 | [Model List](/en/md/llm_models) | Tool calling usually depends on the model's tool-calling capability and parameter generation stability. |
@@ -371,9 +371,9 @@ To verify whether an Agent is allowed to call a tool, TUI's debug agent command 
 
 ## 10. How Agents and Workflows Use Tools
 
-### 10.1 Agent Tool Whitelist
+### 10.1 Agent Tool Allowlist
 
-Tools are registered at the platform level, but Agents can configure their own tool whitelists. This lets each Agent see only tools relevant to its responsibilities, reducing the chance of wrong calls.
+Tools are registered at the platform level, but Agents can configure their own tool allowlists. This lets each Agent see only tools relevant to its responsibilities, reducing the chance of wrong calls.
 
 For example:
 
@@ -461,11 +461,11 @@ Many tools only return results by default and do not write to disk. When file ou
 
 ### 12.6 Can an API Tool Be Used Only by Specific Agents?
 
-Yes. After registration, a tool is a platform capability, but each [Agent](/en/md/modules/agents) can configure its own tool whitelist. This prevents Agents from using irrelevant tools by mistake.
+Yes. After registration, a tool is a platform capability, but each [Agent](/en/md/modules/agents) can configure its own tool allowlist. This prevents Agents from using irrelevant tools by mistake.
 
 ### 12.7 What If an MCP Service Fails to Connect?
 
-Check first:
+Verify the following:
 
 - Whether the stdio startup command can execute in the current environment.
 - Whether command arguments are one per line and in the correct order.

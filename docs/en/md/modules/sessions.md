@@ -6,12 +6,12 @@ Session Management is the primary interaction entry point in Flocks. Users talk 
 
 ### 1.1 What Session Management Solves
 
-Session Management answers "**where does this work start, and how do the user and Rex move it forward together?**" It is not a generic chat window. It is Flocks' task session space.
+Session Management is where work starts and where users and Rex move a task forward together. It is not a generic chat window. It is Flocks' task session space.
 
 A session can contain:
 
 - Task goals, additional clues, and user feedback.
-- Rex's task decomposition, tool calls, sub-Agent delegation, and result summaries.
+- Rex's task decomposition, tool calls, sub-agent delegation, and result summaries.
 - Files, reports, JSON results, and intermediate evidence produced during execution.
 - Context for later turning the work into an Agent, Skill, Workflow, or scheduled task.
 
@@ -21,7 +21,7 @@ Rex conversations triggered from different product areas are all collected on th
 
 | Module | Relationship |
 | --- | --- |
-| [Agent](/en/md/modules/agents) | Sessions are handled by Rex by default, and can also be switched directly to a specific sub-Agent. |
+| [Agent](/en/md/modules/agents) | Sessions are handled by Rex by default, and can also be switched directly to a specific sub-agent. |
 | [Skills](/en/md/modules/skills) | Rex can load a Skill in a session, or turn successful experience into a Skill. |
 | [Workflow](/en/md/modules/workflow) | You can create, run, modify, and test Workflows in a session; Rex conversations from the Workflow page also appear in Session Management. |
 | [Tools](/en/md/modules/tools) | Rex calls tools as needed, and can also generate new tools through a session. |
@@ -51,7 +51,7 @@ Go to **AI Workspace -> Session Management** and describe the goal directly:
 Help me analyze this batch of NDR alerts and output the high-risk alert list, evidence, and handling recommendations.
 ```
 
-The clearer the description, the easier it is for Rex to select the right tools, Skills, Workflows, or sub-Agents. Include the input data, target systems, expected output, time range, and constraints when possible.
+The clearer the description, the easier it is for Rex to select the right tools, Skills, Workflows, or sub-agents. Include the input data, target systems, expected output, time range, and constraints when possible.
 
 ### 3.2 Start the SOC Workspace from Alert Operations
 
@@ -75,19 +75,19 @@ If you want to consistently select a specific Agent, say so explicitly:
 Use Security Inspection Agent to complete this device inspection.
 ```
 
-### 3.4 Select a Sub-Agent Directly
+### 3.4 Select a sub-agent Directly
 
-There are three common ways to use a specific sub-Agent:
+There are three common ways to use a specific sub-agent:
 
 | Method | Effect |
 | --- | --- |
-| **Tell Rex in natural language** | For example, "Use Security Inspection Agent to complete this device inspection." Rex understands the instruction and delegates to that sub-Agent. |
-| **@ a sub-Agent in the input** | For example, `@security-inspection analyze this batch of inspection data`. This is useful when you want to explicitly name a sub-Agent for the task. |
+| **Tell Rex in natural language** | For example, "Use Security Inspection Agent to complete this device inspection." Rex understands the instruction and delegates to that sub-agent. |
+| **@ a sub-agent in the input** | For example, `@security-inspection analyze this batch of inspection data`. This is useful when you want to explicitly name a sub-agent for the task. |
 | **Select the conversation Agent on the page** | Switch the current session directly to an Agent, which then handles the following conversation. |
 
-All of these methods can route the task consistently to a specific sub-Agent. The difference is that when you specify it in natural language, Rex still acts as the main entry point for understanding and delegation. When you use `@sub-Agent` or select an Agent on the page, the intent is more direct and better suited to debugging or fixing the execution role.
+All of these methods can route the task consistently to a specific sub-agent. The difference is that when you specify it in natural language, Rex still acts as the main entry point for understanding and delegation. When you use `@sub-agent` or select an Agent on the page, the intent is more direct and better suited to debugging or fixing the execution role.
 
-Using a specific sub-Agent directly is suitable for:
+Using a specific sub-agent directly is suitable for:
 
 - Debugging an Agent's Prompt.
 - Verifying that an Agent can complete a task independently.

@@ -1,6 +1,6 @@
 # Batch NDR Triage Workflow
 
-**Batch NDR Triage Workflow** is a continuous triage solution based on the built-in Flocks Workflow `stream_alert_triage`. It periodically reads noise reduction results produced by the real-time NDR noise reduction Workflow, performs batch triage on the remaining HTTP logs and alerts, and generates the triage report for the day.
+**Batch NDR Triage Workflow** is a continuous triage solution based on the built-in Flocks Workflow `stream_alert_triage`. It periodically reads denoising results produced by the real-time NDR alert denoising Workflow, performs batch triage on the remaining HTTP logs and alerts, and generates the triage report for the day.
 
 `stream_alert_triage` appears on the Workflow page as a custom or built-in Workflow card.
 
@@ -8,12 +8,12 @@
 
 ## 1. Purpose
 
-The real-time NDR noise reduction Workflow continuously receives HTTP traffic logs pushed by TDP, SkyEye, and similar devices, and filters duplicate, low-value, or deterministic noise. `stream_alert_triage` then performs further triage on the remaining logs after noise reduction.
+The real-time NDR alert denoising Workflow continuously receives HTTP traffic logs pushed by TDP, SkyEye, and similar devices, and filters duplicate, low-value, or deterministic noise. `stream_alert_triage` then performs further triage on the remaining logs after denoising.
 
-It is suitable for:
+This workflow is optimized for:
 
-- HTTP logs and NDR alerts that still need attention after noise reduction.
-- Noise reduction result files archived by day or by time window.
+- HTTP logs and NDR alerts that still need attention after denoising.
+- Denoising result files archived by day or by time window.
 - Duty shift, operations, and review scenarios that require periodic triage reports.
 - Complex alerts that require intelligence, assets, vulnerabilities, and AI triage capabilities.
 
@@ -24,18 +24,18 @@ Before using `stream_alert_triage`, complete the following:
 | Prerequisite | Requirement |
 | --- | --- |
 | Large model configuration | Flocks has a usable large model configured and set as the default model. |
-| Real-time NDR noise reduction Workflow | [Real-time NDR Noise Reduction Workflow](/en/md/scenarios/stream-ndr-alert-denoise) is configured and can generate noise reduction result files for the current day. |
-| Data directory | `stream_alert_triage` can read the noise reduction result files written by the noise reduction Workflow. |
+| Real-time NDR alert denoising Workflow | [Real-time NDR Alert Denoising Workflow](/en/md/scenarios/stream-ndr-alert-denoise) is configured and can generate denoising result files for the current day. |
+| Data directory | `stream_alert_triage` can read the denoising result files written by the alert denoising Workflow. |
 | Triage context | Threat intelligence, asset information, discovery results, or vulnerability information should be integrated to improve triage quality. |
 | Task center | Required to trigger the Workflow periodically through scheduled tasks. |
 
 ## 3. Core Principle
 
-The core logic of `stream_alert_triage` is to locate the day's noise reduction result files by `input_date`, read the retained log data after noise reduction, and complete batch triage with multiple context sources.
+The core logic of `stream_alert_triage` is to locate the day's denoising result files by `input_date`, read the retained log data after denoising, and complete batch triage with multiple context sources.
 
 The triage process usually combines:
 
-- **Intelligence**: external intelligence and history for IPs, domains, URLs, file hashes, and other IOC.
+- **Intelligence**: external intelligence and history for IPs, domains, URLs, file hashes, and other IOCs.
 - **Flocks AI triage capability**: generates triage conclusions based on log fields, request paths, status codes, rule hits, and context.
 - **Discovery**: enriches public asset, exposed service, DNS resolution, and port information.
 - **Asset vulnerability analysis**: determines risk level using target assets, components, vulnerabilities, and attack paths.
@@ -63,12 +63,12 @@ For more Workflow installation and invocation methods, see [Workflow](/en/md/mod
 
 ## 5. Enable Scheduled Triage
 
-It is recommended to periodically call `stream_alert_triage` through **Task Center -> Scheduled Tasks**. The scheduled task runs the Workflow at the configured frequency, reads remaining log data processed by the real-time NDR noise reduction Workflow, and generates the triage report for that run.
+It is recommended to periodically call `stream_alert_triage` through **Task Center -> Scheduled Tasks**. The scheduled task runs the Workflow at the configured frequency, reads remaining log data processed by the real-time NDR alert denoising Workflow, and generates the triage report for that run.
 
 You can ask Rex in a session to create a scheduled task. The task description can be:
 
 ```text
-Run the stream_alert_triage Workflow with `input_date` set to today's date in YYYY-MM-DD format. The Workflow automatically reads the day's noise reduction result files, performs triage, and generates a report. After completion, read the generated `pipeline_summary.md` and summarize the key conclusions from this triage run, including high-risk alert count, attack success rate, and main attack types.
+Run the stream_alert_triage Workflow with `input_date` set to today's date in YYYY-MM-DD format. The Workflow automatically reads the day's denoising result files, performs triage, and generates a report. After completion, read the generated `pipeline_summary.md` and summarize the key conclusions from this triage run, including high-risk alert count, attack success rate, and main attack types.
 ```
 
 Recommended frequency: **every 2 to 6 hours**. If log volume is high, shorten it to every 2 hours. If log volume is low or only a duty summary is needed, set it to every 4 to 6 hours.
@@ -81,11 +81,11 @@ After creation, view the task status, execution frequency, next run time, and en
 
 ## 6. Runtime Results
 
-After a scheduled task triggers, the Workflow reads the noise reduction results for the date specified by `input_date`. If the real-time NDR noise reduction Workflow has not generated result files for that day, the triage task reports that there is no processable data. After the noise reduction Workflow writes results, the next scheduled trigger automatically continues triage.
+After a scheduled task triggers, the Workflow reads the denoising results for the date specified by `input_date`. If the real-time NDR alert denoising Workflow has not generated result files for that day, the triage task reports that there is no processable data. After the alert denoising Workflow writes results, the next scheduled trigger automatically continues triage.
 
 A successful run usually produces:
 
-- Number of noise-reduced logs read in this run.
+- Number of denoised logs read in this run.
 - High-risk alert count and attack success rate.
 - Main attack types, key source IPs, target assets, and URLs.
 - Risk conclusions after combining intelligence, discovery, and vulnerability context.
@@ -110,7 +110,7 @@ If JSONL output is enabled, triage results are written to the workspace Workflow
 workspace/workflows/stream_alert_triage/
 ```
 
-Optional artifacts such as `triage_result_NNN.jsonl` are stored by date. Noise reduction results from the real-time NDR noise reduction Workflow are written to `workspace/workflows/stream_alert_denoise/`. `stream_alert_triage` reads those results, continues triage, and then writes to the SOC database, JSONL files, or both according to configuration.
+Optional artifacts such as `triage_result_NNN.jsonl` are stored by date. Denoising results from the real-time NDR alert denoising Workflow are written to `workspace/workflows/stream_alert_denoise/`. `stream_alert_triage` reads those results, continues triage, and then writes to the SOC database, JSONL files, or both according to configuration.
 
 ![Workspace artifact directory for stream_alert_triage](../../../md/img/scenarios/alert-triage/batch-ndr-workspace-results.png)
 
@@ -122,7 +122,7 @@ Optional artifacts such as `triage_result_NNN.jsonl` are stored by date. Noise r
 
 | Parameter | Default | Description |
 | --- | --- | --- |
-| `triage_output_mode` | `soc_db` | Output mode. Supports `soc_db`, `jsonl`, `both`, and `none`. |
+| `triage_output_mode` | `soc_db` | Specifies the output mode (`soc_db`, `jsonl`, `both`, or `none`). |
 | `soc_db_path` | `~/.flocks/data/soc.db` | Default SOC database path. |
 | `jsonl_output_dir` | Empty | Optional JSONL output directory; if empty, uses `workspace/workflows/stream_alert_triage/<YYYY-MM-DD>/`. |
 | `persist_triage_output` | `false` | Legacy compatibility parameter; when set to `true` in `soc_db` mode, it additionally writes JSONL, equivalent to `both`. |
@@ -166,19 +166,19 @@ Field descriptions:
 | Field | SQLite type | Required | Description |
 | --- | --- | --- | --- |
 | `row_id` | `TEXT` | Yes, primary key | Unique database row ID, used to avoid writing the same source record repeatedly. |
-| `record_id` | `TEXT` | No | Original alert ID, usually from the `id` field in noise reduction results. |
+| `record_id` | `TEXT` | No | Original alert ID, usually from the `id` field in denoising results. |
 | `asset_date` | `TEXT` | Yes | Asset / alert date, usually in `YYYY-MM-DD` format, used for daily queries and partitioned display. |
 | `source_file` | `TEXT` | Yes | Source file for the record, usually the relative path or filename of upstream `dedup_result_NNN.jsonl`. |
 | `line_number` | `INTEGER` | Yes | Line number in the source JSONL file; the file header line is skipped. |
 | `event_time` | `INTEGER` | No | Alert event time, usually a Unix timestamp in seconds. |
 | `source_type` | `TEXT` | No | Alert source type, such as `tdp` or `skyeye`. |
-| `threat_name` | `TEXT` | No | Threat name, such as SQL injection, Webshell scanning, internal tunneling, and similar values. |
+| `threat_name` | `TEXT` | No | Threat name, such as SQL injection, WebShell scanning, internal tunneling, and similar values. |
 | `is_duplicate` | `INTEGER` | Yes | Whether the alert is a duplicate. `0` means no, `1` means yes. |
-| `record_json` | `TEXT` | Yes | Complete alert JSON string, including noise reduction fields and triage fields. |
+| `record_json` | `TEXT` | Yes | Complete alert JSON string, including denoising fields and triage fields. |
 
 `record_json` keeps the full record, so detailed fields required by pages or query tools are usually parsed from it. Common contents include:
 
-- Noise reduction stage fields: `dedup_key`, `is_duplicate`, `_lsh_cluster_id`, `_source_type`, `_process_type`.
+- Denoising stage fields: `dedup_key`, `is_duplicate`, `_lsh_cluster_id`, `_source_type`, `_process_type`.
 - Network and HTTP fields: `sip`, `dip`, `sport`, `dport`, `direction`, `req_host`, `req_http_url`, `req_body`, `rsp_status_code`, `rsp_body`.
 - Threat fields: `threat_rule_id`, `threat_name`, `threat_type`, `threat_phase`, `threat_result`, `threat_confidence`.
 - Triage fields: `attack_verdict`, `attack_success`, `risk_level`, `confidence`, `decision`, `decision_label`, `report_title`, `triage_report`, `triage_status`, `triage_source`, `triage_ms`.
@@ -244,7 +244,7 @@ The first line of each JSONL file is the file header, containing batch informati
 
 ## 8. Output JSON Example
 
-`stream_alert_triage` reads the noise reduction results produced by `stream_alert_denoise` and appends triage fields to each alert. In addition to the human-readable Flocks AI triage report, the result also contains structured decisions that can be used for database writes, filtering, and automated handling.
+`stream_alert_triage` reads the denoising results produced by `stream_alert_denoise` and appends triage fields to each alert. In addition to the human-readable Flocks AI triage report, the result also contains structured decisions that can be used for database writes, filtering, and automated handling.
 
 The core decision fields can be understood as follows:
 
@@ -305,7 +305,7 @@ A shortened result after one run:
 }
 ```
 
-To view the complete triage result for a single alert, read `enriched_alerts_with_triage` or `triage_result_NNN.jsonl`. These records retain the noise reduction stage fields and append triage fields:
+To view the complete triage result for a single alert, read `enriched_alerts_with_triage` or `triage_result_NNN.jsonl`. These records retain the denoising stage fields and append triage fields:
 
 ```json
 {
@@ -340,11 +340,11 @@ In the example, `is_attack`, `attack_succeeded`, `confidence`, `decision`, and `
 Before formal enablement, confirm:
 
 - The Flocks default large model is available and its capability satisfies batch triage requirements.
-- The real-time NDR noise reduction Workflow has integrated TDP, SkyEye, or another NDR log source.
-- The noise reduction Workflow has generated result files for the current day.
-- The `stream_alert_triage` Workflow can read the directory containing noise reduction result files.
+- The real-time NDR alert denoising Workflow has integrated TDP, SkyEye, or another NDR log source.
+- The alert denoising Workflow has generated result files for the current day.
+- The `stream_alert_triage` Workflow can read the directory containing denoising result files.
 - The default output mode matches expectations: keep `triage_output_mode=soc_db`, or switch to `jsonl` / `both` / `none` as needed.
 - If using the SOC workspace display, confirm `~/.flocks/data/soc.db` is writable and `alert_records` contains data.
 - The scheduled task frequency is reasonable and does not compete with log writing, report generation, or channel notifications for resources.
 
-Related: [Alert Triage](/en/md/scenarios/alert-triage) · [Real-time NDR Noise Reduction Workflow](/en/md/scenarios/stream-ndr-alert-denoise) · [Task Center](/en/md/modules/tasks) · [Invoke Workflow](/en/md/modules/workflow-invoke)
+**Related Resources:** [Alert Triage](/en/md/scenarios/alert-triage) · [Real-time NDR Alert Denoising Workflow](/en/md/scenarios/stream-ndr-alert-denoise) · [Task Center](/en/md/modules/tasks) · [Invoke Workflow](/en/md/modules/workflow-invoke)

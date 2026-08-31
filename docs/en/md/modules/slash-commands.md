@@ -114,7 +114,7 @@ Flocks also discovers project or user custom commands and commands exposed by MC
 | `/agents` | View Agents that can currently be delegated to or selected. |
 | `/workflows` | View currently available Workflow. |
 
-If you want to select an Agent reliably, state it explicitly in the task description, such as "use the specified Agent to complete this task", or directly select or `@` a sub-Agent in supported entry points.
+If you want to select an Agent reliably, state it explicitly in the task description, such as "use the specified Agent to complete this task", or directly select or `@` a sub-agent in supported entry points.
 
 ## 6. Task Commands
 

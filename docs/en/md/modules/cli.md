@@ -63,7 +63,7 @@ Common options:
 - `flocks start/restart --skip-webui-build`: skip WebUI build.
 - `flocks start/restart --host <host> --port <port>`: specify the public service address shared by WebUI and API.
 - `flocks start/restart --server-host/--server-port` and `--webui-host/--webui-port`: advanced options compatible with older startup configuration. For normal deployments, prefer `--host/--port`.
-- When `flocks restart` does not explicitly receive an address and port, it tries to reuse the currently running service configuration.
+- If `flocks restart` is executed without specifying an address and port, it attempts to reuse the existing service configuration.
 - `flocks logs --backend`: show only backend logs.
 - `flocks logs --webui`: show only WebUI logs.
 - `flocks logs --follow/--no-follow`: whether to follow logs continuously.

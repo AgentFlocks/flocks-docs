@@ -1,8 +1,8 @@
 # SOC Workspace Scenario Suite
 
-The SOC workspace scenario suite installs the pages, tools, and workflows required for alert operations in one step. It is not a single Workflow, but a combined capability package: after installation, Flocks gains the SOC workspace page, the SOC workspace operations tool, and two workflows for alert noise reduction and alert triage.
+The SOC workspace scenario suite installs the pages, tools, and workflows required for alert operations in one step. It is not a single Workflow, but a combined capability package: after installation, Flocks gains the SOC workspace page, the SOC workspace operations tool, and two workflows for alert denoising and alert triage.
 
-This suite is designed for teams that want to quickly enable closed-loop alert operations: first filter duplicate and low-value alerts through the noise reduction Workflow, then produce structured conclusions through the triage Workflow, and finally view, operate, and maintain the process in the SOC workspace.
+This suite is designed for teams that want to quickly enable closed-loop alert operations: first filter duplicate and low-value alerts through the alert denoising Workflow, then produce structured conclusions through the triage Workflow, and finally view, operate, and maintain the process in the SOC workspace.
 
 ## Suite Components
 
@@ -10,8 +10,8 @@ This suite is designed for teams that want to quickly enable closed-loop alert o
 | --- | --- | --- | --- |
 | SOC workspace UI | `soc_ui` | WebUI | Provides the SOC workspace page for viewing alert operations results and status. |
 | SOC workspace operations tool | `soc_workspace_query` | Tool | Allows Rex, Workflow, and other capabilities to query and operate on SOC workspace data. |
-| Alert noise reduction Workflow | `stream_alert_denoise` | Workflow | Filters, merges, and performs initial prioritization on real-time alert streams, HTTP traffic logs, or NDR alerts. |
-| Alert triage Workflow | `stream_alert_triage` | Workflow | Reads alerts or noise reduction results and generates structured triage reports using intelligence and context. |
+| Alert denoising Workflow | `stream_alert_denoise` | Workflow | Filters, aggregates, and performs initial prioritization on real-time alert streams, HTTP traffic logs, or NDR alerts. |
+| Alert triage Workflow | `stream_alert_triage` | Workflow | Reads alerts or denoising results and generates structured triage reports using intelligence and context. |
 
 The suite ID shown in Flocks Hub is usually `soc-workspace`. The detail page lists the suite contents, making it easy to confirm what components will be written before installation.
 
@@ -25,7 +25,7 @@ If SOC workspace components are not installed, the page displays an installation
 
 ![SOC workspace component installation confirmation](../../../md/img/scenarios/soc-workspace-suite/session-install-confirm.png)
 
-After installation is confirmed, Rex enters the Flocks assisted setup flow and checks and configures alert operations capabilities in sequence. This flow first confirms the status of the `soc-workspace` component, then continues to configure the noise reduction Workflow `stream_alert_denoise` and the triage Workflow `stream_alert_triage`.
+After installation is confirmed, Rex enters the Flocks assisted setup flow and checks and configures alert operations capabilities in sequence. This flow first confirms the status of the `soc-workspace` component, then continues to configure the alert denoising Workflow `stream_alert_denoise` and the triage Workflow `stream_alert_triage`.
 
 ![SOC workspace assisted setup flow in a session](../../../md/img/scenarios/soc-workspace-suite/session-assisted-config.png)
 
@@ -47,7 +47,7 @@ After confirming, click **Install**. The installation progress is shown componen
 
 ## Subcomponent Capabilities and Configuration
 
-After the SOC workspace scenario suite is installed, its core capabilities are provided by four component types: the workspace page handles viewing and operations, the workspace tool allows Rex to query data in sessions, and the two workflows handle noise reduction and triage respectively.
+After the SOC workspace scenario suite is installed, its core capabilities are provided by four component types: the workspace page handles viewing and operations, the workspace tool allows Rex to query data in sessions, and the two workflows handle alert denoising and triage respectively.
 
 ### SOC Workspace UI: View and Operate Alerts
 
@@ -57,14 +57,14 @@ After `soc_ui` is installed, it provides **SOC Workspace** under **Scenario Work
 
 | Page | Capability |
 | --- | --- |
-| Situation dashboard | For duty shifts and reporting displays. Aggregates metrics such as intelligent noise reduction, intelligent triage, closed-loop handling, threat type rankings, and attack profiles. |
+| Security Posture Dashboard | For duty shifts and reporting displays. Aggregates metrics such as alert denoising, AI-assisted triage, closed-loop handling, threat type rankings, and attack profiles. |
 | SOC Overview | For operations analysis. Summarizes raw alerts, effective alerts, attack source addresses, target addresses, HTTP hosts, URL samples, threat rules, and triage results by time range. |
 | Alert Investigation | For analyst search. Supports queries by data source, protocol type, traffic direction, threat name, source address, target address, HTTP Host, URL, rule ID, and other criteria. |
 | Custom Page | For team-specific dashboards. After clicking it, Flocks provides assisted setup: the user describes the desired page and fields, and Flocks helps create the workspace page. |
 
-The situation dashboard is suitable for SOC wallboards or duty views to observe the overall effect of alert noise reduction, AI triage, and closed-loop handling.
+The Security Posture Dashboard is suitable for SOC wallboards or duty views to observe the overall effect of alert denoising, AI-assisted triage, and closed-loop handling.
 
-![SOC workspace situation dashboard](../../../md/img/scenarios/soc-workspace-suite/soc-situation-dashboard.png)
+![SOC workspace Security Posture Dashboard](../../../md/img/scenarios/soc-workspace-suite/soc-situation-dashboard.png)
 
 SOC Overview is suited to answering "How have alerts looked recently?" It shows raw and effective alert counts, deduplication rate, key field coverage, top threat names, and threat type distribution, making it easy to assess the current alert surface.
 
@@ -76,7 +76,7 @@ Alert Investigation is suited to answering "I need to look up a certain type of 
 
 ![Alert investigation list](../../../md/img/scenarios/soc-workspace-suite/alert-investigation-list.png)
 
-Custom Page is used to turn a team's fixed operations view into a workspace page. Click **Custom Page** to enter Flocks assisted setup and describe the page requirements, such as "Create a page that counts successful attacks by attack phase" or "Create a page that only shows attacks against key assets." After the page is generated, you can continue asking Rex in the session to modify pages in the SOC workspace, such as adjusting fields, adding filters, changing aggregation logic, or adding charts.
+Custom Page enables teams to convert operational views into tailored workspace dashboards. Click **Custom Page** to enter Flocks assisted setup and describe the page requirements, such as "Create a page that counts successful attacks by attack phase" or "Create a page that only shows attacks against key assets." After the page is generated, you can continue asking Rex in the session to modify pages in the SOC workspace, such as adjusting fields, adding filters, changing aggregation logic, or adding charts.
 
 ### SOC Workspace Operations Tool: Query Alert Status in Sessions
 
@@ -100,11 +100,11 @@ Rex calls the workspace query tool, reads alerts, statistics, and triage results
 
 ![Querying SOC workspace alert status in a session](../../../md/img/scenarios/soc-workspace-suite/session-query-alert-status.png)
 
-Before using this tool, make sure the SOC workspace already has a data source. In a typical setup, `stream_alert_denoise` continuously writes noise reduction results, and `stream_alert_triage` enriches them with triage fields. If fields or aggregation logic need adjustment, describe the expected logic in the session and let Rex continue modifying based on workspace data and page requirements.
+Before using this tool, make sure the SOC workspace already has a data source. In a typical setup, `stream_alert_denoise` continuously writes denoising results, and `stream_alert_triage` enriches them with triage fields. If fields or aggregation logic need adjustment, describe the expected logic in the session and let Rex continue modifying based on workspace data and page requirements.
 
-### Alert Noise Reduction Workflow: Turn Raw Alerts into Effective Alerts
+### Alert Denoising Workflow: Turn Raw Alerts into Effective Alerts
 
-`stream_alert_denoise` processes raw alert streams. It deduplicates, filters, merges, and performs initial prioritization on HTTP traffic logs and alerts pushed by TDP, SkyEye, or other NDR / traffic devices, blocking high-frequency duplicates and low-value noise before triage.
+`stream_alert_denoise` processes raw alert streams. It deduplicates, filters, aggregates, and performs initial prioritization on HTTP traffic logs and alerts pushed by TDP, SkyEye, or other NDR / traffic devices, blocking high-frequency duplicates and low-value noise before triage.
 
 Common configuration items include:
 
@@ -113,20 +113,20 @@ Common configuration items include:
 | Data source | TDP, SkyEye, NDR, XDR, or another system that outputs HTTP traffic logs / alerts. |
 | Trigger method | Syslog, Kafka, Webhook, or file relay; real-time ingestion usually prioritizes Syslog / Kafka. |
 | Field mapping | Source IP, destination IP, URL, HTTP Host, rule name, alert level, timestamp, target port, and similar fields must be mapped consistently. |
-| Noise reduction rules | Allowlists, duplicate windows, static resource filtering, similar event aggregation, and low-confidence noise handling. |
-| Output location | Noise reduction results are usually written to `workspace/workflows/stream_alert_denoise/` for the SOC workspace and triage Workflow to read. |
+| Denoising rules | Allowlists, duplicate windows, static resource filtering, similar event aggregation, and low-confidence noise handling. |
+| Output location | Denoising results are usually written to `workspace/workflows/stream_alert_denoise/` for the SOC workspace and triage Workflow to read. |
 
-After installing the suite, you can continue configuring this Workflow through the Flocks assisted setup flow in a session. For details, see [Real-time NDR Noise Reduction Workflow](/en/md/scenarios/stream-ndr-alert-denoise) and [Alert Noise Reduction](/en/md/scenarios/alert-noise-reduction).
+After installing the suite, you can continue configuring this Workflow through the Flocks assisted setup flow in a session. For details, see [Real-time NDR Alert Denoising Workflow](/en/md/scenarios/stream-ndr-alert-denoise) and [Alert Denoising](/en/md/scenarios/alert-noise-reduction).
 
 ### Alert Triage Workflow: Add Conclusions to Effective Alerts
 
-`stream_alert_triage` reads effective alerts after noise reduction and outputs structured triage conclusions using the model, intelligence, asset data, vulnerability data, and contextual fields. It is suitable for running by time window or scheduled task cycle, moving alerts from "needs attention" to "whether the attack succeeded, what the evidence is, and how to handle it."
+`stream_alert_triage` reads effective alerts after denoising and outputs structured triage conclusions using the model, intelligence, asset data, vulnerability data, and contextual fields. It is suitable for running by time window or scheduled task cycle, moving alerts from "needs attention" to "whether the attack succeeded, what the evidence is, and how to handle it."
 
 Common configuration items include:
 
 | Configuration item | Description |
 | --- | --- |
-| Input data | Usually reads the noise reduction results from `stream_alert_denoise`; it can also read effective alerts within a specified date or time window. |
+| Input data | Usually reads the denoising results from `stream_alert_denoise`; it can also read effective alerts within a specified date or time window. |
 | Model configuration | Requires an available default large model; complex triage benefits from a stronger reasoning model. |
 | Context enhancement | Optionally connects threat intelligence, asset information, vulnerability information, and discovery results to improve triage quality. |
 | Runtime mode | Can be triggered manually in a session or configured in Task Center to run every 2 to 6 hours. |
@@ -140,14 +140,14 @@ The SOC workspace scenario suite can also be uninstalled from Flocks Hub. Go to 
 
 ![SOC workspace scenario suite uninstall entry](../../../md/img/scenarios/soc-workspace-suite/hub-suite-uninstall.png)
 
-After uninstalling, Flocks removes the components associated with the suite, including the SOC workspace UI, SOC workspace operations tool, alert noise reduction Workflow, and alert triage Workflow. Before uninstalling, confirm that Task Center, Workflow publishing entries, and the team's daily processes no longer depend on these components.
+After uninstalling, Flocks removes the components associated with the suite, including the SOC workspace UI, SOC workspace operations tool, alert denoising Workflow, and alert triage Workflow. Before uninstalling, confirm that Task Center, Workflow publishing entries, and the team's daily processes no longer depend on these components.
 
 ## Post-installation Verification
 
 After installation completes, verify that the suite has taken effect:
 
 1. In Flocks Hub, confirm **SOC Workspace Scenario Suite** is **Installed**.
-2. In the left navigation, enter **Scenario Workspace -> SOC Workspace** and confirm that Situation, SOC Overview, Alert Investigation, and Custom Page are visible.
+2. In the left navigation, enter **Scenario Workspace -> SOC Workspace** and confirm that Security Posture Dashboard, SOC Overview, Alert Investigation, and Custom Page are visible.
 3. In Workflow, confirm that `stream_alert_denoise` and `stream_alert_triage` are visible.
 4. In the tool list, confirm that `soc_workspace_query` is visible.
 5. In a session, ask "What alerts are in the SOC workspace from the last 7 days?" and confirm that Rex can query workspace data.
@@ -155,4 +155,4 @@ After installation completes, verify that the suite has taken effect:
 
 ---
 
-Related: [Alert Noise Reduction](/en/md/scenarios/alert-noise-reduction) · [Real-time NDR Noise Reduction Workflow](/en/md/scenarios/stream-ndr-alert-denoise) · [Alert Triage](/en/md/scenarios/alert-triage) · [Batch NDR Triage Workflow](/en/md/scenarios/batch-scheduled-ndr-triage) · [Flocks Hub](/en/md/modules/flocks-hub) · [Session Management](/en/md/modules/sessions) · [Workflow](/en/md/modules/workflow)
+**Related Resources:** [Alert Denoising](/en/md/scenarios/alert-noise-reduction) · [Real-time NDR Alert Denoising Workflow](/en/md/scenarios/stream-ndr-alert-denoise) · [Alert Triage](/en/md/scenarios/alert-triage) · [Batch NDR Triage Workflow](/en/md/scenarios/batch-scheduled-ndr-triage) · [Flocks Hub](/en/md/modules/flocks-hub) · [Session Management](/en/md/modules/sessions) · [Workflow](/en/md/modules/workflow)

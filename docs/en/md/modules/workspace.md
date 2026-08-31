@@ -2,7 +2,7 @@
 
 Workspace is Flocks' **project-level organizational boundary and file workspace**. It holds the files, knowledge materials, runtime outputs, test data, and some project-level capabilities involved in a team, project, or customer delivery, so Rex, Agents, Workflows, Task Center, and users can all work around the same context.
 
-For users, Workspace is not just a directory. It answers "**where does this project keep its working files and outputs?**" Uploaded sample data, Agent-generated reports, Workflow test results, and historical outputs from scheduled tasks are usually accumulated here.
+For users, Workspace is not just a directory. It is where a project keeps its working files and outputs. Uploaded sample data, Agent-generated reports, Workflow test results, and historical outputs from scheduled tasks are usually accumulated here.
 
 ## 1. Purpose
 
@@ -15,7 +15,7 @@ Workspace mainly solves four problems:
 - **Project isolation**: different projects, customers, and demo environments can use different Workspaces to avoid mixing materials and outputs.
 - **Experience retention**: knowledge materials and memory files help Rex continue understanding project background in later sessions.
 
-In simple terms: sessions handle interaction, Agents / Workflows handle execution, Task Center handles continuous running, and Workspace keeps the inputs, outputs, and project context.
+Sessions handle interaction, Agents / Workflows handle execution, Task Center keeps recurring work running, and Workspace maintains inputs, outputs, and project context.
 
 ### 1.2 Relationship with Other Modules
 
@@ -90,7 +90,7 @@ The actual directories vary by version, deployment mode, and whether Pro multi-a
 Some Flocks plugin capabilities support user-level and project-level installation, but those capability directories are not managed by the Workspace file module. For example, Skills:
 
 - User-level Skills are located at `~/.flocks/plugins/skills/`.
-- Project-level Skills are located in `.flocks/plugins/skills/` in the current project and follow project files and version control.
+- Project-level Skills are located in `.flocks/plugins/skills/` in the current project and are version-controlled alongside project files.
 - Workspace handles business files, uploads, runtime outputs, and memory files. It is not the storage directory for project-level Skills.
 
 In Pro multi-account environments, each user has private conversation history and a private Workspace directory. Platform capabilities such as Agents, Skills, Tools, devices, tasks, Workflows, models, and channels are still shared by default, making team maintenance easier.
@@ -161,7 +161,7 @@ If memory content is inaccurate, explicitly tell Rex to correct the memory in a 
 
 ### 5.1 Meaning of outputs
 
-`outputs/` is not a log directory. It is a collection of reusable execution outputs. It is suitable for:
+`outputs/` is not a log directory; it serves as a repository for business artifacts and reusable execution outputs. It is suitable for:
 
 - Alert triage results.
 - Asset inspection reports.

@@ -6,18 +6,18 @@ Flocks has the main Agent `Rex` pull raw alerts, persist intermediate data, dele
 
 ## Scenario Overview
 
-Alert triage naturally fits Flocks strengths:
+Alert triage directly leverages Flocks' key capabilities:
 
 - **Clear input**: a single alert, a batch of alerts, or alerts within a time window
 - **Clear output**: structured triage results, JSON reports, channel notifications
 - **Multi-step process**: fetch data -> enrich context -> triage -> output
 - **Results must be sent or persisted**: they should not remain only in the conversation
 
-This scenario does not replace the high-volume real-time detection capabilities of traditional NDR / TDP. It focuses on deep analysis after a lead has been obtained. Any action that an analyst would perform to write a triage report based on alert clues can become an assisted analysis chain in Flocks.
+This scenario does not replace the high-volume real-time detection capabilities of traditional NDR / TDP. It focuses on in-depth analysis after an initial security signal is detected. Any action that an analyst would perform to write a triage report based on alert evidence can become an assisted analysis chain in Flocks.
 
 ## Sub-scenario
 
-- [Batch NDR Triage Workflow](/en/md/scenarios/batch-scheduled-ndr-triage): Based on the built-in Workflow `stream_alert_triage`, this periodically reads noise reduction result files produced by the real-time NDR noise reduction Workflow and generates triage reports using intelligence, AI triage, discovery, and asset vulnerability analysis.
+- [Batch NDR Triage Workflow](/en/md/scenarios/batch-scheduled-ndr-triage): Based on the built-in Workflow `stream_alert_triage`, this periodically reads denoising result files produced by the real-time NDR alert denoising Workflow and generates triage reports using intelligence, AI triage, discovery, and asset vulnerability analysis.
 
 ## Inputs and Outputs
 
@@ -43,7 +43,7 @@ This scenario does not replace the high-volume real-time detection capabilities 
 | Alert source integration | Either the alert platform API or its web console is available. See [Internal Security Product Integration](/en/md/scenarios/network-integration) |
 | Tools | Intelligence tools (ThreatBook / VT / GreyNoise) are preferred for adding IOC context |
 | Channels | At least one of WeCom / DingTalk / Feishu is connected. See [Messaging & Alerting Integrations](/en/md/communication-channels) |
-| Expert Agent | Optional. The project includes alert analysis sub-Agents; if none are available, Rex analyzes directly with its own toolchain |
+| Expert Agent | Optional. The project includes alert analysis sub-agents; if none are available, Rex analyzes directly with its own toolchain |
 
 ## Steps (WebUI)
 
@@ -64,10 +64,10 @@ The fetched raw alerts are written into the Workspace date directory, such as `3
 
 ### Step 3: Delegate an Analysis Agent for Per-alert Triage
 
-Rex delegates to a dedicated alert analysis sub-Agent. This is essentially a **multi-Agent architecture**:
+Rex delegates to a dedicated alert analysis sub-agent. This is essentially a **multi-Agent architecture**:
 
 - Rex handles slicing, dispatching, and summarization
-- The analysis sub-Agent receives a **single** alert plus its own system prompt and focuses on single-alert triage
+- The analysis sub-agent receives a **single** alert plus its own system prompt and focuses on single-alert triage
 - Each triage result is produced independently, without contaminating the shared context
 
 ### Step 4: Output JSON + Channel Notification
@@ -103,11 +103,11 @@ Key points from an NDR alert triage demo:
 | 0:00 | Prepare channel: confirm WeCom bot and target Session ID are configured | One channel to one group does not require a Session ID; multiple groups require explicit selection |
 | 0:36 | Fetch 5 alerts from the TDP page | Small demo volume; real runs can process dozens or hundreds |
 | 1:03 | Write full raw data to Workspace, in the `3-28` directory | Raw data is persisted and reusable by scheduled tasks |
-| 1:33 | Delegate a dedicated alert analysis sub-Agent for per-alert analysis | Multi-Agent architecture; the sub-Agent has its own system prompt |
+| 1:33 | Delegate a dedicated alert analysis sub-agent for per-alert analysis | Multi-Agent architecture; the sub-agent has its own system prompt |
 | 2:04 | Analysis results take shape | Structured fields + conclusions |
 | 2:22 | Push notification to WeCom | Five alert triage results delivered successfully |
-| 2:42 | Identify conclusions such as "file upload attack x4", "IP 109.x appears repeatedly", and "webshell + internal lateral movement" | Triage conclusions are formed from the evidence chain |
-| 3:42 | Convert the whole chain into a scheduled task: run hourly + WeCom notification | Upgrade from "do it once" to "run continuously" |
+| 2:42 | Identify conclusions such as "file upload attack x4", "IP 109.x appears repeatedly", and "WebShell + internal lateral movement" | Triage conclusions are formed from the evidence chain |
+| 3:42 | Convert the whole chain into a scheduled task: run hourly + WeCom notification | Transitioning from ad-hoc analysis to continuous execution. |
 
 ## Output Example
 
@@ -122,7 +122,7 @@ Typical JSON structure, shown schematically:
     "src_ip": "109.x.x.x",
     "dst_asset": "10.10.x.x",
     "confidence": 0.85,
-    "conclusion": "Confirmed file upload attack; a webshell may have been planted",
+    "conclusion": "Confirmed file upload attack; a WebShell may have been planted",
     "related_alerts": ["20260328-003"],
     "recommended_action": "isolate the asset and collect forensic evidence"
   }
@@ -145,7 +145,7 @@ This is the key step that moves alert triage from single-run processing to conti
 
 | Question | Handling |
 | --- | --- |
-| Want Flocks to replace NDR / TDP for real-time detection | **Not recommended**. Flocks is suited to deep analysis after a lead is obtained; it is not a real-time traffic-layer engine |
+| Want Flocks to replace NDR / TDP for real-time detection | **Not recommended**. Flocks is suited to in-depth analysis after an initial security signal is detected; it is not a real-time traffic-layer engine |
 | Extremely large alert volume, tens of thousands per hour | Batch processing: design the workflow to slice by time window and alert type |
 | Model hallucinations make conclusions untrusted | In the Skill / Agent system prompt, explicitly require "evidence fields must be listed" and refuse to answer when evidence is absent |
 | Multi-group push sends to the wrong group | Explicitly specify `Session ID`; look up the target ID in [WeCom Integration](/en/md/channels/wecom#multiple-groups-and-session-id) |
@@ -153,4 +153,4 @@ This is the key step that moves alert triage from single-run processing to conti
 
 ---
 
-Related: [Batch NDR Triage Workflow](/en/md/scenarios/batch-scheduled-ndr-triage) · [Scenario Overview](/en/md/scenarios) · [Host Inspection / Incident Forensics](/en/md/scenarios/host-forensics) · [Internal Security Product Integration](/en/md/scenarios/network-integration) · [Threat Intelligence and IOC Triage](/en/md/scenarios/threat-intel) · [Task Center](/en/md/modules/tasks) · [Messaging & Alerting Integrations](/en/md/communication-channels)
+**Related Resources:** [Batch NDR Triage Workflow](/en/md/scenarios/batch-scheduled-ndr-triage) · [Scenario Overview](/en/md/scenarios) · [Host Inspection / Incident Forensics](/en/md/scenarios/host-forensics) · [Internal Security Product Integration](/en/md/scenarios/network-integration) · [Threat Intelligence and IOC Triage](/en/md/scenarios/threat-intel) · [Task Center](/en/md/modules/tasks) · [Messaging & Alerting Integrations](/en/md/communication-channels)

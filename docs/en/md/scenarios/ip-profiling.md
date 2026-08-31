@@ -8,7 +8,7 @@ Flocks builds a dedicated IP profiling Agent that queries devices and asset sour
 
 This scenario appears small in granularity, but it is an important capability for reducing false positives in real operations:
 
-- The IP in the alert is a development test machine -> downgrade
+- Alerted IP is a dev/test machine -> Downgrade priority
 - The IP in the alert is a core finance system -> escalate
 - The IP has appeared in multiple recent alerts -> high priority
 - The IP had similar behavior yesterday and was confirmed as a false positive -> archive directly
@@ -54,7 +54,7 @@ The IP profiling Agent, or Rex directly calling the corresponding tool, will:
 
 - Query CMDB / HIDS / NDR concurrently
 - Merge and return "asset summary + alert count + risk score"
-- **Return in seconds**, without a long report
+- Returns within seconds without generating a lengthy report.
 
 Typical summary:
 
@@ -168,4 +168,4 @@ If profiling rules have stabilized within the enterprise, such as the risk scori
 
 ---
 
-Related: [Scenario Overview](/en/md/scenarios) · [Alert Triage](/en/md/scenarios/alert-triage) · [Cross-device Deep Investigation](/en/md/scenarios/cross-device-investigation) · [Internet Asset Discovery](/en/md/scenarios/asset-discovery) · [Tool List](/en/md/modules/tools) · [Skills](/en/md/modules/skills)
+**Related Resources:** [Scenario Overview](/en/md/scenarios) · [Alert Triage](/en/md/scenarios/alert-triage) · [Cross-device Deep Investigation](/en/md/scenarios/cross-device-investigation) · [Internet Asset Discovery](/en/md/scenarios/asset-discovery) · [Tool List](/en/md/modules/tools) · [Skills](/en/md/modules/skills)

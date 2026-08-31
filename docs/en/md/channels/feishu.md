@@ -24,7 +24,7 @@ This document explains how to create a custom app and bot in the Feishu Open Pla
 
 ## 2. Configure Permissions, Events, and Credentials
 
-6. In the left menu, find **Permissions Management**, click **Enable Permissions**, then search for and select these three key permissions related to "Flocks and Feishu bot conversations":
+6. In the left menu, find **Permissions Management** (or **Permission Configuration** in Lark), click **Enable Permissions**, then search for and select these three key permissions related to "Flocks and Feishu bot conversations":
 
    - Get and send direct and group messages
    - Send messages as the app
@@ -62,8 +62,8 @@ After completion, click **Open App** in the Feishu app or desktop client to star
 ## 5. Additional Notes
 
 - If the Feishu channel fails to connect in Flocks, common causes include missing permissions, unsubscribed events, incorrect `App ID` / `App Secret`, or an app that has not been officially published.
-- The images in this document come from the included Feishu bot setup reference material. Use the screenshots below as the supported setup walkthrough.
+- Refer to the screenshots above for a visual step-by-step walkthrough.
 
 ---
 
-Related: [Messaging and alerting integrations overview](/en/md/communication-channels) | [DingTalk integration](/en/md/channels/dingtalk) | [WeCom integration](/en/md/channels/wecom) | [Slack integration](/en/md/channels/slack) | [Telegram integration](/en/md/channels/telegram) | [WeChat integration](/en/md/channels/weixin) | [WhatsApp integration](/en/md/channels/whatsapp) | [Email integration configuration](/en/md/channels/email)
+**Related Resources:** [Messaging and alerting integrations overview](/en/md/communication-channels) | [DingTalk integration](/en/md/channels/dingtalk) | [WeCom integration](/en/md/channels/wecom) | [Slack integration](/en/md/channels/slack) | [Telegram integration](/en/md/channels/telegram) | [WeChat integration](/en/md/channels/weixin) | [WhatsApp integration](/en/md/channels/whatsapp) | [Email integration configuration](/en/md/channels/email)

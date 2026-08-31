@@ -48,7 +48,7 @@ After saving, run the connectivity test and confirm that both Base URLs are reac
 
 ## FAQ
 
-| Question | Handling |
+| Question | Solution |
 | --- | --- |
 | Intelligence query failed | Confirm that the applicable function of **Intelligence Query APIKEY** is **Intelligence Query**, and check that the Intelligence Query Base URL includes the correct port. |
 | Platform function interface failed | Confirm that the applicable function of **Platform Function APIKEY** is **Platform Function API**, and check the Platform Function Base URL. |

@@ -75,7 +75,7 @@ If Flocks replies normally, the Telegram channel is connected successfully.
 
 ### 4. Get a Telegram User ID or Group ID
 
-For production environments, configure user or group whitelists to prevent anyone from triggering Flocks through the Bot.
+For production environments, configure user or group allowlists to prevent anyone from triggering Flocks through the Bot.
 
 Common ways to get a user ID:
 
@@ -86,7 +86,7 @@ Common ways to get a group chat ID:
 
 1. Add the Bot to the target group chat.
 2. Send a test message in the group, then check the received Telegram `chat_id` in Flocks logs or channel status.
-3. Telegram group chat IDs are usually negative numbers. Supergroups usually look like `-1001234567890`.
+3. Telegram group chat IDs are usually negative numbers. Supergroup IDs typically follow the format `-1001234567890`.
 
 ## Group Chat Configuration Notes
 
@@ -134,7 +134,7 @@ Prefer entering the proxy address in the Telegram channel's dedicated proxy conf
 
 To proactively send results to Telegram from a Flocks page, Task Center, or Workflow, first establish a conversation binding and obtain the target `Session ID`.
 
-How to get it:
+To obtain the Session ID:
 
 1. Ask Rex in the target Telegram direct message or group chat: `What is your session_id?`
 2. Or send `/status` to view the currently bound Session, Agent, model, and Telegram conversation information.
@@ -150,7 +150,7 @@ Flocks automatically finds the bound Telegram conversation based on the `Session
 
 ### Direct Messages Work, but Group Chats Do Not Respond
 
-Check first:
+Verify the following:
 
 - Whether the Bot has joined the target group chat.
 - Whether the group message `@` mentioned the bot or replied to a bot message.
@@ -160,7 +160,7 @@ Check first:
 
 ### The Channel Cannot Connect to Telegram
 
-Check first:
+Verify the following:
 
 - Whether `Bot Token` is correct.
 - Whether the deployment environment can access `api.telegram.org`.
@@ -178,4 +178,4 @@ Each Telegram Bot should use a separate `Bot Token`. If results need to be pushe
 
 ---
 
-Related: [Messaging and alerting integrations overview](/en/md/communication-channels) | [DingTalk integration](/en/md/channels/dingtalk) | [Feishu integration](/en/md/channels/feishu) | [WeCom integration](/en/md/channels/wecom) | [Slack integration](/en/md/channels/slack) | [WeChat integration](/en/md/channels/weixin) | [WhatsApp integration](/en/md/channels/whatsapp) | [Email integration configuration](/en/md/channels/email)
+**Related Resources:** [Messaging and alerting integrations overview](/en/md/communication-channels) | [DingTalk integration](/en/md/channels/dingtalk) | [Feishu integration](/en/md/channels/feishu) | [WeCom integration](/en/md/channels/wecom) | [Slack integration](/en/md/channels/slack) | [WeChat integration](/en/md/channels/weixin) | [WhatsApp integration](/en/md/channels/whatsapp) | [Email integration configuration](/en/md/channels/email)

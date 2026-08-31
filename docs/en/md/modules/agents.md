@@ -1,6 +1,6 @@
 # Agent
 
-Agent is Flocks' answer to "who should do this?" Tools answer "what actions can be performed," Workflow answers "how to orchestrate them," and Agent answers "**which role is best suited to handle this type of task**."
+Agent defines who should handle a task. Tools provide executable actions, Workflow organizes those actions into a process, and Agent selects the role best suited to the task.
 
 The main Agent in the platform, `Rex`, is the unified entry point. Rex understands goals, decomposes tasks, schedules capabilities, and summarizes results. Expert Agents provide specialized execution capabilities for specific problem domains, such as intelligence analysis, host inspection, vulnerability triage, web data collection, and device inspection.
 
@@ -9,16 +9,16 @@ The main Agent in the platform, `Rex`, is the unified entry point. Rex understan
 ### 1.1 Agent Roles
 
 - **Main Agent Rex**: the unified user-facing entry point. Rex understands goals, breaks down tasks, schedules tools, delegates to expert Agents, and summarizes results for the user.
-- **Expert Agents (sub-Agents)**: focused on a clear class of tasks. They usually include a tool set, a structured System Prompt, and an execution mode such as ReAct.
-- **Capability relationship**: Rex is not an "all-purpose Agent." When a task belongs to a professional problem domain, Rex actively delegates it to the appropriate sub-Agent. After the sub-Agent finishes, it returns results to Rex for final organization.
+- **Expert Agents (sub-agents)**: focused on a clear class of tasks. They usually include a tool set, a structured System Prompt, and an execution mode such as ReAct.
+- **Capability relationship**: Rex is not an "all-purpose Agent." When a task belongs to a professional problem domain, Rex actively delegates it to the appropriate sub-agent. After the sub-agent finishes, it returns results to Rex for final organization.
 
-![Architecture diagram of Flocks main Agent delegating to sub-Agents](../../../md/img/modules-agents-delegation.svg)
+![Architecture diagram of Flocks main Agent delegating to sub-agents](../../../md/img/modules-agents-delegation.svg)
 
 ### 1.2 Relationship with Other Modules
 
 | Module | Relationship |
 | --- | --- |
-| [Tools](/en/md/modules/tools) | Each Agent can configure its own tool whitelist, deciding which tools it can call. |
+| [Tools](/en/md/modules/tools) | Each Agent can configure its own tool allowlist, deciding which tools it can call. |
 | [Workflow](/en/md/modules/workflow) | Agents can be called as Workflow nodes and can also trigger sub-Workflows during execution. |
 | [Skills](/en/md/modules/skills) | Agents can load Skills to obtain methodologies, standards, and task templates. |
 | [Task Center](/en/md/modules/tasks) | Agents can be turned into recurring or scheduled tasks. |
@@ -30,7 +30,7 @@ The main Agent in the platform, `Rex`, is the unified entry point. Rex understan
 
 - **Assign a class of tasks to a professional execution role**, such as assigning device inspection to the `Security Inspection` Agent.
 - **Package a mature investigation routine as a scheduled Agent task**, such as intelligence triage, host response, initial alert assessment, and asset verification.
-- **Separate Rex's control role from expert execution**, so Rex focuses on understanding and scheduling while sub-Agents focus on professional execution.
+- **Separate Rex's control role from expert execution**, so Rex focuses on understanding and scheduling while sub-agents focus on professional execution.
 - **Handle tasks with clear goals but context-dependent execution paths**, such as logging in to different dashboards, collecting data based on page results, and adjusting the analysis path during observation.
 
 ### 2.2 When Not to Create a Separate Agent
@@ -48,7 +48,7 @@ Flocks supports creating Agents with natural language. You do not need to fill o
 Give structured requirements in a Rex session, for example:
 
 ```text
-Help me create a "device inspection" sub-Agent:
+Help me create a "device inspection" sub-agent:
 
 Goal: perform routine inspections for the TDP and OneSec devices
 Data sources: collect data, runtime status, and health status from each dashboard
@@ -126,7 +126,7 @@ Specify a model separately for an Agent in these scenarios:
 - The Agent depends on stable tool-calling behavior from a specific model.
 - You do not want changes to the system default model to affect a critical Agent.
 
-In general, sub-Agents can choose mid-sized models around 30B to reduce dependency on very large models.
+In general, sub-agents can choose mid-sized models around 30B to reduce dependency on very large models.
 
 If there is no clear need, keep "default model" so model configuration remains easier to manage centrally.
 
@@ -179,7 +179,7 @@ To use it as a custom Agent for the current user, place it under `~/.flocks/plug
 | `name` | Agent name. Keep it short, readable, and representative of the domain. |
 | `description` / `description_cn` | Agent description. Rex uses it to judge whether to delegate tasks. |
 | `mode` | Agent mode. Common values include `primary`, `subagent`, and `all`. |
-| `tools` | Tool whitelist, deciding which tools the Agent can call. |
+| `tools` | Tool allowlist, deciding which tools the Agent can call. |
 | `model` | Separately specified model. Empty or default values follow the system default model. |
 | `temperature` / `topP` | Model sampling parameters, affecting output stability and exploration. |
 | `tags` | Tags for classification, search, or capability management. |
@@ -188,7 +188,7 @@ To use it as a custom Agent for the current user, place it under `~/.flocks/plug
 
 Prompt is not declared in `agent.yaml` through a `prompt` field. At runtime, the system first reads `prompt.md` in the Agent directory as the static System Prompt. If there is no `prompt.md`, a dynamic Prompt can be provided through `prompt_builder.py`. `native` is also not an `agent.yaml` field. The system determines it automatically from the load directory: package built-in Agents and project-level plugin Agents are treated as native, while user-level plugin Agents are treated as non-native.
 
-`mode` affects the default behavior of `delegatable`. Main Agents are usually not delegation targets; sub-Agents can usually be scheduled by Rex. For critical Agents, write `description`, `tools`, and `prompt.md` clearly, because they directly affect whether Rex can select the Agent correctly.
+`mode` affects the default behavior of `delegatable`. Main Agents are usually not delegation targets; sub-agents can usually be scheduled by Rex. For critical Agents, write `description`, `tools`, and `prompt.md` clearly, because they directly affect whether Rex can select the Agent correctly.
 
 ## 7. Run and Verify
 
@@ -198,13 +198,13 @@ In Session conversations, the default selected Agent is currently the main Agent
 
 > Run the device inspection.
 
-The key point: **you usually do not need to specify the Agent name explicitly**. State the task directly. Rex understands the goal and uses the Agent's name, description, Prompt, and tool scope to find the most suitable sub-Agent.
+The key point: **you usually do not need to specify the Agent name explicitly**. State the task directly. Rex understands the goal and uses the Agent's name, description, Prompt, and tool scope to find the most suitable sub-agent.
 
 If you want to consistently select a specific Agent, state it clearly in the task description:
 
 > Use Security Inspection Agent to complete this device inspection.
 
-Users can also select a specific sub-Agent directly in a session. This is useful for debugging an Agent, verifying a Prompt, or bypassing Rex's automatic matching.
+Users can also select a specific sub-agent directly in a session. This is useful for debugging an Agent, verifying a Prompt, or bypassing Rex's automatic matching.
 
 ### 7.2 `/agents` Command in Sessions
 
@@ -216,13 +216,13 @@ In WebUI sessions, TUI, or CLI sessions, use `/agents` to view Agents that can c
 
 `/agents` lists available Agent names, descriptions, and some metadata. It is useful when you do not know which expert Agents are available.
 
-In TUI, you can also reference a sub-Agent in the input with `@agent-name`, for example:
+In TUI, you can also reference a sub-agent in the input with `@agent-name`, for example:
 
 ```text
 @security-inspection help me review this batch of device inspection results.
 ```
 
-This form is useful when you explicitly want a sub-Agent to participate in a task. In WebUI, you usually select an Agent through the Agent selector or specify "use Agent X to complete the task" in natural language.
+This form is useful when you explicitly want a sub-agent to participate in a task. In WebUI, you usually select an Agent through the Agent selector or specify "use Agent X to complete the task" in natural language.
 
 ### 7.3 View Execution Outputs
 
@@ -269,7 +269,7 @@ The TUI side provides commands for creating and viewing Agents:
 | `flocks agent create --description "<desc>" --mode subagent --tools bash,read,write` | Create an Agent non-interactively. |
 | `flocks agent create --model provider/model` | Specify the model used to generate the Agent at creation time. |
 
-During creation, you can select where the Agent is stored, its description, mode, tool set, and model. TUI also supports switching the primary Agent in a session and referencing sub-Agents with `@agent-name`.
+During creation, you can select where the Agent is stored, its description, mode, tool set, and model. TUI also supports switching the primary Agent in a session and referencing sub-agents with `@agent-name`.
 
 ### 8.2 Agent Tool Debugging
 
@@ -283,7 +283,7 @@ flocks debug agent <agent-name> --tool <tool-id> --params '{"key":"value"}'
 This entry point is useful for checking:
 
 - Whether an Agent can see a tool.
-- Whether the Agent's tool whitelist disables a tool.
+- Whether the Agent's tool allowlist disables a tool.
 - Whether tool parameters can be executed correctly.
 
 ### 8.3 Python CLI Status
@@ -294,7 +294,7 @@ This entry point is useful for checking:
 
 ### 9.1 ReAct Mode
 
-Most sub-Agents use a ReAct (Reason + Act) loop by default:
+Most sub-agents use a ReAct (Reason + Act) loop by default:
 
 ```text
 [Reason] What data is needed now -> [Act] Call a tool -> [Observe] Is the result usable?
@@ -306,16 +306,16 @@ This means the Agent does not fix the entire plan upfront. Instead, it adjusts f
 
 ### 9.2 Delegation Between Agent and Rex
 
-Rex decides in a session whether to delegate to a sub-Agent. Common criteria include:
+Rex decides in a session whether to delegate to a sub-agent. Common criteria include:
 
 - Whether the task matches a known professional problem domain.
-- Whether the sub-Agent's tool set is sufficient for the task.
-- Whether the capability scope declared in the sub-Agent's Prompt matches.
-- Whether the sub-Agent's current model is suitable for the task.
+- Whether the sub-agent's tool set is sufficient for the task.
+- Whether the capability scope declared in the sub-agent's Prompt matches.
+- Whether the sub-agent's current model is suitable for the task.
 
-Even when no sub-Agent matches, Rex can handle the task directly with its own toolchain. Sub-Agents are more specialized optional execution roles, not mandatory paths.
+Even when no sub-agent matches, Rex can handle the task directly with its own toolchain. Sub-agents are more specialized optional execution roles, not mandatory paths.
 
-### 9.3 Dynamic Sub-Agent: Rex-junior
+### 9.3 Dynamic sub-agent: Rex-junior
 
 In addition to delegating to an existing expert Agent, Rex can call `delegate_task(category=..., load_skills=[...])` to let a category executor use specified Skills in an independent subtask. Category delegation is currently executed by `Rex-junior`.
 
@@ -329,11 +329,11 @@ Use the vulnerability triage Skill to analyze this CVE and complete the initial 
 
 If a Skill is repeatedly executed through category delegation and its boundaries, tool set, and output format have become stable, consider promoting it further into a formal expert Agent.
 
-### 9.4 Nested Calls by Sub-Agents
+### 9.4 Nested Calls by Sub-agents
 
-During execution, a sub-Agent can call [Skills](/en/md/modules/skills), [Workflow](/en/md/modules/workflow), or delegate to other sub-Agents as needed.
+During execution, a sub-agent can call [Skills](/en/md/modules/skills), [Workflow](/en/md/modules/workflow), or delegate to other sub-agents as needed.
 
-In practice, deeply nested calls are not recommended. Excessive nesting makes debugging harder, consumes context, and increases uncertainty in results. Generally, let Rex handle unified scheduling and keep sub-Agent responsibilities clear. Allow sub-Agents to call other capabilities only when boundaries are clear and the benefit is obvious.
+In practice, deeply nested calls are not recommended. Excessive nesting makes debugging harder, consumes context, and increases uncertainty in results. Generally, let Rex handle unified scheduling and keep sub-agent responsibilities clear. Allow sub-agents to call other capabilities only when boundaries are clear and the benefit is obvious.
 
 ### 9.5 Agent Capability Boundaries
 
@@ -360,7 +360,7 @@ In a Rex session, provide requirements and basic information:
 4. Which tools are needed.
 5. Which execution mode to use.
 
-After running for a few minutes, Rex generates a sub-Agent, for example:
+After running for a few minutes, Rex generates a sub-agent, for example:
 
 - Name: `Security Inspection`.
 - Execution mode: ReAct.
@@ -373,7 +373,7 @@ Send a vague instruction in a session:
 
 > Run this inspection.
 
-Even without explicitly naming the inspection Agent, Rex selects an appropriate sub-Agent based on the task goal. The sub-Agent execution may include:
+Even without explicitly naming the inspection Agent, Rex selects an appropriate sub-agent based on the task goal. The sub-agent execution may include:
 
 - Logging in to the TDP / OneSec dashboards.
 - Collecting key metrics.

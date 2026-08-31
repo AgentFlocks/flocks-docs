@@ -43,7 +43,7 @@ Table fields usually include:
 | Event | `event_type`, such as `account.user.create` or `license.activate`. |
 | Operator | Username, user ID, or actor information. |
 | Resource | Resource type and resource ID that were operated on. |
-| Session | Related `session_id`, useful for tracing a session, IM conversation, or sub-Agent execution. |
+| Session | Related `session_id`, useful for tracing a session, IM conversation, or sub-agent execution. |
 | Provider / Model | Model Provider and model ID recorded in model call events. |
 | Tokens / Cost | Token usage and estimated cost recorded in model call events. |
 | Result | Success or failure. |
@@ -95,7 +95,7 @@ Session-related events come from the Flocks core audit bridge:
 
 | Event Type | Description | Typical payload |
 | --- | --- | --- |
-| `session_action` | Session action event, mapped to a `session.<action>` category and action. | `project_id`. |
+| `session_action` | Session action event, mapped to a `session.<action>` category and its corresponding action. | `project_id`. |
 | `session.create` | Session creation event recorded through a lifecycle hook. | Session ID. |
 | `session.delete` | Session deletion event recorded through a lifecycle hook. | Session ID. |
 | Other `session.*` | Other lifecycle events that start with `session.`. | Session ID or event attributes. |
@@ -229,4 +229,4 @@ Audit logs focus on key operations and security events. Low-level `api_call.requ
 - [Workspace](/en/md/modules/workspace): where business artifacts and reports are stored.
 - [Task Center](/en/md/modules/tasks): when troubleshooting scheduled tasks, combine task execution records, Workspace artifacts, and audit logs.
 - [Tool Inventory](/en/md/modules/tools): tool calls record summary audit events.
-- [Model Inventory](/en/md/llm_models): model call events record Provider, model, Token, and estimated cost.
+- [Model List](/en/md/llm_models): model call events record Provider, model, Token, and estimated cost.

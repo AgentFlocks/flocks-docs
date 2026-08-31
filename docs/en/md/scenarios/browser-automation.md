@@ -2,14 +2,11 @@
 
 Browser automation is one of the more recognizable Flocks capabilities, and also one that is easy to misuse. The core idea is that when a system has no API, or API coverage is insufficient, Rex can open a web page, log in, click, and extract data like an analyst.
 
-Browser automation is not a universal replacement. This page focuses on two things:
-
-1. The task forms it is **best suited for**
-2. The scenarios it **clearly should not touch**
+Browser automation is not a universal replacement. This guide highlights the optimal use cases for browser automation, as well as scenarios where API or log-based integrations should be prioritized instead.
 
 ## Scenario Overview
 
-Real enterprises always have systems like these:
+Enterprise environments frequently include the following systems:
 
 - A Web console exists, but no public API
 - An API exists, but only covers basic functions; key data still requires logging into the backend
@@ -24,7 +21,7 @@ For these systems, the traditional process often relies on screenshots, copy-pas
 | --- | --- |
 | Web-only data collection | A cloud security console only provides Web and has no API |
 | One-off investigation | Quickly inspect data on a page in a platform |
-| Login once, then continue using | After a manual QR-code / password login, Rex continues all subsequent operations in this session |
+| Session persistence (Manual login once, automated execution thereafter) | After a manual QR-code / password login, Rex continues all subsequent operations in this session |
 | Discover backend interfaces | Let Rex run through the browser, observe XHR requests, then **turn those requests into stable API tools** |
 
 The last item is the key to this scenario: Flocks promotes a closed loop of "browser breakthrough -> tool capture." The browser is the way into the system, not the final state.
@@ -64,7 +61,7 @@ If a human needs to complete QR-code, SMS verification, or password login before
 Rex recognizes this as a browser task that **requires human intervention**:
 
 - Open browser -> navigate to the target URL
-- Stop when the login page appears and ask the user to take over
+- Pause at the login page to request manual user intervention.
 - User completes QR-code / password / verification code
 - Rex takes back control and continues the remaining actions
 
@@ -157,4 +154,4 @@ This is key to keeping Flocks solutions stable over time. The browser should be 
 
 ---
 
-Related: [Scenario Overview](/en/md/scenarios) · [Internal Security Product Integration](/en/md/scenarios/network-integration) · [Threat Intelligence and IOC Triage](/en/md/scenarios/threat-intel) · [Internet Asset Discovery](/en/md/scenarios/asset-discovery) · [Installation Method Notes](/en/md/quick-start-install)
+**Related Resources:** [Scenario Overview](/en/md/scenarios) · [Internal Security Product Integration](/en/md/scenarios/network-integration) · [Threat Intelligence and IOC Triage](/en/md/scenarios/threat-intel) · [Internet Asset Discovery](/en/md/scenarios/asset-discovery) · [Installation Method Notes](/en/md/quick-start-install)

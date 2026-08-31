@@ -56,7 +56,7 @@ A common question in WeCom scenarios is: "I have multiple group chats. Where wil
 
 The `Session ID` tells the system exactly which conversation to deliver the message to. This is especially important for **scheduled tasks**: when a task runs automatically, the system needs a stable target location for sending analysis results.
 
-How to get it:
+To obtain the Session ID:
 
 1. Ask Rex in the target WeCom group or direct chat: `What is your session_id?`
 2. Or send `/status` to view the currently bound Session, Agent, model, and IM conversation information.
@@ -70,8 +70,8 @@ Flocks automatically finds the bound WeCom conversation based on the `Session ID
 
 ## Additional Notes
 
-- The images in this document come from the included WeCom bot setup reference material. Use the screenshots below as the supported setup walkthrough.
+- Refer to the screenshots above for a visual step-by-step walkthrough.
 
 ---
 
-Related: [Messaging and alerting integrations overview](/en/md/communication-channels) | [DingTalk integration](/en/md/channels/dingtalk) | [Feishu integration](/en/md/channels/feishu) | [Slack integration](/en/md/channels/slack) | [Telegram integration](/en/md/channels/telegram) | [WeChat integration](/en/md/channels/weixin) | [WhatsApp integration](/en/md/channels/whatsapp) | [Email integration configuration](/en/md/channels/email)
+**Related Resources:** [Messaging and alerting integrations overview](/en/md/communication-channels) | [DingTalk integration](/en/md/channels/dingtalk) | [Feishu integration](/en/md/channels/feishu) | [Slack integration](/en/md/channels/slack) | [Telegram integration](/en/md/channels/telegram) | [WeChat integration](/en/md/channels/weixin) | [WhatsApp integration](/en/md/channels/whatsapp) | [Email integration configuration](/en/md/channels/email)

@@ -48,11 +48,11 @@ Enter **Session Management -> + New Session**:
 
 > "CVE-2026-xxxx just dropped. Check which assets in our enterprise are affected and output a prioritized list."
 
-After Rex recognizes this as a vulnerability asset matching task, it delegates the corresponding sub-Agent or executes according to a workflow.
+Once Rex recognizes a vulnerability asset matching request, it delegates the task to the corresponding sub-agent or executes it via a defined Workflow.
 
 ### Step 2: Enrich Vulnerability Intelligence
 
-The sub-Agent first enriches CVE intelligence:
+The sub-agent first enriches CVE intelligence:
 
 - Pulls basic information from CVE / CNVD: affected component, versions, CVSS
 - Pulls "exploit maturity" from ThreatBook / security media: whether POC exists and whether in-the-wild exploitation is observed
@@ -62,7 +62,7 @@ It produces a **standardized intelligence summary** and persists it to Workspace
 
 ### Step 3: Multi-source Asset Matching (Concurrent)
 
-The sub-Agent queries each asset source concurrently and matches affected components:
+The sub-agent queries each asset source concurrently and matches affected components:
 
 | Source | Matching logic |
 | --- | --- |
@@ -93,7 +93,7 @@ The final output is a sorted table, persisted to Workspace and pushed through ch
 
 ### Step 6: Optional: Hand Off to Vulnerability Verification
 
-For assets in the list that are "externally exposed + core business", Rex can directly delegate to the [Vulnerability Verification](/en/md/scenarios/vuln-verification) sub-Agent to construct Payloads and verify whether the vulnerability is truly exploitable, further compressing response priority.
+For assets in the list that are "externally exposed + core business", Rex can directly delegate to the [Vulnerability Verification](/en/md/scenarios/vuln-verification) sub-agent to construct Payloads and verify whether the vulnerability is truly exploitable, further compressing response priority.
 
 ## Real Case Walkthrough: A New CVE Emergency in Minutes
 
@@ -132,7 +132,7 @@ Official patch: 1.2.4 released; workaround: temporarily disable XX endpoint
 
 | Task form | Description |
 | --- | --- |
-| Daily new vulnerability subscription | Pull newly added high-risk CVE from the previous day every morning, automatically run asset matching, and push only when there are hits |
+| Daily Vulnerability Subscription | Pull newly added high-risk CVEs from the previous day every morning, automatically run asset matching, and push only when there are hits |
 | Monitoring list rescan | During high-priority vulnerability remediation, rescan every hour and watch the fixed / unfixed trend |
 | Long-tail cleanup | Weekly summary of all unfinished vulnerabilities, generating cleanup reports for each business-line Owner |
 | New asset scan | When CMDB adds an asset, trigger a review of whether it hits known vulnerabilities |
@@ -141,7 +141,7 @@ Official patch: 1.2.4 released; workaround: temporarily disable XX endpoint
 
 | Question | Handling |
 | --- | --- |
-| CMDB version fields are inaccurate | Cross-check multiple sources: HIDS software inventory + NDR fingerprints as fallback |
+| Inaccurate CMDB version fields | Cross-check multiple sources: HIDS software inventory + NDR fingerprints as fallback |
 | Some component versions are commit hashes and cannot be compared directly | Let the Agent use the "version comparison rules" in a Skill as fallback; mark undecidable items as "manual confirmation required" |
 | Public exposure data is stale | Periodically trigger [Internet Asset Discovery](/en/md/scenarios/asset-discovery) to stay current |
 | The list is too long and nobody reads it | Channel notification only pushes the top N high-priority items; the full list is downloaded from Workspace |
@@ -149,4 +149,4 @@ Official patch: 1.2.4 released; workaround: temporarily disable XX endpoint
 
 ---
 
-Related: [Scenario Overview](/en/md/scenarios) · [Vulnerability Verification](/en/md/scenarios/vuln-verification) · [Threat Intelligence and IOC Triage](/en/md/scenarios/threat-intel) · [Internet Asset Discovery](/en/md/scenarios/asset-discovery) · [Internal IP Asset Profiling](/en/md/scenarios/ip-profiling) · [Task Center](/en/md/modules/tasks)
+**Related Resources:** [Scenario Overview](/en/md/scenarios) · [Vulnerability Verification](/en/md/scenarios/vuln-verification) · [Threat Intelligence and IOC Triage](/en/md/scenarios/threat-intel) · [Internet Asset Discovery](/en/md/scenarios/asset-discovery) · [Internal IP Asset Profiling](/en/md/scenarios/ip-profiling) · [Task Center](/en/md/modules/tasks)

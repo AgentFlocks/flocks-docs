@@ -31,20 +31,20 @@ If you only save a Provider or model without passing the connection test, the mo
 
 ### 3.1 Prefer ThreatBook Recommended Models
 
-If you use the ThreatBook model platform, prefer selecting recommended models from the `ThreatBook-cn-llm` Provider in [Model List](/en/md/llm_models). These models are organized for Flocks scenarios such as the main Agent, sub-Agents, long context, and cost-sensitive tasks.
+If you use the ThreatBook model platform, prefer selecting recommended models from the `ThreatBook-cn-llm` Provider in [Model List](/en/md/llm_models). These models are organized for Flocks scenarios such as the main Agent, sub-agents, long context, and cost-sensitive tasks.
 
 Common selection patterns:
 
 - Main Agent `Rex`: prioritize models with strong reasoning, long context, and stable tool calling.
 - Critical Workflow: prioritize models with better stability.
-- Sub-Agent: choose 7B, 30B, or 70B-class models based on task complexity.
+- sub-agent: choose 7B, 30B, or 70B-class models based on task complexity.
 - Large batches of logs, alerts, and asset data: prioritize long-context models.
 
 ### 3.2 Local Model Size Guidance
 
-If you use a locally self-hosted model, the main Agent `Rex` is recommended to use a model larger than 200B parameters. The main Agent is responsible for understanding goals, decomposing tasks, calling tools, delegating to sub-Agents, and integrating results, so it has the highest model capability requirements.
+If you use a locally self-hosted model, the main Agent `Rex` is recommended to use a model larger than 200B parameters. The main Agent is responsible for understanding goals, decomposing tasks, calling tools, delegating to sub-agents, and integrating results, so it has the highest model capability requirements.
 
-Sub-Agent task boundaries are narrower and can generally use smaller models to reduce cost and latency.
+sub-agent task boundaries are narrower and can generally use smaller models to reduce cost and latency.
 
 ## 4. Default Model and Agent Models
 

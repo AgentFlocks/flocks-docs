@@ -4,7 +4,7 @@ Flocks Pro is the Pro upgrade and license management module for Flocks. It is us
 
 ## 1. Purpose
 
-The Flocks Pro page answers the question "**How do I upgrade from the OSS edition and manage Pro authorization?**"
+The Flocks Pro page covers OSS-to-Pro upgrades and Pro authorization management.
 
 It mainly includes:
 
@@ -152,7 +152,7 @@ No. The current upgrade process downloads and installs the `flockspro` wheel fro
 
 ### 8.3 Why are Pro features unavailable?
 
-Check first:
+Verify the following:
 
 - Whether Pro components finished installing.
 - Whether the License is valid.
@@ -164,4 +164,4 @@ Check first:
 
 - [Account Management](/en/md/modules/accounts): Pro multi-account capability.
 - [Audit Logs](/en/md/modules/audit-logs): Pro audit capability.
-- [Model Inventory](/en/md/llm_models): after upgrade, Agent and Workflow still require an available model.
+- [Model List](/en/md/llm_models): after upgrade, Agent and Workflow still require an available model.

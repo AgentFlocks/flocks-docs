@@ -16,7 +16,7 @@ This document explains how to complete WhatsApp integration, permission control,
 - The deployment environment can access WhatsApp Web HTTPS / WebSocket services.
 - Prepare a dedicated WhatsApp number as the bot account. Using a personal daily-use number directly is not recommended.
 
-> The WhatsApp channel pairs through the WhatsApp Web protocol. It is not the official Meta WhatsApp Business Cloud API. Therefore, no Meta developer account or public callback URL is required. However, WhatsApp Web protocol updates or account risk-control policy changes may interrupt the connection or require re-pairing.
+> The WhatsApp channel relies on the WhatsApp Web protocol for authentication rather than the official Meta WhatsApp Business Cloud API. Therefore, no Meta developer account or public callback URL is required. However, WhatsApp Web protocol updates or account risk-control policy changes may interrupt the connection or require re-pairing.
 
 ## Procedure
 
@@ -34,10 +34,10 @@ The WhatsApp channel supports two modes:
 | Mode | Description | Recommended Scenario |
 | ---------------- | --------------------------------------- | ----------------- |
 | Bot mode (dedicated account) | Use a dedicated WhatsApp account as the bot account. Other users send messages to this account. | Team usage, multi-user direct messages, group chats, production environments |
-| Self-chat (self-only chat) | Use your own WhatsApp account and process only messages you send to yourself. | Personal testing, single-user verification |
+| Personal chat | Use your own WhatsApp account and process only messages you send to yourself. | Personal testing, single-user verification |
 
 
-For production environments, use **Bot mode (dedicated account)**. This reduces the risk of accidental operations and mixed account permissions, and makes whitelist, group chat, and delivery-target management easier.
+For production environments, use **Bot mode (dedicated account)**. This reduces the risk of accidental operations and mixed account permissions, and makes allowlist, group chat, and delivery-target management easier.
 
 ### 3. Pair by QR Code
 
@@ -58,11 +58,11 @@ The direct message policy controls which WhatsApp users can trigger an Agent.
 | Policy | Description |
 | ------------- | ----------------------------------- |
 | Open (everyone allowed) | Any user who sends a direct message to this WhatsApp account can trigger Flocks. |
-| Whitelist (only allowed users) | Only numbers or JIDs in the `Allowed users` list can trigger Flocks. |
+| Allowlist (only allowed users) | Only numbers or JIDs in the `Allowed users` list can trigger Flocks. |
 | Disabled (no direct messages) | WhatsApp direct messages are not processed. |
 
 
-Whitelist mode is recommended for production. `Allowed users` supports these formats:
+Allowlist mode is recommended for production. `Allowed users` supports these formats:
 
 ```text
 15551234567
@@ -80,7 +80,7 @@ The group chat policy controls whether WhatsApp group messages can trigger an Ag
 | Policy | Description |
 | ------------ | -------------------------------- |
 | Open (all groups allowed) | All WhatsApp groups that the bot has joined can trigger Flocks. |
-| Whitelist (only allowed groups) | Only groups in the `Allowed group JID` list can trigger Flocks. |
+| Allowlist (only allowed groups) | Only groups in the `Allowed group JID` list can trigger Flocks. |
 | Disabled (no group chats) | WhatsApp group chat messages are not processed. |
 
 
@@ -121,7 +121,7 @@ After saving and enabling the channel, verify it as follows:
 
 To proactively send results to WhatsApp from a Flocks page, Task Center, or Workflow, first establish a conversation binding and obtain the target `Session ID`.
 
-How to get it:
+To obtain the Session ID:
 
 1. Ask Rex in the target WhatsApp direct message or group chat: `What is your session_id?`
 2. Or send `/status` to view the currently bound Session, Agent, model, and WhatsApp conversation information.
@@ -151,7 +151,7 @@ Protect this directory as sensitive credential storage:
 
 ## FAQ
 
-### Node.js or npm Is Reported as Not Installed
+### Node.js or npm Not Found or Not Installed
 
 The WhatsApp bridge depends on local `node` and `npm`. Install `Node.js 18+` first and confirm that the Flocks service process can find them:
 
@@ -164,7 +164,7 @@ If `node` can be found in the terminal but not by Flocks when started as a syste
 
 ### The QR Code Keeps Loading or Times Out
 
-Check first:
+Verify the following:
 
 - Whether the deployment environment can access WhatsApp Web HTTPS / WebSocket services.
 - Whether `npm ci` or `npm install` can run normally to install bridge dependencies.
@@ -175,10 +175,10 @@ Flocks uses Node's built-in CA in the WhatsApp bridge Node subprocess to reduce 
 
 ### Messages Do Not Respond After Successful QR Scan
 
-Check first:
+Verify the following:
 
 - Whether the channel is enabled and running.
-- Whether the direct message policy is whitelist mode but the current user is not in `Allowed users`.
+- Whether the direct message policy is allowlist mode but the current user is not in `Allowed users`.
 - Whether group chat policy is disabled, or the current group is not in `Allowed group JID`.
 - Whether group trigger mode requires `@` mention or bot reply.
 - Whether the current account is still listed under **Linked Devices** in the phone WhatsApp.
@@ -195,4 +195,4 @@ The default bridge port is `3100`, and it listens only on `127.0.0.1`. If multip
 
 ---
 
-Related: [Messaging and alerting integrations overview](/en/md/communication-channels) | [DingTalk integration](/en/md/channels/dingtalk) | [Feishu integration](/en/md/channels/feishu) | [WeCom integration](/en/md/channels/wecom) | [Slack integration](/en/md/channels/slack) | [Telegram integration](/en/md/channels/telegram) | [WeChat integration](/en/md/channels/weixin) | [Email integration configuration](/en/md/channels/email)
+**Related Resources:** [Messaging and alerting integrations overview](/en/md/communication-channels) | [DingTalk integration](/en/md/channels/dingtalk) | [Feishu integration](/en/md/channels/feishu) | [WeCom integration](/en/md/channels/wecom) | [Slack integration](/en/md/channels/slack) | [Telegram integration](/en/md/channels/telegram) | [WeChat integration](/en/md/channels/weixin) | [Email integration configuration](/en/md/channels/email)

@@ -7,7 +7,7 @@ This document explains how to create an app in Slack, then connect, control perm
 - Trigger Rex or a specified Agent through Slack direct messages.
 - Receive questions in Slack channels and reply with analysis results in the original thread or channel.
 - Push Task Center, Workflow, or conversation results to a specified Slack channel or user.
-- Use Slack Socket Mode to connect proactively to Slack when the deployment environment cannot expose a public Webhook.
+- Use Slack Socket Mode to establish outbound connections to Slack when the deployment environment cannot expose a public Webhook.
 
 ## Prerequisites
 
@@ -16,7 +16,7 @@ This document explains how to create an app in Slack, then connect, control perm
 - Set up a dedicated Slack App for Flocks. Avoid reusing existing bots.
 - For production environments, prepare the Slack user IDs and channel IDs allowed to access Flocks in advance.
 
-We recommend using **Socket Mode** for Slack integrations. With Socket Mode, Flocks connects proactively to Slack, so Flocks does not need to be exposed to the public internet and no public callback URL is required.
+We recommend using **Socket Mode** for Slack integrations. With Socket Mode, Flocks establishes an outbound connection to Slack, so Flocks does not need to be exposed to the public internet and no public callback URL is required.
 
 ## Procedure
 
@@ -62,7 +62,7 @@ Common permissions:
 | `im:write` | Open or write direct messages |
 | `mpim:history` | Receive multi-person direct-message events |
 | `mpim:read` | Read basic multi-person direct-message information |
-| `users:read` | Read basic user information for display and whitelist troubleshooting |
+| `users:read` | Read basic user information for display and allowlist troubleshooting |
 
 If you only plan to use the bot in public channels through `@` mentions, you can start with a smaller scope set: `app_mentions:read`, `channels:history`, `channels:read`, `chat:write`, and `users:read`. If you need direct messages, private channels, or multi-person direct messages, add the corresponding `im:*`, `groups:*`, and `mpim:*` permissions.
 
@@ -95,7 +95,7 @@ Common events:
 | `message.groups` | Regular messages in private channels |
 | `message.mpim` | Multi-person direct messages |
 
-For production environments, use `app_mention` and `message.im` first. If you enable `message.channels` or `message.groups`, also configure channel whitelists and trigger policies in Flocks to avoid having every normal channel message trigger an Agent.
+For production environments, use `app_mention` and `message.im` first. If you enable `message.channels` or `message.groups`, also configure channel allowlists and trigger policies in Flocks to avoid having every normal channel message trigger an Agent.
 
 ### 6. Enable the Messages Tab
 
@@ -115,9 +115,9 @@ Go to "Messaging Integrations -> Slack" in the Flocks WebUI and enter the basic 
 | Bot Token | Slack `xoxb-...` Bot User OAuth Token. |
 | App Token | Slack `xapp-...` App-Level Token. It must include `connections:write`. |
 | Default Agent | Which Agent handles Slack messages by default. |
-| Direct message policy | Controls whether Slack direct messages are open, restricted to whitelisted users, or disabled. |
+| Direct message policy | Controls whether Slack direct messages are open, restricted to allowlisted users, or disabled. |
 | Allowed users | Only specified Slack User IDs can trigger Flocks. Recommended for production. |
-| Channel policy | Controls whether channel messages are open, restricted to whitelisted channels, or disabled. |
+| Channel policy | Controls whether channel messages are open, restricted to allowlisted channels, or disabled. |
 | Allowed Channels | Only specified Slack Channel IDs can trigger Flocks. |
 | Channel trigger mode | Recommended to trigger only when the bot is `@` mentioned or replied to. |
 | Streaming output | Controls whether Slack replies are sent progressively in streaming mode. |
@@ -138,7 +138,7 @@ For private channels, the bot must be invited to the channel before Flocks can r
 
 ## Get Slack User IDs and Channel IDs
 
-For production environments, use Slack IDs for whitelists instead of relying only on display names. Display names can be duplicated and may be changed by users.
+For production environments, use Slack IDs for allowlists instead of relying only on display names. Display names can be duplicated and may be changed by users.
 
 Get a user ID:
 
@@ -182,7 +182,7 @@ Slack threads affect context binding. When a user continues asking questions in 
 
 To proactively send results to Slack from a Flocks page, Task Center, or Workflow, first establish a conversation binding and obtain the target `Session ID`.
 
-How to get it:
+To obtain the Session ID:
 
 1. Send `What is your session_id?` in the Slack channel or direct message thread.
 2. Or send `/status` to view the currently bound Session, Agent, model, and Slack conversation information.
@@ -197,17 +197,17 @@ Flocks automatically finds the bound Slack conversation based on the `Session ID
 ## Security Recommendations
 
 - Use a dedicated Slack App and dedicated bot identity. Avoid sharing Tokens with other automation systems.
-- In production, always configure a user whitelist, a channel whitelist, or both.
+- In production, always configure a user allowlist, a channel allowlist, or both.
 - If a Bot Token or App Token leaks, regenerate or revoke it immediately in the Slack App console.
 - Do not grant OAuth scopes that are not currently needed. Add permissions only when adding new features, then reinstall the app.
 - For Agents that can operate devices, change tickets, or execute commands, use them together with Flocks tool permissions, approvals, and audit logging.
-- When an employee leaves, a project ends, or Workspace permissions change, promptly clean up Slack App installations, channel invitations, and Flocks whitelists.
+- When an employee leaves, a project ends, or Workspace permissions change, promptly clean up Slack App installations, channel invitations, and Flocks allowlists.
 
 ## FAQ
 
 ### The Channel Cannot Connect to Slack
 
-Check first:
+Verify the following:
 
 - Whether `Bot Token` starts with `xoxb-` and `App Token` starts with `xapp-`.
 - Whether the App-Level Token includes `connections:write`.
@@ -217,7 +217,7 @@ Check first:
 
 ### Direct Messages Do Not Respond
 
-Check first:
+Verify the following:
 
 - Whether Messages Tab is enabled in App Home.
 - Whether the `message.im` event is subscribed.
@@ -227,7 +227,7 @@ Check first:
 
 ### The Bot Does Not Respond When @ Mentioned in a Channel
 
-Check first:
+Verify the following:
 
 - Whether the bot has been invited to the target channel.
 - Whether the `app_mention` event is subscribed.
@@ -237,7 +237,7 @@ Check first:
 
 ### Regular Channel Messages Are Configured but No Events Are Received
 
-Check first:
+Verify the following:
 
 - Whether `message.channels` or `message.groups` is subscribed.
 - Whether `channels:history` is configured for public channels and `groups:history` is configured for private channels.
@@ -257,4 +257,4 @@ Each Slack Workspace should use a separate Slack App, and Flocks should use the 
 
 ---
 
-Related: [Messaging and alerting integrations overview](/en/md/communication-channels) | [DingTalk integration](/en/md/channels/dingtalk) | [Feishu integration](/en/md/channels/feishu) | [WeCom integration](/en/md/channels/wecom) | [Telegram integration](/en/md/channels/telegram) | [WeChat integration](/en/md/channels/weixin) | [WhatsApp integration](/en/md/channels/whatsapp) | [Email integration](/en/md/channels/email)
+**Related Resources:** [Messaging and alerting integrations overview](/en/md/communication-channels) | [DingTalk integration](/en/md/channels/dingtalk) | [Feishu integration](/en/md/channels/feishu) | [WeCom integration](/en/md/channels/wecom) | [Telegram integration](/en/md/channels/telegram) | [WeChat integration](/en/md/channels/weixin) | [WhatsApp integration](/en/md/channels/whatsapp) | [Email integration](/en/md/channels/email)
