@@ -77,25 +77,13 @@ flocks restart
 
 ## API 参考
 
-Flocks 后端基于 FastAPI 提供 API 服务。完整接口定义以运行时 OpenAPI 为准：
+对外集成文档已分成三个独立页面：
 
-- Swagger UI：`http://127.0.0.1:5173/docs`
-- ReDoc：`http://127.0.0.1:5173/redoc`
-- OpenAPI JSON：`http://127.0.0.1:5173/openapi.json`
+- [HTTP API 参考（59 项）](/md/reference/api)：工作流入口、Agent 会话执行、认证、输入输出与错误结构。
+- [MCP 参考（1 个对外工具）](/md/reference/mcp)：连接外部服务、对外 stdio 服务、工具契约与能力边界。
+- [CLI 完整参考（73 个末级命令）](/md/reference/cli)：88 个注册节点的说明与参数。
 
-对普通使用者来说，真正高频的 API 通常集中在：
-
-- 对话管理
-- 模型管理
-- 工具与 MCP
-- Workflow 执行
-- 任务中心
-- 通道状态与配置
-- Workspace 文件管理
-- Auth / Admin / Notifications
-- Hooks、Hub 与 Update
-
-若需要生成完整接口文档，建议基于当前版本的 OpenAPI 输出自动生成，避免手工维护接口清单导致版本漂移。
+运行服务可能提供 `/docs`、`/redoc`、`/openapi.json`，访问地址和认证取决于部署。运行时 OpenAPI 可能包含 WebUI 后台管理接口，也可能未反映自定义错误处理及 SSE 响应类型，不能直接等同于对外 API 清单。本版按源码与抽样实测核对，并明确标注验证范围。
 
 ## 术语表
 

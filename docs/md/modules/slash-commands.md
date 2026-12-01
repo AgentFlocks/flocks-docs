@@ -28,7 +28,7 @@ WebUI 适合查看当前会话可用工具、Skill、Agent、Workflow，也适�
 flocks tui
 ```
 
-TUI 会话适合在本机终端里和 Rex 交互，同时快速查看工具、任务、Skill 和 MCP 状态。源码中的 TUI / Node CLI 还包含 `flocks run` 入口，但当前 Python `flocks` 主 CLI 不注册该命令；实际可用入口以 `flocks --help` 为准。
+TUI 会话适合在本机终端里和 Rex 交互，同时快速查看工具、任务、Skill 和 MCP 状态。Python CLI 已注册隐藏的 `flocks run` 本地交互入口；常规使用 `flocks tui`，非交互执行使用 `flocks exec`。完整命令与限制见 [CLI 参考](/md/reference/cli)。
 
 ### 1.3 IM 通道
 

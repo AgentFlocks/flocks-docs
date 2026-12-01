@@ -56,6 +56,8 @@ API 工具可以手动添加，也可以让 Rex 根据 API 文档自动生成。
 
 ### 3.3 MCP 服务
 
+此处介绍 Flocks **连接外部 MCP 服务**。如需让其他客户端调用 Flocks，请参阅 [对外 MCP 服务及工具清单（1 项）](/md/reference/mcp)。两者的工具数量与使用方向不同。
+
 MCP 服务用于接入已经提供 MCP 能力的外部系统。MCP Server 可以暴露工具，也可以暴露资源。Flocks 会把 MCP 工具纳入统一工具体系，使其可以被 Agent 和 Workflow 直接调用。
 
 MCP 适合以下场景：

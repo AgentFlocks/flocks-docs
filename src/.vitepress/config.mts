@@ -291,6 +291,7 @@ export default defineConfig({
       { text: '快速开始', link: '/md/quick-start-install', activeMatch: '/md/quick-start' },
       { text: '部署与配置', link: '/md/communication', activeMatch: '/md/communication' },
       { text: '功能模块', link: '/md/modules', activeMatch: '/md/modules' },
+      { text: '开发集成', link: '/md/reference/api', activeMatch: '/md/reference/' },
       { text: '场景实践', link: '/md/scenarios', activeMatch: '/md/scenarios' },
       { text: '运维与排障', link: '/md/operations', activeMatch: '/md/operations' },
       { text: '安全与治理', link: '/md/security', activeMatch: '/md/security' },
@@ -433,6 +434,15 @@ export default defineConfig({
             { text: '7.1 公网暴露注意事项', link: '/md/security#公网暴露注意事项' },
             { text: '7.2 数据与脱敏说明', link: '/md/security#数据与脱敏说明' },
             { text: '7.3 反馈渠道', link: '/md/security#反馈渠道' },
+          ],
+        },
+        {
+          text: '开发集成',
+          collapsed: false,
+          items: [
+            { text: 'API · 59 项', link: '/md/reference/api' },
+            { text: 'MCP · 1 个对外工具', link: '/md/reference/mcp' },
+            { text: 'CLI · 73 个末级命令', link: '/md/reference/cli' },
           ],
         },
         {

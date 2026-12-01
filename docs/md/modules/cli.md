@@ -1,5 +1,7 @@
 # Flocks CLI
 
+版本基线：2026-12-01。当前注册 73 个末级命令、14 个命令组与 1 个根入口；全部选项、默认值和隐藏项见 [CLI 完整参考](/md/reference/cli)。
+
 这一页汇总 Flocks 终端 CLI 命令，适合服务启停、日志查看、任务管理、MCP 管理、Skill 安装、账号维护、会话导入导出等本机运维场景。
 
 会话输入框中的 `/` 命令已经独立整理到 [Flocks / 斜杠命令](/md/modules/slash-commands)。
@@ -32,6 +34,7 @@ CLI 适合服务启停、日志查看、任务管理、MCP 管理、Skill 安装
 | --- | --- |
 | `flocks start/stop/restart/status/logs` | 服务启停、状态和日志。 |
 | `flocks tui` | 启动终端里的 TUI 会话界面。 |
+| `flocks exec` | 非交互执行一次 Agent 任务，支持 JSON 输出。 |
 | `flocks browser` | 调用内置浏览器运行时。 |
 | `flocks session ...` | 会话列表、详情、删除、归档和恢复。 |
 | `flocks task ...` | 任务中心、队列、定时任务和任务重跑。 |
@@ -70,12 +73,14 @@ CLI 适合服务启停、日志查看、任务管理、MCP 管理、Skill 安装
 - `flocks tui --session <sessionID>`：继续指定会话。
 - `flocks tui --auto-approve/--no-auto-approve`：控制 TUI 中工具调用是否自动批准。
 
-`flocks run` 是 TUI / Node CLI 源码中的会话入口，不是当前 Python `flocks` 主 CLI 注册的稳定命令。通过 Python 包或 npm wrapper 使用时，应以 `flocks --help` 输出为准，通常使用 `flocks tui` 进入终端会话。
+`flocks run` 已注册为 Python CLI 的隐藏命令，用于本地交互会话；常规交互入口使用 `flocks tui`，非交互执行使用 `flocks exec`。隐藏项及托管安装限制见完整参考。
 
 ## 3. 会话 CLI
 
 | 命令 | 作用 |
 | --- | --- |
+| `flocks session new [prompt]` | 创建会话；提供提示词时执行首轮任务。 |
+| `flocks session resume [sessionID]` | 在已有会话中执行一轮任务。 |
 | `flocks session list` | 列出会话。 |
 | `flocks session show <sessionID>` | 查看会话详情。 |
 | `flocks session delete <sessionID>` | 删除会话，默认需要确认。 |
@@ -137,13 +142,14 @@ flocks task queue --resume
 | --- | --- |
 | `flocks mcp list` | 列出 MCP Server 和状态。 |
 | `flocks mcp add` | 添加 MCP Server，未给参数时进入交互模式。 |
-| `flocks mcp auth [name]` | 为 OAuth MCP Server 执行认证流程。 |
+| `flocks mcp auth [name]` | 当前仅提示 OAuth 操作，尚未实现完整登录流程。 |
 | `flocks mcp logout [name]` | 删除 MCP OAuth 凭证。 |
 | `flocks mcp debug <name>` | 调试 MCP OAuth 状态。 |
 | `flocks mcp connect <name>` | 连接 MCP Server。 |
 | `flocks mcp disconnect <name>` | 断开 MCP Server。 |
 | `flocks mcp tools [server]` | 列出 MCP 工具。 |
 | `flocks mcp refresh [server]` | 刷新 MCP 工具。 |
+| `flocks mcp serve` | 通过 stdio 对外提供 `flocks_exec` 工具。详见 [MCP 参考](/md/reference/mcp)。 |
 
 常用示例：
 
@@ -268,3 +274,25 @@ flocks stats backfill --days 30
 - [工具清单](/md/modules/tools)：`/tools`、`/mcp` 和 MCP CLI 对应页面。
 - [Skills 技能库](/md/modules/skills)：Skills CLI 与 Skill 页面能力对应。
 - [账号管理](/md/modules/accounts)：管理员密码恢复和账号 CLI。
+
+## 非交互执行与远程连接
+
+```bash
+flocks exec "说明当前项目结构" -C /path/to/project --output-format json
+flocks session new "只回复 READY"
+flocks session resume SESSION_ID --prompt "继续上一轮任务"
+```
+
+`exec` 的 JSON 成功结果包含 `type`、`session_id`、`success`、`result`、`error`、`usage`；`stream-json` 输出 NDJSON 事件及最终结果。成功退出 0，执行失败退出 1，参数校验或管理限制通常退出 2。权限、允许工具、沙箱和预算选项见完整参考。
+
+目前没有统一的远程 CLI 模式：`flocks exec` 没有 `--server` 参数，不能将本地命令全部重定向到另一台机器。
+
+- `flocks acp --server URL` 支持连接已有服务，通过 `FLOCKS_API_TOKEN`，或登录会话、用户名/密码认证；这是供编辑器/ACP 客户端使用的 stdio 协议入口。
+- 普通安装下，`flocks tui --host ... --port ...` 会启动本地服务，不能笼统视为远程客户端命令；托管安装分支才连接已有服务。底层 TUI 有 `attach URL` 入口，但跨机器认证不在本次验证范围。
+- 需要从其他机器创建会话、发送指令和读取结果时，使用 [HTTP API](/md/reference/api)。服务地址应填实际部署地址。
+- 托管安装拒绝本地 `exec`、`mcp serve`、无 `--server` 的 ACP 等运行入口。应使用部署提供的服务，不应通过启动参数绕过限制。
+
+```bash
+export FLOCKS_API_TOKEN='<远程服务的 Token>'
+flocks acp --server 'http://<服务器地址>:5173'
+```
