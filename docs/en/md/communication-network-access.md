@@ -1,6 +1,6 @@
 # 3.6 Network & Firewall Requirements
 
-When deploying Flocks in a restricted network, allow the minimum access required for the actual scenario. The table below is intended for customer firewall or security group configuration. ThreatBook domains list the currently complete resolved IPs; other public domains list a current partial set of resolved IPs.
+When deploying Flocks in a restricted network, allow only the access your deployment needs. Use the table below to configure your firewall or security group. Where the table lists specific IPs, it shows all currently resolved IPs for ThreatBook domains and a subset for other public domains.
 
 #### Local or Internal Network Access to Flocks
 
@@ -130,6 +130,9 @@ When deploying Flocks in a restricted network, allow the minimum access required
     <tr><th>Target IP</th><th>Protocol</th><th>Port</th><th>Access Description</th><th>Domain</th></tr>
     <tr><td><code>106.75.36.224</code><br><code>106.75.36.226</code><br><code>123.59.51.113</code><br><code>123.59.72.253</code></td><td>tcp</td><td>443</td><td>Cloud account login page</td><td><code>passport.threatbook.cn</code></td></tr>
     <tr><td><code>106.75.19.23</code></td><td>tcp</td><td>443</td><td>Console API, login exchange, heartbeat, and node sync</td><td><code>portalflocks.threatbook.cn</code></td></tr>
+    <tr><th colspan="5"><strong>Flocks Pro Downloads</strong></th></tr>
+    <tr><th>Target IP</th><th>Protocol</th><th>Port</th><th>Access Description</th><th>Domain</th></tr>
+    <tr><td>Varies (may come from the CDN provider's IP pool)</td><td>tcp</td><td>443</td><td>Installer download CDN</td><td><code>flockspro-res.threatbook.cn</code></td></tr>
     <tr><th colspan="5"><strong>Flocks Hub Online Download</strong></th></tr>
     <tr><th>Target IP</th><th>Protocol</th><th>Port</th><th>Access Description</th><th>Domain</th></tr>
     <tr><td><code>106.75.19.23</code></td><td>tcp</td><td>443</td><td>Cloud plugin catalog, plugin package download, or enterprise delivery Hub download service</td><td><code>portalflocks.threatbook.cn</code></td></tr>
@@ -159,7 +162,7 @@ When deploying Flocks in a restricted network, allow the minimum access required
   </tbody>
 </table>
 
-*IP resolution results may change with DNS scheduling. If the egress policy supports domain allowlists, allow by domain first. If IP allowlisting is the only option, use the resolution results from the customer site.*
+*Resolved IPs can change with DNS routing. Prefer a domain allowlist if your egress policy supports it. If you can only allowlist IP addresses, confirm the IP ranges for the download domain with the CDN provider and use on-site DNS results for the other domains.*
 
 #### Minimum Required Runtime Egress
 

@@ -1,6 +1,6 @@
 # 3.6 网络访问清单
 
-在受限网络中部署 Flocks 时，按实际使用场景最小化放行。下表用于客户配置防火墙或安全组；ThreatBook 域名列出当前完整解析 IP，其他公网域名列出当前部分解析 IP。
+在受限网络中部署 Flocks 时，按实际使用场景最小化放行。下表用于配置防火墙或安全组。表中列有具体 IP 时，ThreatBook 域名列出当前完整解析结果，其他公网域名列出部分解析结果。
 
 #### 本机或内网访问 Flocks
 
@@ -130,6 +130,9 @@
     <tr><th>目标 IP</th><th>协议</th><th>端口</th><th>访问说明</th><th>域名</th></tr>
     <tr><td><code>106.75.36.224</code><br><code>106.75.36.226</code><br><code>123.59.51.113</code><br><code>123.59.72.253</code></td><td>tcp</td><td>443</td><td>云账号登录页</td><td><code>passport.threatbook.cn</code></td></tr>
     <tr><td><code>106.75.19.23</code></td><td>tcp</td><td>443</td><td>Console API、登录 exchange、心跳、节点同步</td><td><code>portalflocks.threatbook.cn</code></td></tr>
+    <tr><th colspan="5"><strong>Flocks Pro 下载</strong></th></tr>
+    <tr><th>目标 IP</th><th>协议</th><th>端口</th><th>访问说明</th><th>域名</th></tr>
+    <tr><td>动态解析（可能来自 CDN 服务商 IP 池）</td><td>tcp</td><td>443</td><td>安装包下载 CDN</td><td><code>flockspro-res.threatbook.cn</code></td></tr>
     <tr><th colspan="5"><strong>Flocks Hub 在线下载</strong></th></tr>
     <tr><th>目标 IP</th><th>协议</th><th>端口</th><th>访问说明</th><th>域名</th></tr>
     <tr><td><code>106.75.19.23</code></td><td>tcp</td><td>443</td><td>云端插件目录、插件包下载或企业交付 Hub 下载服务</td><td><code>portalflocks.threatbook.cn</code></td></tr>
@@ -159,7 +162,7 @@
   </tbody>
 </table>
 
-*IP 解析结果可能随 DNS 调度变化；出口策略支持域名白名单时建议优先按域名放行，只能按 IP 放行时以客户现场解析结果为准。*
+*IP 解析结果可能随 DNS 调度变化。出口策略支持域名白名单时，建议优先按域名放行。只能按 IP 放行时，请向 CDN 服务商确认下载域名适用的 IP 范围，其他域名以客户现场的解析结果为准。*
 
 #### 运行期最小必需外联
 
